@@ -59,6 +59,7 @@ footer{text-align:center;padding:22px;color:#625e70}
     <input id="topic" maxlength="120" placeholder="예: 친구와 함께 키우는 용기">
     <label for="story">동화 원고</label>
     <textarea id="story" rows="10" placeholder="옛날 어느 숲에 작은 토끼가 살았어요. 이야기를 자유롭게 써 보세요. 문단을 빈 줄로 구분하면 장면으로 나눌 수 있어요."></textarea>
+    <small>미리보기에는 기호와 독후활동 안내를 빼고 이야기만 보여 드립니다. 입력한 원고는 그대로 남습니다.</small>
     <div class="tools">
       <button id="sample">예시 동화 넣기</button>
       <button id="guide">기승전결 쓰기 도움말</button>
@@ -124,7 +125,7 @@ footer{text-align:center;padding:22px;color:#625e70}
 
   <div id="print" class="hide"></div>
 </main>
-<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.9</footer>
+<footer>명도재 AI 창작코딩학교 · 동화창작교실 V2.0</footer>
 <script>
 const $=id=>document.getElementById(id);
 let book=null, i=0, isSample=true, dirty=false, draftAudio=null, audioVersion=0; let uploads=Array(8).fill(null), pending=0, uploadEpoch=0; const slotVersions=Array(8).fill(0); try{const u=JSON.parse(localStorage.getItem('myeongdoPageUploads')||'[]');if(Array.isArray(u))uploads=Array.from({length:8},(_,j)=>typeof u[j]==='string'&&/^data:image\/jpeg;base64,/.test(u[j])?u[j]:null)}catch(e){}
@@ -298,6 +299,42 @@ function render(){
   $('publish').disabled=pending>0||isSample||dirty; $('save').disabled=isSample||dirty||pending>0; const strip=$('pageStrip');strip.replaceChildren();book.pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(i===j));b.innerHTML=pageImage(book.theme,j,p,book.pages.length)+'<span>'+(j+1)+'쪽</span>';b.onclick=()=>{stop();i=j;render()};strip.append(b)});
 }
 
+
+function plainStoryLine(line){
+  return line.normalize('NFC')
+    .replace(/[\p{Cf}\uFE0E\uFE0F]/gu,'')
+    .replace(/[.!?。！？…:：;；/|·•—–-]+/gu,' ')
+    .replace(/[\p{P}\p{S}\u20E3]/gu,'')
+    .replace(/[^\S\r\n]+/gu,' ').trim();
+}
+
+function prepareScenario(input){
+  const metadata={};
+  const body=[];
+  let started=false;
+  const extraHeading=/^(?:(?:아이(?:들)?와 함께(?:해|서)?\s*)?보는\s*이야기 놀이|(?:아이(?:들)?와 함께(?:해|서)?\s*)?이야기 놀이|(?:상상|독후|토론) 질문|따라 하기|독후 활동|삽화 프롬프트|구연동화용 대본|작품 해설|작성 안내)$/u;
+  for(const original of String(input||'').replace(/\r\n?/g,'\n').split('\n')){
+    let line=original.trim();
+    if(/^(?:\x60{3,}|~{3,})(?:[\w-]+)?$/.test(line))continue;
+    if(/^(?:\s*[-*_]){3,}\s*$/.test(line)){body.push('');continue;}
+    line=line.replace(/^(?:\s{0,3}>\s*)+/u,'')
+      .replace(/^\s*#{1,6}\s+/u,'').replace(/^\s*[-*+•]\s+/u,'')
+      .replace(/!?\[([^\]\n]*)\]\([^\n)]*\)/gu,'$1');
+    const key=plainStoryLine(line);
+    if(!key){ body.push('');continue; }
+    if(started&&(extraHeading.test(key)||
+      /^(?:상상 질문|독후 질문|따라 하기|삽화 프롬프트|구연동화용 대본)\s*[:：]/u.test(line.replace(/[*_]/g,''))||
+      /^(?:(?:이|위) (?:동화|시나리오|이야기)를 바탕으로|원하시면|필요하시면).*(?:말씀해|만들어 드|작성해 드|도와드)/u.test(key)))break;
+    const meta=!started&&line.match(/^\s*[*_]{0,3}\s*(동화\s*제목|제목|작가(?:\s*이름)?|글쓴이|주제)\s*[*_]{0,3}\s*[:：]\s*[*_]{0,3}\s*(.*)$/u);
+    if(meta){const id=/제목/.test(meta[1])?'title':/주제/.test(meta[1])?'topic':'author';metadata[id]=plainStoryLine(meta[2]);continue;}
+    if(!started&&/^(?:동화\s*시나리오|시나리오|동화\s*원고|동화\s*본문|본문)$/u.test(key))continue;
+    line=line.replace(/[*_~\x60]/g,'');
+    body.push(line);started=true;
+  }
+  const source=body.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return {source,metadata,text:source.split('\n').map(plainStoryLine).join('\n').replace(/\n{3,}/g,'\n\n').trim()};
+}
+
 function splitToCount(s,n){
   const parts=s.trim().split(/\n[ \t]*\n(?:[ \t]*\n)*/).filter(Boolean);
   if(parts.length>=n)return Array.from({length:n},(_,j)=>parts.slice(Math.floor(j*parts.length/n),Math.floor((j+1)*parts.length/n)).join('\n\n'));
@@ -340,21 +377,24 @@ function narration(items, rate, status, advance){
 
 
 $('make').onclick=()=>{
-  const s=$('story').value.trim();
-  if(!s){ $('status').textContent='동화 원고를 먼저 입력해 주세요.'; return; }
+  const s=$('story').value;
+  const scenario=prepareScenario(s);
+  if(!scenario.text){ $('status').textContent='책에 넣을 이야기 본문을 입력해 주세요.'; return; }
   stop();
   const count = +$('count').value;
   isSample=false;dirty=false;
-  book=buildBook({title:$('title').value.trim()||'나의 동화',author:$('author').value.trim()||'이름 없는 작가',topic:$('topic').value.trim(),theme:$('style').value,pageCount:count,story:s,uploads:uploads.slice(0,count),recording:draftAudio,rate:+$('rate').value});
+  book=buildBook({title:$('title').value.trim()||scenario.metadata.title||'나의 동화',author:$('author').value.trim()||scenario.metadata.author||'이름 없는 작가',topic:$('topic').value.trim()||scenario.metadata.topic||'',theme:$('style').value,pageCount:count,story:s,uploads:uploads.slice(0,count),recording:draftAudio,rate:+$('rate').value});
   i=0;
   render();
-  $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집했습니다. 직접 입력한 그림 ${book.uploads.filter(Boolean).length}장 적용 완료. 오른쪽 미리보기에서 확인하세요.`;
+  $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집했습니다. 직접 입력한 그림 ${book.uploads.filter(Boolean).length}장 적용. 오른쪽에는 기호를 뺀 이야기만 표시됩니다.`;
   $('publishStatus').textContent='미리보기를 확인한 후 최종 동화책 저장을 누르세요. 제작 중인 작품은 공개되지 않습니다.'; if(window.matchMedia('(max-width:760px)').matches) $('preview').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
 const SAMPLE_STORY='초록 숲에 작은 토끼가 살았어요. 토끼는 밤하늘의 별을 좋아했답니다.\n\n어느 날 반짝이는 씨앗 하나가 숲에 떨어졌어요. 토끼는 조심스럽게 씨앗을 품에 안았어요.\n\n토끼는 친구 여우와 다람쥐를 불러 씨앗을 어디에 심을지 의논했어요.\n\n셋은 달빛이 가장 잘 비치는 언덕으로 올라가 작은 구멍을 팠어요.\n\n토끼는 씨앗에 맑은 물을 주고, 친구들은 따뜻한 노래를 불러 주었어요.\n\n그러자 씨앗이 반짝이며 싹을 틔우기 시작했어요.\n\n다음 날 아침, 언덕에는 별 모양의 꽃이 활짝 피어 있었어요.\n\n친구들은 별꽃 아래 모여 소원을 말하며 오래도록 웃었답니다.';
 function buildBook(b){
-  b.pages=splitToCount(b.story,b.pageCount);
+  const scenario=prepareScenario(b.story);
+  b.scenario=scenario.text;
+  b.pages=splitToCount(scenario.source,b.pageCount).map(p=>p.split('\n').map(plainStoryLine).join('\n').replace(/\n{3,}/g,'\n\n').trim());
   const rules={space:/우주|별빛|우주선|행성/,sea:/바다|물고기|고래|파도/,castle:/성문|왕궁|마법의 성|공주/,farm:/농장|돼지|양떼/,winter:/겨울|눈꽃|눈덮|눈이/,garden:/꽃밭|정원|나비/,mountain:/산마을|산봉우리|산길/,forest:/숲|나무|토끼/};
   const used=new Set(); b.imagePlan=b.pages.map(t=>{const k=[...Object.keys(rules).filter(k=>rules[k].test(t)),b.theme,...Object.keys(BUILTIN)].find(k=>BUILTIN[k]&&!used.has(k));used.add(k);return k;});
   return b;
@@ -407,7 +447,7 @@ $('load').onclick=async()=>{
   try{
     const b=(await dbRequest('readonly',store=>store.get('latest')).catch(()=>null))||JSON.parse(localStorage.getItem('myeongdoStory'));
     if(!b){ $('status').textContent='저장된 동화가 없습니다.'; return; }
-    stop(); isSample=false;dirty=false; book=b; i=0; draftAudio=b.recording||null; $('narrationFile').value=''; syncRecording(); uploads=Array.from({length:8},(_,j)=>typeof b.uploads?.[j]==='string'&&/^data:image\/jpeg;base64,/.test(b.uploads[j])?b.uploads[j]:null); book.uploads=uploads.slice(0,b.pages.length);
+    stop(); isSample=false;dirty=false; book=typeof b.story==='string'?buildBook({...b,pageCount:Number(b.pageCount)||b.pages.length}):b; i=0; draftAudio=b.recording||null; $('narrationFile').value=''; syncRecording(); uploads=Array.from({length:8},(_,j)=>typeof b.uploads?.[j]==='string'&&/^data:image\/jpeg;base64,/.test(b.uploads[j])?b.uploads[j]:null); book.uploads=uploads.slice(0,b.pages.length);
     $('title').value=b.title||'';
     $('author').value=b.author||'';
     $('topic').value=b.topic||'';$('rate').value=String(b.rate||1);
