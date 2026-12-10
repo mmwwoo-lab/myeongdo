@@ -901,4 +901,105 @@ export const series = [
       }
     ]
   }
+,
+{
+  "id": "studio",
+  "title": "노래가 머문 화실",
+  "subtitle": "1987년 대구 · 박윤재와 서미란 · 원작 명도재 이명우",
+  "status": "완결",
+  "summary": "화가와 성악도의 만남, 꿈과 이별을 그린 수채화 만화 전 9쪽.",
+  "cover": "studio/01.webp",
+  "episodes": [
+    {
+      "id": "1",
+      "title": "붉은 벽돌의 계절",
+      "summary": "제1쪽",
+      "pages": [
+        {
+          "src": "studio/01.webp"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "노랫소리가 넘어온 벽",
+      "summary": "제2쪽",
+      "pages": [
+        {
+          "src": "studio/02.webp"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "푸른 물감과 오래된 악보",
+      "summary": "제3쪽",
+      "pages": [
+        {
+          "src": "studio/03.webp"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "비 내리는 동성로",
+      "summary": "제4쪽",
+      "pages": [
+        {
+          "src": "studio/04.webp"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "아버지가 정한 무대",
+      "summary": "제5쪽",
+      "pages": [
+        {
+          "src": "studio/05.webp"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "학교 강당의 불빛",
+      "summary": "제6쪽",
+      "pages": [
+        {
+          "src": "studio/06.webp"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "팔리지 않은 초상",
+      "summary": "제7쪽",
+      "pages": [
+        {
+          "src": "studio/07.webp"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "떠나야 하는 사람",
+      "summary": "제8쪽",
+      "pages": [
+        {
+          "src": "studio/08.webp"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "새벽의 기차역과 빈 의자",
+      "summary": "제9쪽",
+      "pages": [
+        {
+          "src": "studio/09.webp"
+        }
+      ]
+    }
+  ]
+}
 ];

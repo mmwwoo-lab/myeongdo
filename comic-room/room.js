@@ -15,7 +15,7 @@ function link(text, href, className) {
 }
 function picture(src, alt, eager = false) {
   const img = element('img');
-  Object.assign(img, {src, alt, width: 1396, height: 987, loading: eager ? 'eager' : 'lazy', decoding: 'async'});
+  Object.assign(img, {src, alt, width: src.startsWith('studio/') ? 1055 : 1396, height: src.startsWith('studio/') ? 1491 : 987, loading: eager ? 'eager' : 'lazy', decoding: 'async'});
   return img;
 }
 function bookHeader(book, home = false) {
@@ -40,12 +40,12 @@ function bookHeader(book, home = false) {
 }
 function home() {
   main.replaceChildren();
-  if (series[0]) main.append(bookHeader(series[0], true));
+  
   main.append(element('h2', '작품 목록'));
   const list = element('ul', '', 'catalog');
   for (const book of series) {
     const item = element('li');
-    const card = link('', route(book));
+    const card = link('', book.id === 'studio' ? route(book, book.episodes[0].id) : route(book));
     card.append(element('h3', book.title), element('small', `${book.status} · ${book.episodes.length}회`, 'dim'));
     item.append(card);
     list.append(item);
