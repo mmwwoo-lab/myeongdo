@@ -33,11 +33,17 @@ footer{text-align:center;padding:22px;color:#625e70}
 .badge{display:inline-block;background:#f3efff;color:#51418a;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-top:8px}
 @media(max-width:760px){main{grid-template-columns:1fr}section{padding:18px}}
 @media print{header,footer,#editor,#preview{display:none}main{display:block}#print{display:block!important}.sheet{break-after:page;padding:20px}.sheet svg,.sheet img{width:100%;height:250px}.sheet:last-child{break-after:auto}}
-#preview{min-width:0;align-self:start}#bookFrame{background:#fffdf8;border:1px solid #ded3c0;border-radius:18px;padding:16px;box-shadow:0 8px 20px #55432112}#art{height:auto;aspect-ratio:4/3;background:#f4f0e8}#art img,#art svg{display:block;width:100%;height:100%;object-fit:contain}#bookTitle{text-align:center;overflow-wrap:anywhere}#byline{display:block;text-align:center}#pageText{overflow-wrap:anywhere;margin:18px 0;min-height:100px}#pageStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}#pageStrip button{padding:4px;margin:0;font-size:12px}#pageStrip button[aria-current=true]{outline:2px solid #51418a;background:#ded3ff}#pageStrip img,#pageStrip svg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}#publish{background:#26734f}button:disabled{opacity:.45;cursor:not-allowed}#publishStatus{overflow-wrap:anywhere}@media print{.sheet{box-shadow:none;border:0}.sheet img,.sheet svg{width:100%;height:auto;max-height:150mm;object-fit:contain} .cover{text-align:center}.cover h2{font-size:32px;margin-top:28px}@page{size:A4;margin:14mm}}#pageUploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.uploadSlot{border:1px solid #ded4e9;border-radius:12px;background:#faf7ff;padding:8px;min-width:0}.uploadSlot label{margin:0 0 5px;font-size:14px;color:#51418a}.uploadSlot input{font-size:12px;padding:5px;max-width:100%}.uploadSlot img{width:100%;height:100px;object-fit:contain;background:#fff;border-radius:6px}.uploadSlot button{font-size:12px;padding:5px}.uploadSlot .emptyArt{display:grid;place-items:center;height:70px;color:#756b87;font-size:13px;border:1px dashed #cfc6df;border-radius:6px}#uploadCount{font-weight:700;color:#51418a}</style>
+#preview{min-width:0;align-self:start}#bookFrame{background:#fffdf8;border:1px solid #ded3c0;border-radius:18px;padding:16px;box-shadow:0 8px 20px #55432112}#art{height:auto;aspect-ratio:4/3;background:#f4f0e8}#art img,#art svg{display:block;width:100%;height:100%;object-fit:contain}#bookTitle{text-align:center;overflow-wrap:anywhere}#byline{display:block;text-align:center}#pageText{overflow-wrap:anywhere;margin:18px 0;min-height:100px}#pageStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}#pageStrip button{padding:4px;margin:0;font-size:12px}#pageStrip button[aria-current=true]{outline:2px solid #51418a;background:#ded3ff}#pageStrip img,#pageStrip svg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}#publish{background:#26734f}button:disabled{opacity:.45;cursor:not-allowed}#publishStatus{overflow-wrap:anywhere}@media print{.sheet{box-shadow:none;border:0}.sheet img,.sheet svg{width:100%;height:auto;max-height:150mm;object-fit:contain} .cover{text-align:center}.cover h2{font-size:32px;margin-top:28px}@page{size:A4;margin:14mm}}#pageUploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.uploadSlot{border:1px solid #ded4e9;border-radius:12px;background:#faf7ff;padding:8px;min-width:0}.uploadSlot label{margin:0 0 5px;font-size:14px;color:#51418a}.uploadSlot input{font-size:12px;padding:5px;max-width:100%}.uploadSlot img{width:100%;height:100px;object-fit:contain;background:#fff;border-radius:6px}.uploadSlot button{font-size:12px;padding:5px}.uploadSlot .emptyArt{display:grid;place-items:center;height:70px;color:#756b87;font-size:13px;border:1px dashed #cfc6df;border-radius:6px}#uploadCount{font-weight:700;color:#51418a}
+#art,.uploadSlot .emptyArt,.uploadSlot img,#pageStrip img,#pageStrip svg{aspect-ratio:16/9;height:auto}
+.uploadSlot .emptyArt{height:auto}#art img,#art svg{aspect-ratio:16/9;object-fit:contain}
+#previewMode{margin:0 0 10px}.theme-line:not([hidden]){display:block;text-align:center;margin-top:5px}
+#recording{width:100%;margin-top:10px}#preview{scroll-margin-top:12px}
+@media print{.sheet img,.sheet svg{aspect-ratio:16/9;object-fit:contain}}
+</style>
 <header>
   <h1>📚 명도재 동화 만들기</h1>
   <p>글로 펼치는 나만의 상상 그림책</p>
-  <div class="badge">페이지마다 다른 예시 삽화 자동 배치</div>
+  <div class="badge">16:9 그림 · 한국어 낭독 · 전자책 저장</div>
 </header>
 <main>
   <section id="editor">
@@ -46,6 +52,8 @@ footer{text-align:center;padding:22px;color:#625e70}
     <input id="author" placeholder="예: 동화작가 도윤이">
     <label for="title">동화 제목</label>
     <input id="title" placeholder="동화 제목을 써 보세요">
+    <label for="topic">동화 주제</label>
+    <input id="topic" maxlength="120" placeholder="예: 친구와 함께 키우는 용기">
     <label for="story">동화 원고</label>
     <textarea id="story" rows="10" placeholder="옛날 어느 숲에 작은 토끼가 살았어요. 이야기를 자유롭게 써 보세요. 문단을 빈 줄로 구분하면 장면으로 나눌 수 있어요."></textarea>
     <div class="tools">
@@ -72,21 +80,27 @@ footer{text-align:center;padding:22px;color:#625e70}
     </select>
     <small>기본 예시그림 모드에서는 선택한 테마의 장면 예시를 바탕으로 쪽수에 맞춰 각각 다른 그림이 자동으로 들어갑니다. 직접 그림을 넣으면 선택한 그림이 페이지 순서대로 배치됩니다.</small>
 
-    <h2 style="margin-top:22px;font-size:21px">🖼️ 나의 동화 그림 입력 (최대 8장)</h2><p><small>각 쪽에 원하는 그림을 넣거나 아래 일괄 선택으로 여러 장을 등록하세요. 입력한 그림을 우선 사용하고 비어 있는 쪽은 기본 삽화로 채웁니다.</small></p><div id="uploadCount" role="status"></div><div id="pageUploads"></div><label for="pictures">그림 여러 장 한 번에 넣기 (최대 8장)</label>
+    <h2 style="margin-top:22px;font-size:21px">🖼️ 나의 동화 그림 입력 (최대 8장)</h2><p><small>각 쪽에 원하는 그림을 넣거나 아래 일괄 선택으로 여러 장을 등록하세요. 등록 순서대로 배치합니다. 16:9(예: 1600×900)를 권장하며, 다른 비율의 그림은 자르지 않고 여백을 넣어 맞춥니다. 비어 있는 쪽은 기본 삽화로 채웁니다.</small></p><div id="uploadCount" role="status"></div><div id="pageUploads"></div><label for="pictures">그림 여러 장 한 번에 넣기 (최대 8장)</label>
     <input id="pictures" type="file" accept="image/*" multiple>
     <div id="gallery" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"></div>
     <button id="clearPictures">입력한 그림 전체 지우기</button>
     <small id="pictureStatus" role="status"></small>
 
+    <label for="narrationFile">직접 녹음한 낭독 파일 (선택)</label>
+    <input id="narrationFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.webm,audio/*">
+    <div class="tools"><button id="removeNarration" type="button" disabled>음원 빼기</button></div>
+    <small id="recordingStatus" role="status">MP3 권장 · 최대 20 MB. 음원이 없어도 브라우저 낭독을 쓸 수 있습니다.</small>
     <button class="primary" id="make">✨ 내 동화책 만들기</button>
     <p id="status" role="status"></p>
   </section>
 
   <section id="preview">
     <h2>📖 그림책 미리보기</h2>
+    <p class="badge" id="previewMode">예시 작품</p>
     <div id="bookFrame"><div id="art"></div>
     <h3 id="bookTitle">나만의 동화책</h3>
     <small id="byline">작가 이름</small>
+    <small id="topicLine" class="theme-line" hidden></small>
     <p id="pageText">왼쪽에 동화 원고를 입력하고 동화책 만들기를 눌러 보세요.</p>
     <nav>
       <button id="prev">◀ 이전</button>
@@ -105,17 +119,17 @@ footer{text-align:center;padding:22px;color:#625e70}
       <button id="pdf">PDF / 인쇄</button>
       <button id="txt">원고 다운로드</button>
     </div>
-    <small id="audio" role="status">음성은 브라우저와 기기에 설치된 한국어 음성을 사용합니다.</small><button class="primary" id="publish" disabled>📗 최종 동화책 출판</button><p id="publishStatus" role="status">동화책을 만든 후 표지와 전체 삽화가 포함된 독립형 전자책을 저장할 수 있어요.</p>
+    <audio id="recording" controls hidden preload="metadata" aria-label="내가 첨부한 낭독"></audio>
+    <small id="audio" role="status">음성은 브라우저와 기기에 설치된 한국어 음성을 사용합니다.</small><button class="primary" id="publish" disabled>📗 최종 동화책 저장 (HTML)</button><p id="publishStatus" role="status">동화책을 만든 후 표지와 전체 삽화가 포함된 독립형 전자책을 저장할 수 있어요.</p>
   </section>
 
   <div id="print" class="hide"></div>
 </main>
-<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.7</footer>
+<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.8</footer>
 <script>
 const $=id=>document.getElementById(id);
-let book=null, i=0; let uploads=Array(8).fill(null), pending=0, uploadEpoch=0; const slotVersions=Array(8).fill(0); try{const u=JSON.parse(localStorage.getItem('myeongdoPageUploads')||'[]');if(Array.isArray(u))uploads=Array.from({length:8},(_,j)=>typeof u[j]==='string'&&/^data:image\/jpeg;base64,/.test(u[j])?u[j]:null)}catch(e){}
-let pictures={};
-try{pictures=JSON.parse(localStorage.getItem('myeongdoPictures')||'{}')||{}}catch(e){}
+let book=null, i=0, isSample=true, dirty=false, draftAudio=null, audioVersion=0; let uploads=Array(8).fill(null), pending=0, uploadEpoch=0; const slotVersions=Array(8).fill(0); try{const u=JSON.parse(localStorage.getItem('myeongdoPageUploads')||'[]');if(Array.isArray(u))uploads=Array.from({length:8},(_,j)=>typeof u[j]==='string'&&/^data:image\/jpeg;base64,/.test(u[j])?u[j]:null)}catch(e){}
+
 
 const THEME_META={
   forest:{bg:'#dff3dc', hill:'#8cc088', hill2:'#72ad74', sky2:'#fff3ad', accent:'#5a9b63', name:'초록 숲'},
@@ -272,112 +286,133 @@ function render(){
   $('art').innerHTML = pageImage(book.theme, i, book.pages[i], book.pages.length);
   $('bookTitle').textContent = book.title;
   $('byline').textContent = '글 · ' + book.author;
+  $('previewMode').textContent=isSample?'예시 작품':'내 동화책';
+  $('topicLine').textContent=book.topic?'주제 · '+book.topic:'';
+  $('topicLine').hidden=!book.topic;
+  const player=$('recording'),src=book.recording?.data||'';
+  player.hidden=!src;
+  if((player.getAttribute('src')||'')!==src){if(src)player.src=src;else{player.removeAttribute('src');player.load();}}
   $('pageText').textContent = book.pages[i];
   $('pageNum').textContent = `${i+1} / ${book.pages.length}`;
   $('prev').disabled = i===0;
   $('next').disabled = i===book.pages.length-1;
-  $('publish').disabled=pending>0; const strip=$('pageStrip');strip.replaceChildren();book.pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(i===j));b.innerHTML=pageImage(book.theme,j,p,book.pages.length)+'<span>'+(j+1)+'쪽</span>';b.onclick=()=>{stop();i=j;render()};strip.append(b)});
-}
-
-function sentenceParts(s){
-  const byBlank=s.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-  if(byBlank.length>1) return byBlank;
-  const bySentence=s.match(/[^.!?。！？\n]+[.!?。！？]*|[^\n]+/g)?.map(x=>x.trim()).filter(Boolean) || [s.trim()];
-  return bySentence.length ? bySentence : [s.trim()];
+  $('publish').disabled=pending>0||isSample||dirty; $('save').disabled=isSample||dirty||pending>0; const strip=$('pageStrip');strip.replaceChildren();book.pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(i===j));b.innerHTML=pageImage(book.theme,j,p,book.pages.length)+'<span>'+(j+1)+'쪽</span>';b.onclick=()=>{stop();i=j;render()};strip.append(b)});
 }
 
 function splitToCount(s,n){
-  const parts=sentenceParts(s);
-  const clean=parts.filter(Boolean);
-  if(clean.length>=n){
-    const out=[];
-    for(let j=0;j<n;j++){
-      out.push(clean.slice(Math.floor(j*clean.length/n), Math.floor((j+1)*clean.length/n)).join('\n\n'));
-    }
-    return out.filter(Boolean);
-  }
-  const plain=s.replace(/\s+/g,' ').trim();
-  if(!plain) return Array.from({length:n},()=> '');
-  const len=Math.max(1, Math.ceil(plain.length/n));
-  const chunks=[];
-  let current='';
-  plain.split(/(?<=[.!?。！？])\s+|\s+/).forEach(word=>{
-    if(!word) return;
-    const test=(current?current+' ':'')+word;
-    if(current && test.length>len && chunks.length<n-1){
-      chunks.push(current.trim());
-      current=word;
-    }else current=test;
+  const parts=s.trim().split(/\n[ \t]*\n(?:[ \t]*\n)*/).filter(Boolean);
+  if(parts.length>=n)return Array.from({length:n},(_,j)=>parts.slice(Math.floor(j*parts.length/n),Math.floor((j+1)*parts.length/n)).join('\n\n'));
+  if(parts.length>1)return [...parts,...Array(n-parts.length).fill('')];
+  const lines=s.trim().split(/(?<=[.!?。！？])(?=\s)|(?<=\n)/).filter(t=>t.trim());
+  if(lines.length>=n)return Array.from({length:n},(_,j)=>lines.slice(Math.floor(j*lines.length/n),Math.floor((j+1)*lines.length/n)).join('').trim());
+  if(lines.length>1)return [...lines.map(x=>x.trim()),...Array(n-lines.length).fill('')];
+  return [s.trim(),...Array(n-1).fill('')];
+}
+function stop(){ cancelSpeech(); $('recording').pause(); }
+let speechRun=0, speaking=null;
+function cancelSpeech(){ speechRun++; if('speechSynthesis' in window) speechSynthesis.cancel(); speaking=null; }
+function narration(items, rate, status, advance){
+  cancelSpeech();
+  const run=speechRun;
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){status.textContent='음성 읽기를 지원하지 않는 브라우저입니다. 첨부 음원을 재생할 수 있습니다.';return;}
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^ko([-_]|$)/i.test(v.lang));
+  if(voices.length&&!voice){status.textContent='기기에 한국어 음성이 없습니다. 한국어 음성을 설치하거나 첨부 음원을 사용해 주세요.';return;}
+  const chunks=items.filter(x=>x.text.trim()).flatMap(x=>{
+    const parts=x.text.match(/[^.!?。！？…\n]+[.!?。！？…]*|[.!?。！？…]+/g)||[x.text];
+    return parts.flatMap(p=>{const chars=Array.from(p.trim());return Array.from({length:Math.ceil(chars.length/180)},(_,j)=>({page:x.page,text:chars.slice(j*180,(j+1)*180).join('')}));});
   });
-  if(current.trim()) chunks.push(current.trim());
-  while(chunks.length<n){ chunks.push(""); }
-  return chunks.slice(0,n);
+  if(!chunks.length){status.textContent='이 쪽에는 읽을 글이 없습니다.';return;}
+  let pos=0,last=null;
+  const play=()=>{
+    if(run!==speechRun)return;
+    const part=chunks[pos++];
+    if(!part){speaking=null;status.textContent='낭독을 마쳤습니다.';return;}
+    if(part.page!==last){advance(part.page);last=part.page;}
+    const u=speaking=new SpeechSynthesisUtterance(part.text);
+    u.lang='ko-KR';u.rate=rate;if(voice)u.voice=voice;
+    status.textContent='한국어 낭독 중…';
+    u.onend=()=>{if(run===speechRun)setTimeout(play,0);};
+    u.onerror=()=>{if(run===speechRun){speaking=null;status.textContent='한국어 음성을 재생하지 못했습니다. 기기 음성 설정이나 첨부 음원을 확인해 주세요.';}};
+    speechSynthesis.speak(u);
+  };
+  play();
 }
 
-function stop(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
 
 $('make').onclick=()=>{
   const s=$('story').value.trim();
   if(!s){ $('status').textContent='동화 원고를 먼저 입력해 주세요.'; return; }
   stop();
   const count = +$('count').value;
-  book={
-    title:$('title').value.trim()||'나의 동화',
-    author:$('author').value.trim()||'동화작가 도윤이',
-    theme:$('style').value,
-    pageCount:count,
-    pages:splitToCount(s, count),
-    story:s,
-    uploads:uploads.slice(0,count)
-  };
-  const rules={space:/우주|별빛|우주선|행성/,sea:/바다|물고기|고래|파도/,castle:/성문|왕궁|마법의 성|공주/,farm:/농장|돼지|양떼/,winter:/겨울|눈꽃|눈덮|눈이/,garden:/꽃밭|정원|나비/,mountain:/산마을|산봉우리|산길/,forest:/숲|나무|토끼/};
-  const used=new Set(); book.imagePlan=book.pages.map((t,j)=>{const k=[...Object.keys(rules).filter(k=>rules[k].test(t)),book.theme,...Object.keys(BUILTIN)].find(k=>BUILTIN[k]&&!used.has(k));used.add(k);return k;});
+  isSample=false;dirty=false;
+  book=buildBook({title:$('title').value.trim()||'나의 동화',author:$('author').value.trim()||'이름 없는 작가',topic:$('topic').value.trim(),theme:$('style').value,pageCount:count,story:s,uploads:uploads.slice(0,count),recording:draftAudio,rate:+$('rate').value});
   i=0;
   render();
   $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집했습니다. 직접 입력한 그림 ${book.uploads.filter(Boolean).length}장 적용 완료. 오른쪽 미리보기에서 확인하세요.`;
-  $('publishStatus').textContent='미리보기를 확인한 후 최종 동화책 출판 버튼을 눌러 주세요.'; if(window.matchMedia('(max-width:760px)').matches) $('preview').scrollIntoView({behavior:'smooth',block:'start'});
+  $('publishStatus').textContent='미리보기를 확인한 후 최종 동화책 저장을 누르세요. 제작 중인 작품은 공개되지 않습니다.'; if(window.matchMedia('(max-width:760px)').matches) $('preview').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
+const SAMPLE_STORY='초록 숲에 작은 토끼가 살았어요. 토끼는 밤하늘의 별을 좋아했답니다.\n\n어느 날 반짝이는 씨앗 하나가 숲에 떨어졌어요. 토끼는 조심스럽게 씨앗을 품에 안았어요.\n\n토끼는 친구 여우와 다람쥐를 불러 씨앗을 어디에 심을지 의논했어요.\n\n셋은 달빛이 가장 잘 비치는 언덕으로 올라가 작은 구멍을 팠어요.\n\n토끼는 씨앗에 맑은 물을 주고, 친구들은 따뜻한 노래를 불러 주었어요.\n\n그러자 씨앗이 반짝이며 싹을 틔우기 시작했어요.\n\n다음 날 아침, 언덕에는 별 모양의 꽃이 활짝 피어 있었어요.\n\n친구들은 별꽃 아래 모여 소원을 말하며 오래도록 웃었답니다.';
+function buildBook(b){
+  b.pages=splitToCount(b.story,b.pageCount);
+  const rules={space:/우주|별빛|우주선|행성/,sea:/바다|물고기|고래|파도/,castle:/성문|왕궁|마법의 성|공주/,farm:/농장|돼지|양떼/,winter:/겨울|눈꽃|눈덮|눈이/,garden:/꽃밭|정원|나비/,mountain:/산마을|산봉우리|산길/,forest:/숲|나무|토끼/};
+  const used=new Set(); b.imagePlan=b.pages.map(t=>{const k=[...Object.keys(rules).filter(k=>rules[k].test(t)),b.theme,...Object.keys(BUILTIN)].find(k=>BUILTIN[k]&&!used.has(k));used.add(k);return k;});
+  return b;
+}
+const sampleBook=()=>buildBook({title:'별빛 씨앗을 찾은 토끼',author:'명도재 동화창작교실',topic:'친구와 함께 키우는 기쁨',theme:'forest',pageCount:8,story:SAMPLE_STORY,uploads:[]});
 $('sample').onclick=()=>{
-  $('title').value='별빛 씨앗을 찾은 토끼';
-  $('story').value='초록 숲에 작은 토끼가 살았어요. 토끼는 밤하늘의 별을 좋아했답니다.\n\n어느 날 반짝이는 씨앗 하나가 숲에 떨어졌어요. 토끼는 조심스럽게 씨앗을 품에 안았어요.\n\n토끼는 친구 여우와 다람쥐를 불러 씨앗을 어디에 심을지 의논했어요.\n\n셋은 달빛이 가장 잘 비치는 언덕으로 올라가 작은 구멍을 팠어요.\n\n토끼는 씨앗에 맑은 물을 주고, 친구들은 따뜻한 노래를 불러 주었어요.\n\n그러자 씨앗이 반짝이며 싹을 틔우기 시작했어요.\n\n다음 날 아침, 언덕에는 별 모양의 꽃이 활짝 피어 있었어요.\n\n친구들은 별꽃 아래 모여 소원을 말하며 오래도록 웃었답니다.';
-  $('count').value='8';
-  $('style').value='forest';
-  updateGallery();
+  if($('story').value.trim()&&!window.confirm('입력한 원고를 예시 원고로 바꿀까요?'))return;
+  const b=sampleBook();
+  $('title').value=b.title;$('author').value=b.author;$('topic').value=b.topic;
+  $('story').value=b.story;$('count').value='8';$('style').value='forest';
+  updateGallery();$('make').click();
 };
+
 $('guide').onclick=()=>$('hint').classList.toggle('hide');
 $('prev').onclick=()=>{ if(book && i>0){ stop(); i--; render(); } };
 $('next').onclick=()=>{ if(book && i<book.pages.length-1){ stop(); i++; render(); } };
 
 function say(all){
-  if(!book) return;
-  if(!('speechSynthesis' in window)){ $('audio').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.'; return; }
+  if(!book)return;
   stop();
-  const u=new SpeechSynthesisUtterance(all?book.pages.join('\n'):book.pages[i]);
-  u.lang='ko-KR';
-  u.rate=+$('rate').value;
-  const v=speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith('ko'));
-  if(v) u.voice=v;
-  u.onerror=()=>{$('audio').textContent='음성 출력에 실패했습니다. 기기의 한국어 음성 설정을 확인하세요.'};
-  u.onend=()=>{$('audio').textContent='낭독 완료'};
-  speechSynthesis.speak(u);
+  const items=all?book.pages.map((text,page)=>({text,page})):[{text:book.pages[i],page:i}];
+  narration(items,+$('rate').value,$('audio'),page=>{i=page;render();});
 }
+$('recording').onplay=cancelSpeech;
 $('speak').onclick=()=>say(false);
 $('all').onclick=()=>say(true);
-$('stop').onclick=stop;
-
-$('save').onclick=()=>{
-  if(!book) return;
-  try{ localStorage.setItem('myeongdoStory', JSON.stringify(book)); $('status').textContent='현재 브라우저에 저장했습니다.'; }
-  catch(e){ $('status').textContent='저장할 수 없습니다.'; }
+$('stop').onclick=()=>{stop();$('audio').textContent='재생을 멈췄습니다.';};
+function dbRequest(mode, fn){
+  return new Promise((resolve,reject)=>{
+    const open=indexedDB.open('myeongdo-storybooks',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('books');
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      try{
+        const tx=db.transaction('books',mode),req=fn(tx.objectStore('books'));
+        tx.oncomplete=()=>{db.close();resolve(req.result);};
+        tx.onabort=tx.onerror=()=>{db.close();reject(tx.error);};
+      }catch(e){db.close();reject(e);}
+    };
+  });
+}
+$('save').onclick=async()=>{
+  if(!book||isSample||dirty||pending) return;
+  try{await dbRequest('readwrite',store=>store.put({...book,rate:+$('rate').value},'latest'));$('status').textContent='현재 브라우저에 원고·그림·첨부 음원을 저장했습니다.';}
+  catch(e){$('status').textContent='브라우저에 저장할 수 없습니다. 오른쪽에서 동화책을 HTML 파일로 저장해 주세요.';}
 };
-$('load').onclick=()=>{
+$('load').onclick=async()=>{
+  if(pending)return;
   try{
-    const b=JSON.parse(localStorage.getItem('myeongdoStory'));
+    const b=(await dbRequest('readonly',store=>store.get('latest')).catch(()=>null))||JSON.parse(localStorage.getItem('myeongdoStory'));
     if(!b){ $('status').textContent='저장된 동화가 없습니다.'; return; }
-    stop(); book=b; i=0; uploads=Array.from({length:8},(_,j)=>typeof b.uploads?.[j]==='string'&&/^data:image\/jpeg;base64,/.test(b.uploads[j])?b.uploads[j]:null); book.uploads=uploads.slice(0,b.pages.length);
+    stop(); isSample=false;dirty=false; book=b; i=0; draftAudio=b.recording||null; $('narrationFile').value=''; syncRecording(); uploads=Array.from({length:8},(_,j)=>typeof b.uploads?.[j]==='string'&&/^data:image\/jpeg;base64,/.test(b.uploads[j])?b.uploads[j]:null); book.uploads=uploads.slice(0,b.pages.length);
     $('title').value=b.title||'';
     $('author').value=b.author||'';
+    $('topic').value=b.topic||'';$('rate').value=String(b.rate||1);
+    $('publishStatus').textContent='불러온 동화책도 HTML로 저장할 수 있습니다.';
     $('story').value=b.story||'';
     $('style').value=b.theme||'forest';
     $('count').value=String(b.pageCount || (b.pages?b.pages.length:4));
@@ -386,14 +421,42 @@ $('load').onclick=()=>{
   }catch(e){ $('status').textContent='저장 원고를 읽을 수 없습니다.'; }
 };
 
+function readerInit(){
+  const id=id=>document.getElementById(id);
+  const leaves=Array.from(document.querySelectorAll('.leaf'));
+  const player=id('recording');
+  let n=0;
+  function renderLeaf(){
+    leaves.forEach((e,j)=>e.hidden=j!==n);
+    id('num').textContent=n===0?'표지':n+' / '+(leaves.length-1);
+    id('prev').disabled=n===0;id('next').disabled=n===leaves.length-1;
+  }
+  function go(dir){cancelSpeech();n=Math.max(0,Math.min(leaves.length-1,n+dir));renderLeaf();}
+  id('prev').onclick=()=>go(-1);id('next').onclick=()=>go(1);
+  function read(all){
+    if(player)player.pause();
+    const src=all?leaves.slice(1):[leaves[n]];
+    const items=src.map(e=>({page:leaves.indexOf(e),text:e.querySelector('.readText').textContent}));
+    narration(items,+id('rate').value,id('audioStatus'),p=>{n=p;renderLeaf();});
+  }
+  id('read').onclick=()=>read(false);id('all').onclick=()=>read(true);
+  id('stop').onclick=()=>{cancelSpeech();if(player)player.pause();id('audioStatus').textContent='재생을 멈췄습니다.';};
+  if(player)player.onplay=cancelSpeech;
+  id('print').onclick=()=>window.print();
+  renderLeaf();
+}
 $('publish').onclick=()=>{
- if(!book)return;
- const title=escapeHtml(book.title), author=escapeHtml(book.author);
- const pages=book.pages.map((p,j)=>'<article class="leaf" hidden><div class="picture">'+pageImage(book.theme,j,p,book.pages.length)+'</div><p>'+escapeHtml(p)+'</p><small>'+(j+1)+' / '+book.pages.length+'</small></article>').join('');
- const cover='<article class="leaf cover"><h1>'+title+'</h1><div class="picture">'+pageImage(book.theme,0,book.pages[0],book.pages.length)+'</div><h2>글 · '+author+'</h2><p>명도재 동화 창작교실</p></article>';
- const reader='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{background:#eee7f7;color:#302b3c;margin:0;font:20px/1.8 system-ui,sans-serif}main{max-width:760px;margin:20px auto;padding:12px}.leaf{background:#fffdf7;border-radius:16px;padding:24px;box-shadow:0 6px 24px #0002;min-height:350px}.picture img,.picture svg{display:block;width:100%;max-height:58vh;object-fit:contain}.leaf p{white-space:pre-wrap;overflow-wrap:anywhere}.cover{text-align:center}.leaf small{display:block;text-align:center}nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0;flex-wrap:wrap}button{border:0;border-radius:9px;background:#51418a;color:white;padding:12px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.4}@media print{nav{display:none}.leaf,.leaf[hidden]{display:block!important;break-after:page;box-shadow:none}.leaf:last-child{break-after:auto}.picture img,.picture svg{max-height:145mm}@page{size:A4;margin:15mm}}</style></head><body><main>'+cover+pages+'<nav><button id="prev">◀ 이전</button><span id="num"></span><button id="next">다음 ▶</button><button id="read">🔊 읽기</button><button id="print">PDF / 인쇄</button></nav></main><scr'+'ipt>const leaves=[...document.querySelectorAll(".leaf")];let n=0;function show(){leaves.forEach((e,j)=>e.hidden=j!==n);document.getElementById("num").textContent=n===0?"표지":n+" / "+(leaves.length-1);document.getElementById("prev").disabled=n===0;document.getElementById("next").disabled=n===leaves.length-1}document.getElementById("prev").onclick=()=>{if(n>0)n--;show()};document.getElementById("next").onclick=()=>{if(n<leaves.length-1)n++;show()};document.getElementById("read").onclick=()=>{if(!("speechSynthesis" in window)){alert("음성 읽기를 지원하지 않는 브라우저입니다.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(leaves[n].innerText);u.lang="ko-KR";speechSynthesis.speak(u)};document.getElementById("print").onclick=()=>window.print();show();</scr'+'ipt></body></html>';
- const url=URL.createObjectURL(new Blob([reader],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=book.title.replace(/[\\/:*?"<>|]/g,'_')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
- $('publishStatus').textContent='전자책 HTML 파일 저장을 요청했습니다. 내려받은 파일을 열어 책장을 넘기거나 PDF로 인쇄할 수 있어요.';
+ if(!book||isSample||dirty||pending)return;
+ const title=escapeHtml(book.title), author=escapeHtml(book.author),topic=escapeHtml(book.topic||'');
+ const pages=book.pages.map((p,j)=>'<article class="leaf" hidden><div class="picture">'+pageImage(book.theme,j,p,book.pages.length)+'</div><p class="readText">'+escapeHtml(p)+'</p><small>'+(j+1)+' / '+book.pages.length+'</small></article>').join('');
+ const cover='<article class="leaf cover"><h1 class="readText">'+title+'</h1><div class="picture">'+pageImage(book.theme,0,book.pages[0],book.pages.length)+'</div><h2>글 · '+author+'</h2>'+(topic?'<p>주제 · '+topic+'</p>':'')+'<small>명도재 동화 창작교실</small></article>';
+ const audio=book.recording?.data;
+ const track=typeof audio==='string'&&/^data:audio\/(?:mpeg|wav|ogg|mp4|aac|webm);base64,[A-Za-z0-9+/=]+$/.test(audio)?'<p>첨부 낭독 음원</p><audio id="recording" controls preload="metadata" src="'+audio+'"></audio>':'';
+ const rate=+$('rate').value;
+ const speeds=[['0.8','느리게'],['1','보통'],['1.2','빠르게']].map(([v,label])=>'<option value="'+v+'"'+(+v===rate?' selected':'')+'>'+label+'</option>').join('');
+ const reader='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{background:#eee7f7;color:#302b3c;margin:0;font:18px/1.8 system-ui,sans-serif}main{max-width:760px;margin:20px auto;padding:12px}.leaf{background:#fffdf7;border-radius:16px;padding:clamp(12px,3vw,24px);box-shadow:0 6px 24px #0002}.picture{aspect-ratio:16/9;background:#f4f0e8;border-radius:10px;overflow:hidden}.picture img,.picture svg{display:block;width:100%;height:100%;object-fit:contain}.leaf p{white-space:pre-wrap;overflow-wrap:anywhere}.cover{text-align:center}.leaf small{display:block;text-align:center}nav,.buttons{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap}button,select{border:0;border-radius:9px;background:#51418a;color:white;padding:10px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.4}audio{max-width:100%;width:100%}button:focus-visible,select:focus-visible{outline:3px solid #ad5900}@media print{nav,aside{display:none}.leaf,.leaf[hidden]{display:block!important;break-after:page;box-shadow:none}.leaf:last-of-type{break-after:auto}@page{size:A4;margin:15mm}}</style></head><body><main>'+cover+pages+'<nav aria-label="책장 넘기기"><button id="prev">◀ 이전</button><span id="num" aria-live="polite"></span><button id="next">다음 ▶</button></nav><aside><label for="rate">낭독 속도 </label><select id="rate">'+speeds+'</select><div class="buttons"><button id="read">🔊 현재 쪽 읽기</button><button id="all">전체 읽기</button><button id="stop">멈춤</button><button id="print">PDF / 인쇄</button></div><p id="audioStatus" role="status">자동 낭독은 기기의 한국어 음성을 사용합니다.</p>'+track+'</aside></main><scr'+'ipt>let speechRun=0,speaking=null;'+cancelSpeech.toString()+';'+narration.toString()+';('+readerInit.toString()+')();</scr'+'ipt></body></html>';
+ const url=URL.createObjectURL(new Blob([reader],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=book.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,80)+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('publishStatus').textContent='전자책 HTML 다운로드를 시작했습니다. 내려받은 파일을 브라우저로 열면 그림·글·낭독을 함께 볼 수 있습니다.';
 };
 $('pdf').onclick=()=>{
   if(!book) return;
@@ -417,9 +480,9 @@ $('txt').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-function setPending(delta){pending+=delta;$('make').disabled=pending>0;$('publish').disabled=pending>0||!book;}
+function setPending(delta){pending+=delta;$('make').disabled=pending>0;$('publish').disabled=pending>0||!book||isSample||dirty;$('save').disabled=pending>0||isSample||dirty;}
 function syncUploads(){
- if(book){book.uploads=uploads.slice(0,book.pages.length);render();}
+ if(book&&!isSample){book.uploads=uploads.slice(0,book.pages.length);render();}
  updateGallery();
 }
 function persistPictures(){
@@ -452,10 +515,12 @@ function imageData(file){
       img.onerror=reject;
       img.onload=()=>{
         const c=document.createElement('canvas');
-        const scale=Math.min(1,1200/Math.max(img.width,img.height));
-        c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+        c.width=1280;c.height=720;
+        const scale=Math.min(c.width/img.naturalWidth,c.height/img.naturalHeight);
+        const w=Math.round(img.naturalWidth*scale),h=Math.round(img.naturalHeight*scale);
         const ctx=c.getContext('2d');
-        ctx.fillStyle='white'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+        ctx.fillStyle='#f4f0e8';ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img,Math.round((c.width-w)/2),Math.round((c.height-h)/2),w,h);
         resolve(c.toDataURL('image/jpeg',.82));
       };
       img.src=reader.result;
@@ -464,19 +529,45 @@ function imageData(file){
   });
 }
 $('pictures').onchange=async()=>{
- const fs=[...$('pictures').files].slice(0,8);if(!fs.length)return;
+ const fs=[...$('pictures').files];if(!fs.length)return;
+ if(fs.length>8){$('pictureStatus').textContent='그림은 한 번에 8장까지 선택할 수 있습니다.';$('pictures').value='';return;}
  const epoch=++uploadEpoch;const versions=slotVersions.map((_,j)=>++slotVersions[j]);setPending(1);
- try{const imgs=await Promise.all(fs.map(imageData));if(epoch===uploadEpoch){imgs.forEach((src,j)=>{if(versions[j]===slotVersions[j])uploads[j]=src});if(imgs.length>+$('count').value)$('count').value=imgs.length<=6?'6':'8';persistPictures();syncUploads();}}
+ try{const imgs=await Promise.all(fs.map(imageData));if(epoch===uploadEpoch){imgs.forEach((src,j)=>{if(versions[j]===slotVersions[j])uploads[j]=src});if(imgs.length>+$('count').value){$('count').value=imgs.length<=6?'6':'8';markDirty();}persistPictures();syncUploads();}}
  catch(e){$('pictureStatus').textContent='그림을 읽지 못했습니다. JPG 또는 PNG 파일을 선택하세요.';}
  finally{setPending(-1);$('pictures').value='';}
 };
 $('clearPictures').onclick=()=>{uploadEpoch++;slotVersions.forEach((_,j)=>slotVersions[j]++);uploads=Array(8).fill(null);persistPictures();syncUploads();};
 $('style').addEventListener('change',()=>{
-  if(book){ book.theme=$('style').value; render(); }
+  if(book&&!isSample){ book.theme=$('style').value; render(); }
   else $('art').innerHTML=pageImage($('style').value,0,'',+$('count').value);
   updateGallery();
 });
-$('count').addEventListener('change',()=>{updateGallery();if(book&&book.pages.length!==+$('count').value)$('status').textContent='변경한 쪽수를 적용하려면 동화책 만들기를 다시 눌러 주세요.';});
-updateGallery();
+function markDirty(){
+  if(isSample||!book)return;
+  dirty=true;$('publish').disabled=true;$('save').disabled=true;
+  $('status').textContent='바뀐 내용을 반영하려면 동화책 만들기를 다시 눌러 주세요.';
+}
+for(const id of ['title','author','topic','story','count'])$(id).addEventListener(id==='count'?'change':'input',markDirty);
+$('count').addEventListener('change',updateGallery);
+function syncRecording(){
+  $('recordingStatus').textContent=draftAudio?'첨부: '+draftAudio.name+' · 최종 HTML에도 포함됩니다.':'MP3 권장 · 최대 20 MB. 음원이 없어도 브라우저 낭독을 쓸 수 있습니다.';
+  $('removeNarration').disabled=!draftAudio;
+  if(book&&!isSample){book.recording=draftAudio;render();}
+}
+$('narrationFile').onchange=()=>{
+  const input=$('narrationFile'),file=input.files[0];input.value='';
+  if(!file)return;
+  const ext=file.name.split('.').pop()?.toLowerCase();
+  const types={mp3:'mpeg',wav:'wav',ogg:'ogg',m4a:'mp4',aac:'aac',webm:'webm'};
+  const mime=Object.hasOwn(types,ext)?types[ext]:null;
+  if(!mime||!file.size||file.size>20*1024*1024){$('recordingStatus').textContent='20 MB 이하의 MP3, WAV, OGG, M4A, AAC 또는 WebM 음원을 선택하세요.';return;}
+  const version=++audioVersion,fr=new FileReader();setPending(1);
+  fr.onload=()=>{if(version===audioVersion){draftAudio={name:file.name,data:'data:audio/'+mime+';base64,'+String(fr.result).split(',')[1]};syncRecording();}};
+  fr.onerror=()=>{$('recordingStatus').textContent='음원을 읽지 못했습니다. 파일을 다시 선택해 주세요.';};
+  fr.onloadend=()=>setPending(-1);
+  fr.readAsDataURL(file);
+};
+$('removeNarration').onclick=()=>{audioVersion++;draftAudio=null;syncRecording();};
+book=sampleBook();updateGallery();
 </script>
 </html>
