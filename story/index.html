@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>명도재 동화 만들기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8ed;color:#302b3c;font:17px/1.65 system-ui,sans-serif}
+header{background:#51418a;color:white;padding:36px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,5vw,44px)}
+header p{margin:8px 0}
+main{max-width:1120px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section{background:white;border:1px solid #eadfce;border-radius:22px;padding:24px;box-shadow:0 6px 22px #493b2010}
+h2{margin:0 0 18px;color:#51418a}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfc6df;border-radius:10px;font:inherit;background:#fffcf8;color:inherit}
+textarea{resize:vertical}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:#ede8fa;color:#403371;font:600 15px system-ui;margin:4px 2px}
+button.primary{background:#51418a;color:white;width:100%;padding:16px;font-size:18px;margin-top:18px}
+button:focus-visible{outline:3px solid orange}
+small{color:#625e70}
+#art{height:260px;border-radius:16px;overflow:hidden;background:#e3f2ff}
+#art svg,#art img{width:100%;height:100%;object-fit:contain}
+.sheet img{width:100%;height:250px;object-fit:contain}
+#gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+#pageText{min-height:135px;white-space:pre-wrap;font-size:19px;line-height:1.85}
+#bookTitle{font-size:25px;margin:12px 0 0}
+#status{min-height:25px;color:#51418a}
+nav{display:flex;justify-content:space-between;align-items:center}
+footer{text-align:center;padding:22px;color:#625e70}
+.tools{display:flex;flex-wrap:wrap}
+.hide{display:none}
+.badge{display:inline-block;background:#f3efff;color:#51418a;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-top:8px}
+@media(max-width:760px){main{grid-template-columns:1fr}section{padding:18px}}
+@media print{header,footer,#editor,#preview{display:none}main{display:block}#print{display:block!important}.sheet{break-after:page;padding:20px}.sheet svg,.sheet img{width:100%;height:250px}.sheet:last-child{break-after:auto}}
+</style>
+<header>
+  <h1>📚 명도재 동화 만들기</h1>
+  <p>글로 펼치는 나만의 상상 그림책</p>
+  <div class="badge">페이지마다 다른 예시 삽화 자동 배치</div>
+</header>
+<main>
+  <section id="editor">
+    <h2>✏️ 나의 동화 쓰기</h2>
+    <label for="author">작가 이름</label>
+    <input id="author" placeholder="예: 동화작가 도윤이">
+    <label for="title">동화 제목</label>
+    <input id="title" placeholder="동화 제목을 써 보세요">
+    <label for="story">동화 원고</label>
+    <textarea id="story" rows="10" placeholder="옛날 어느 숲에 작은 토끼가 살았어요. 이야기를 자유롭게 써 보세요. 문단을 빈 줄로 구분하면 장면으로 나눌 수 있어요."></textarea>
+    <div class="tools">
+      <button id="sample">예시 동화 넣기</button>
+      <button id="guide">기승전결 쓰기 도움말</button>
+    </div>
+    <p id="hint" class="hide">기: 주인공과 배경을 소개해요.<br>승: 새로운 사건이 일어나요.<br>전: 어려움을 해결해요.<br>결: 이야기를 마무리해요.</p>
+
+    <label for="count">그림책 쪽수</label>
+    <select id="count"><option>4</option><option>6</option><option>8</option></select>
+
+    <label for="style">삽화 테마</label>
+    <select id="style">
+      <option value="forest">초록 숲</option>
+      <option value="space">별빛 우주</option>
+      <option value="sea">푸른 바다</option>
+      <option value="castle">마법의 성</option>
+      <option value="farm">행복한 농장</option>
+      <option value="winter">눈꽃 겨울나라</option>
+      <option value="garden">꽃이 피는 정원</option>
+      <option value="mountain">구름 위 산마을</option>
+      <option value="city">꿈꾸는 도시</option>
+      <option value="rainbow">무지개 꿈나라</option>
+    </select>
+    <small>기본 예시그림 모드에서는 선택한 테마의 장면 예시를 바탕으로 쪽수에 맞춰 각각 다른 그림이 자동으로 들어갑니다. 직접 그림을 넣으면 선택한 그림이 페이지 순서대로 배치됩니다.</small>
+
+    <label for="pictures">예시 그림 / 나의 삽화 넣기</label>
+    <input id="pictures" type="file" accept="image/*" multiple>
+    <div id="gallery" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"></div>
+    <button id="clearPictures">선택한 테마의 그림 지우기</button>
+    <small id="pictureStatus" role="status"></small>
+
+    <button class="primary" id="make">✨ 내 동화책 만들기</button>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="preview">
+    <h2>📖 그림책 미리보기</h2>
+    <div id="art"></div>
+    <h3 id="bookTitle">나만의 동화책</h3>
+    <small id="byline">작가 이름</small>
+    <p id="pageText">왼쪽에 동화 원고를 입력하고 동화책 만들기를 눌러 보세요.</p>
+    <nav>
+      <button id="prev">◀ 이전</button>
+      <span id="pageNum">0 / 0</span>
+      <button id="next">다음 ▶</button>
+    </nav>
+    <hr>
+    <label for="rate">낭독 속도</label>
+    <select id="rate"><option value="0.8">느리게</option><option value="1" selected>보통</option><option value="1.2">빠르게</option></select>
+    <div class="tools">
+      <button id="speak">🔊 현재 쪽 읽기</button>
+      <button id="all">전체 읽기</button>
+      <button id="stop">■ 멈춤</button>
+      <button id="save">💾 저장</button>
+      <button id="load">불러오기</button>
+      <button id="pdf">PDF / 인쇄</button>
+      <button id="txt">원고 다운로드</button>
+    </div>
+    <small id="audio" role="status">음성은 브라우저와 기기에 설치된 한국어 음성을 사용합니다.</small>
+  </section>
+
+  <div id="print" class="hide"></div>
+</main>
+<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.4</footer>
+<script>
+const $=id=>document.getElementById(id);
+let book=null, i=0;
+let pictures={};
+try{pictures=JSON.parse(localStorage.getItem('myeongdoPictures')||'{}')||{}}catch(e){}
+
+const THEME_META={
+  forest:{bg:'#dff3dc', hill:'#8cc088', hill2:'#72ad74', sky2:'#fff3ad', accent:'#5a9b63', name:'초록 숲'},
+  space:{bg:'#2e2d64', hill:'#6b67a7', hill2:'#595589', sky2:'#ffe38a', accent:'#ffda79', name:'별빛 우주'},
+  sea:{bg:'#c6effa', hill:'#63c4d7', hill2:'#36a7be', sky2:'#fff0b3', accent:'#4a91d8', name:'푸른 바다'},
+  castle:{bg:'#f1e4fb', hill:'#cfb8e7', hill2:'#b59ad7', sky2:'#ffd49d', accent:'#8a66b6', name:'마법의 성'},
+  farm:{bg:'#fff0c7', hill:'#a8ce77', hill2:'#e0bb75', sky2:'#ffd468', accent:'#ca6c54', name:'행복한 농장'},
+  winter:{bg:'#e8f1ff', hill:'#ffffff', hill2:'#d2e4f3', sky2:'#b3d3ff', accent:'#88aac0', name:'눈꽃 겨울나라'},
+  garden:{bg:'#ffeef4', hill:'#c7e2a6', hill2:'#a9d389', sky2:'#ffc6d4', accent:'#e58aa7', name:'꽃이 피는 정원'},
+  mountain:{bg:'#dff2fb', hill:'#9fbfd0', hill2:'#7da1b5', sky2:'#ffe39b', accent:'#9c725e', name:'구름 위 산마을'},
+  city:{bg:'#e7ebfe', hill:'#b7b9d1', hill2:'#9ca3c2', sky2:'#ffe5a3', accent:'#7e8fb2', name:'꿈꾸는 도시'},
+  rainbow:{bg:'#fff4f8', hill:'#d8ceef', hill2:'#c7bbe5', sky2:'#ffd1dc', accent:'#a98ed7', name:'무지개 꿈나라'}
+};
+
+const SCENE_NAMES=['시작 장면','만남 장면','발견 장면','여행 장면','도전 장면','도움 장면','기쁨 장면','마무리 장면'];
+
+function escapeHtml(s){return String(s).replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function pageImage(theme, p, text, total){
+  const images=pictures[theme];
+  if(images?.length){
+    return `<img alt="동화 삽화" src="${images[p%images.length]}">`;
+  }
+  return defaultArt(theme, p, text, total);
+}
+
+function inferStoryMood(text=''){
+  const t=text.replace(/\s+/g,'');
+  if(/밤|별|달|우주|은하/.test(t)) return 'night';
+  if(/바다|물고기|파도|배|고래/.test(t)) return 'water';
+  if(/눈|겨울|얼음|하얀/.test(t)) return 'snow';
+  if(/꽃|나비|향기|정원/.test(t)) return 'flower';
+  return 'day';
+}
+
+function sky(theme,text){
+  const meta=THEME_META[theme]||THEME_META.forest;
+  const mood=inferStoryMood(text);
+  if(theme==='space'){
+    return `<rect width="400" height="240" fill="${meta.bg}"/>
+      ${[24,60,95,140,190,240,280,325,365].map((x,n)=>`<circle cx="${x}" cy="${25+(n*17)%95}" r="${(n%3)+2}" fill="white"/>`).join('')}
+      <circle cx="320" cy="48" r="30" fill="#ffe18f"/>`;
+  }
+  if(mood==='night'){
+    return `<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#4f65a5"/><stop offset="100%" stop-color="${meta.bg}"/></linearGradient></defs>
+      <rect width="400" height="240" fill="url(#g)"/>
+      ${[24,60,95,140,190,240,280,325,365].map((x,n)=>`<circle cx="${x}" cy="${25+(n*17)%95}" r="${(n%3)+2}" fill="white" opacity=".9"/>`).join('')}
+      <circle cx="318" cy="48" r="24" fill="#fff3c2"/>`;
+  }
+  if(mood==='snow'){
+    return `<rect width="400" height="240" fill="${meta.bg}"/>
+      <circle cx="320" cy="45" r="28" fill="#d8e6f7"/>
+      ${[20,55,90,140,185,215,260,310,360].map((x,n)=>`<circle cx="${x}" cy="${18+(n*23)%120}" r="4" fill="white" opacity=".9"/>`).join('')}`;
+  }
+  return `<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${meta.bg}"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#g)"/>
+    <circle cx="320" cy="45" r="28" fill="${meta.sky2}"/>`;
+}
+
+function ground(theme){
+  const meta=THEME_META[theme]||THEME_META.forest;
+  if(theme==='sea'){
+    return `<path d="M0 138 Q60 105 120 138 T240 138 T360 138 T420 138 V240 H0Z" fill="${meta.hill}"/>
+            <path d="M0 186 Q70 152 140 186 T280 186 T420 186 V240 H0Z" fill="${meta.hill2}"/>`;
+  }
+  if(theme==='city'){
+    return `<rect y="194" width="400" height="46" fill="${meta.hill}"/><path d="M0 217 H400" stroke="white" stroke-width="3" stroke-dasharray="20 14"/>`;
+  }
+  return `<path d="M0 165 Q90 105 200 165 T400 165 V240 H0Z" fill="${meta.hill}"/>
+          <path d="M0 198 Q120 150 240 192 T400 195 V240 H0Z" fill="${meta.hill2}"/>`;
+}
+
+function themeBackdrop(theme,p){
+  switch(theme){
+    case 'forest': return `<g opacity=".96"><rect x="22" y="85" width="12" height="90" fill="#8f6f55"/><circle cx="28" cy="74" r="38" fill="#62a97a"/><rect x="340" y="92" width="12" height="85" fill="#8f6f55"/><circle cx="346" cy="80" r="36" fill="#69b07e"/></g>`;
+    case 'castle': return `<g transform="translate(220 42)" fill="#c59ed5" stroke="#7c5aa4" stroke-width="2"><rect x="10" y="56" width="122" height="96"/><rect x="-4" y="26" width="32" height="126"/><rect x="114" y="26" width="32" height="126"/><path d="M-6 27 L12 -2 30 27 M112 27 L130 -2 148 27" fill="#8c65b3"/><path d="M55 152 V116 Q70 92 86 116 V152" fill="#7c5aa4"/></g>`;
+    case 'farm': return `<g><path d="M226 108 L294 58 362 108 V188 H226Z" fill="#cb6c57"/><path d="M214 110 L294 45 374 110" fill="none" stroke="#8a4940" stroke-width="10"/><rect x="275" y="132" width="38" height="56" fill="#fff0c7"/><rect x="45" y="135" width="62" height="28" rx="14" fill="#ffffff" opacity=".8"/></g>`;
+    case 'winter': return `<g><path d="M0 178 Q90 120 190 178 T400 178 V240 H0Z" fill="#ffffff" opacity=".9"/><g fill="#8baebf"><path d="M310 42 L272 112 H292 L258 160 H368 L336 112 H356Z"/><rect x="305" y="157" width="14" height="30"/></g></g>`;
+    case 'garden': return `<g>${flower(55,172,'#ef8ea8')}${flower(123,145,'#b79be5')}${flower(301,170,'#ffb069')}${flower(350,134,'#ef82a0')}</g>`;
+    case 'mountain': return `<g><path d="M18 188 L103 42 188 188 Z" fill="#8ea8b8"/><path d="M74 95 L103 42 132 95 Z" fill="#fff"/><path d="M215 188 L300 64 388 188 Z" fill="#7d98ad"/><path d="M270 113 L300 64 330 113 Z" fill="#fff"/></g>`;
+    case 'city': return `<g><rect x="15" y="95" width="44" height="99" fill="#8e97bd"/><rect x="70" y="58" width="55" height="136" fill="#a6b5d8"/><rect x="235" y="78" width="54" height="116" fill="#b39fcd"/><rect x="302" y="104" width="36" height="90" fill="#d3a7b8"/><rect x="347" y="70" width="42" height="124" fill="#8ca9c1"/>${windows()}</g>`;
+    case 'rainbow': return `<g fill="none" stroke-width="10"><path d="M55 170 A145 145 0 0 1 345 170" stroke="#e9959b"/><path d="M66 170 A134 134 0 0 1 334 170" stroke="#f3b47c"/><path d="M77 170 A123 123 0 0 1 323 170" stroke="#f4d77f"/><path d="M88 170 A112 112 0 0 1 312 170" stroke="#9acb9b"/><path d="M99 170 A101 101 0 0 1 301 170" stroke="#8db9df"/><path d="M110 170 A90 90 0 0 1 290 170" stroke="#b5a1db"/></g><g fill="white"><ellipse cx="38" cy="174" rx="40" ry="19"/><ellipse cx="360" cy="174" rx="40" ry="19"/></g>`;
+    case 'space': return `<g><path d="M18 192 Q115 130 205 192 T400 192 V240 H0Z" fill="#6e69a8"/></g>`;
+    case 'sea': return `<g>${fish(285,90,'#ffb36f')}${fish(338,66,'#7ec7ff')}${fish(82,78,'#f0899d')}</g>`;
+    default: return '';
+  }
+}
+
+function windows(){
+  let out='';
+  [[24,108,3],[79,70,5],[245,90,4],[309,116,3],[354,82,5]].forEach(([x,y,n])=>{
+    for(let j=0;j<n;j++) out += `<rect x="${x}" y="${y+j*22}" width="10" height="12" fill="#fff1bd"/>`;
+  });
+  return out;
+}
+function flower(x,y,c){return `<g transform="translate(${x} ${y})"><path d="M0 0 V48" stroke="#5b966c" stroke-width="5"/><g fill="${c}"><circle cx="-9" r="9"/><circle cx="9" r="9"/><circle cy="-9" r="9"/><circle cy="9" r="9"/></g><circle r="6" fill="#ffd56a"/></g>`}
+function fish(x,y,c){return `<g transform="translate(${x} ${y})"><ellipse rx="16" ry="10" fill="${c}"/><polygon points="16,0 29,-8 29,8" fill="${c}"/><circle cx="-6" cy="-1" r="2" fill="#333"/></g>`}
+
+function sceneProps(theme,p,text,total){
+  const stage = total>1 ? p/(total-1) : 0;
+  const x = 70 + (p%4)*44;
+  const y = 154 + ((p%2)*4);
+  const propX = 240 + (p%3)*18;
+  const cloud = (stage<.2)?`<g fill="white" opacity=".8"><ellipse cx="102" cy="50" rx="25" ry="12"/><ellipse cx="122" cy="50" rx="20" ry="10"/></g>`:'';
+  const item = [
+    `<path d="M${propX} 162 l18 -12 l18 12 l-18 12Z" fill="#ffd66b" stroke="#c28a2c" stroke-width="2"/>`,
+    `<path d="M${propX} 160 q14 -20 28 0 q-14 24 -28 0Z" fill="#ff9ab1" stroke="#cc6882" stroke-width="2"/>`,
+    `<circle cx="${propX+15}" cy="160" r="13" fill="#fff" stroke="#9b8cb0" stroke-width="2"/><path d="M${propX+5} 160 h20" stroke="#9b8cb0" stroke-width="2"/>`,
+    `<rect x="${propX}" y="146" width="32" height="22" rx="4" fill="#f7e7b0" stroke="#b6914d" stroke-width="2"/><path d="M${propX+5} 151 h22 M${propX+5} 157 h18" stroke="#b6914d" stroke-width="2"/>`,
+    `<path d="M${propX} 168 Q${propX+15} 132 ${propX+30} 168" fill="#7ac8ff" stroke="#3986b5" stroke-width="2"/>`,
+    `<g transform="translate(${propX+8} 150)"><circle r="7" fill="#ffd66b"/><path d="M0 -14 V-7 M0 7 V14 M-14 0 H-7 M7 0 H14 M-10 -10 L-5 -5 M5 5 L10 10 M-10 10 L-5 5 M5 -5 L10 -10" stroke="#ffd66b" stroke-width="3" stroke-linecap="round"/></g>`,
+    `<g transform="translate(${propX+12} 156)"><circle cx="-6" cy="0" r="8" fill="#ffb8c6"/><circle cx="6" cy="0" r="8" fill="#ffb8c6"/><path d="M-14 2 Q0 18 14 2" fill="#ff8da7"/></g>`,
+    `<path d="M${propX} 166 h32" stroke="#6f5aa6" stroke-width="4" stroke-linecap="round"/><circle cx="${propX+8}" cy="166" r="7" fill="#e1d0ff"/><circle cx="${propX+24}" cy="166" r="7" fill="#e1d0ff"/>`
+  ][p%8];
+  return `${cloud}${item}${character(x,y,p)}`;
+}
+
+function character(x,y,p){
+  return `<g transform="translate(${x} ${y})">
+    <path d="M-8 -16 Q-24 -66 -9 -58 Q5 -53 5 -15 M8 -16 Q10 -66 24 -58 Q34 -47 18 -12" fill="#fff4e7" stroke="#ae8e85" stroke-width="2"/>
+    <ellipse cy="29" rx="27" ry="31" fill="#fff4e7"/>
+    <circle r="25" fill="#fff4e7"/>
+    <circle cx="-8" cy="-3" r="2.8" fill="#44374d"/>
+    <circle cx="9" cy="-3" r="2.8" fill="#44374d"/>
+    <path d="M-3 6 Q0 10 4 6" stroke="#b67586" fill="none"/>
+    <circle cx="-17" cy="7" r="5" fill="#efb4bd"/>
+    <circle cx="17" cy="7" r="5" fill="#efb4bd"/>
+    ${p%2===0?`<path d="M-10 32 Q0 42 10 32" stroke="#d49e56" stroke-width="6" fill="none" stroke-linecap="round"/>`:''}
+  </g>`;
+}
+
+function sceneCaption(p){
+  return SCENE_NAMES[p % SCENE_NAMES.length];
+}
+
+function defaultArt(theme,p,text='',total=8){
+  const meta=THEME_META[theme]||THEME_META.forest;
+  const safeText=escapeHtml(text.slice(0,46));
+  return `<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${meta.name} 동화 삽화">
+      ${sky(theme,text)}
+      ${ground(theme)}
+      ${themeBackdrop(theme,p)}
+      ${sceneProps(theme,p,text,total)}
+      <rect x="14" y="14" rx="12" ry="12" width="116" height="26" fill="#ffffffcc"/>
+      <text x="24" y="32" font-size="13" font-family="system-ui" fill="#51418a" font-weight="700">${sceneCaption(p)}</text>
+      ${safeText?`<rect x="14" y="204" rx="10" ry="10" width="222" height="22" fill="#ffffffcc"/><text x="24" y="219" font-size="11" font-family="system-ui" fill="#5f5572">${safeText}</text>`:''}
+    </svg>`;
+}
+
+function render(){
+  if(!book) return;
+  $('art').innerHTML = pageImage(book.theme, i, book.pages[i], book.pages.length);
+  $('bookTitle').textContent = book.title;
+  $('byline').textContent = '글 · ' + book.author;
+  $('pageText').textContent = book.pages[i];
+  $('pageNum').textContent = `${i+1} / ${book.pages.length}`;
+  $('prev').disabled = i===0;
+  $('next').disabled = i===book.pages.length-1;
+}
+
+function sentenceParts(s){
+  const byBlank=s.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(byBlank.length>1) return byBlank;
+  const bySentence=s.match(/[^.!?。！？\n]+[.!?。！？]*|[^\n]+/g)?.map(x=>x.trim()).filter(Boolean) || [s.trim()];
+  return bySentence.length ? bySentence : [s.trim()];
+}
+
+function splitToCount(s,n){
+  const parts=sentenceParts(s);
+  const clean=parts.filter(Boolean);
+  if(clean.length>=n){
+    const out=[];
+    for(let j=0;j<n;j++){
+      out.push(clean.slice(Math.floor(j*clean.length/n), Math.floor((j+1)*clean.length/n)).join('\n\n'));
+    }
+    return out.filter(Boolean);
+  }
+  const plain=s.replace(/\s+/g,' ').trim();
+  if(!plain) return Array.from({length:n},()=> '');
+  const len=Math.max(1, Math.ceil(plain.length/n));
+  const chunks=[];
+  let current='';
+  plain.split(/(?<=[.!?。！？])\s+|\s+/).forEach(word=>{
+    if(!word) return;
+    const test=(current?current+' ':'')+word;
+    if(current && test.length>len && chunks.length<n-1){
+      chunks.push(current.trim());
+      current=word;
+    }else current=test;
+  });
+  if(current.trim()) chunks.push(current.trim());
+  while(chunks.length<n){
+    chunks.push(chunks[chunks.length-1] || plain);
+  }
+  return chunks.slice(0,n);
+}
+
+function stop(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+
+$('make').onclick=()=>{
+  const s=$('story').value.trim();
+  if(!s){ $('status').textContent='동화 원고를 먼저 입력해 주세요.'; return; }
+  stop();
+  const count = +$('count').value;
+  book={
+    title:$('title').value.trim()||'나의 동화',
+    author:$('author').value.trim()||'동화작가 도윤이',
+    theme:$('style').value,
+    pageCount:count,
+    pages:splitToCount(s, count),
+    story:s
+  };
+  i=0;
+  render();
+  $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집하고, 페이지마다 다른 삽화를 자동으로 배치했습니다.`;
+};
+
+$('sample').onclick=()=>{
+  $('title').value='별빛 씨앗을 찾은 토끼';
+  $('story').value='초록 숲에 작은 토끼가 살았어요. 토끼는 밤하늘의 별을 좋아했답니다.\n\n어느 날 반짝이는 씨앗 하나가 숲에 떨어졌어요. 토끼는 조심스럽게 씨앗을 품에 안았어요.\n\n토끼는 친구 여우와 다람쥐를 불러 씨앗을 어디에 심을지 의논했어요.\n\n셋은 달빛이 가장 잘 비치는 언덕으로 올라가 작은 구멍을 팠어요.\n\n토끼는 씨앗에 맑은 물을 주고, 친구들은 따뜻한 노래를 불러 주었어요.\n\n그러자 씨앗이 반짝이며 싹을 틔우기 시작했어요.\n\n다음 날 아침, 언덕에는 별 모양의 꽃이 활짝 피어 있었어요.\n\n친구들은 별꽃 아래 모여 소원을 말하며 오래도록 웃었답니다.';
+  $('count').value='8';
+  $('style').value='forest';
+  updateGallery();
+};
+$('guide').onclick=()=>$('hint').classList.toggle('hide');
+$('prev').onclick=()=>{ if(book && i>0){ stop(); i--; render(); } };
+$('next').onclick=()=>{ if(book && i<book.pages.length-1){ stop(); i++; render(); } };
+
+function say(all){
+  if(!book) return;
+  if(!('speechSynthesis' in window)){ $('audio').textContent='이 브라우저는 음성 읽기를 지원하지 않습니다.'; return; }
+  stop();
+  const u=new SpeechSynthesisUtterance(all?book.pages.join('\n'):book.pages[i]);
+  u.lang='ko-KR';
+  u.rate=+$('rate').value;
+  const v=speechSynthesis.getVoices().find(v=>v.lang && v.lang.startsWith('ko'));
+  if(v) u.voice=v;
+  u.onerror=()=>{$('audio').textContent='음성 출력에 실패했습니다. 기기의 한국어 음성 설정을 확인하세요.'};
+  u.onend=()=>{$('audio').textContent='낭독 완료'};
+  speechSynthesis.speak(u);
+}
+$('speak').onclick=()=>say(false);
+$('all').onclick=()=>say(true);
+$('stop').onclick=stop;
+
+$('save').onclick=()=>{
+  if(!book) return;
+  try{ localStorage.setItem('myeongdoStory', JSON.stringify(book)); $('status').textContent='현재 브라우저에 저장했습니다.'; }
+  catch(e){ $('status').textContent='저장할 수 없습니다.'; }
+};
+$('load').onclick=()=>{
+  try{
+    const b=JSON.parse(localStorage.getItem('myeongdoStory'));
+    if(!b){ $('status').textContent='저장된 동화가 없습니다.'; return; }
+    stop(); book=b; i=0;
+    $('title').value=b.title||'';
+    $('author').value=b.author||'';
+    $('story').value=b.story||'';
+    $('style').value=b.theme||'forest';
+    $('count').value=String(b.pageCount || (b.pages?b.pages.length:4));
+    render();
+    $('status').textContent='저장된 동화를 불러왔습니다.';
+  }catch(e){ $('status').textContent='저장 원고를 읽을 수 없습니다.'; }
+};
+
+$('pdf').onclick=()=>{
+  if(!book) return;
+  const el=$('print');
+  el.replaceChildren();
+  book.pages.forEach((p,j)=>{
+    const d=document.createElement('div'); d.className='sheet';
+    const h=document.createElement('h2'); h.textContent=book.title+' · '+(j+1)+'쪽';
+    const a=document.createElement('div'); a.innerHTML=pageImage(book.theme,j,p,book.pages.length);
+    const t=document.createElement('p'); t.textContent=p; t.style.whiteSpace='pre-wrap';
+    const by=document.createElement('small'); by.textContent='글 · '+book.author;
+    d.append(h,by,a,t); el.append(d);
+  });
+  window.print();
+};
+
+$('txt').onclick=()=>{
+  if(!book) return;
+  const url=URL.createObjectURL(new Blob([book.title+'\n글: '+book.author+'\n\n'+book.story],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download=book.title+'.txt'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+function updateGallery(){
+  const t=$('style').value;
+  const g=$('gallery');
+  g.replaceChildren();
+  (pictures[t]||[]).forEach(src=>{
+    const im=document.createElement('img'); im.src=src; im.alt='선택한 동화 삽화'; g.append(im);
+  });
+  if(book) render();
+  else $('art').innerHTML=pageImage(t,0,'',+$('count').value);
+}
+function persistPictures(){
+  try{ localStorage.setItem('myeongdoPictures', JSON.stringify(pictures)); $('pictureStatus').textContent='그림이 현재 브라우저에 저장되었습니다.'; }
+  catch(e){ $('pictureStatus').textContent='그림은 현재 작업에 적용되었지만 저장 공간이 부족합니다.'; }
+}
+function imageData(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        const c=document.createElement('canvas');
+        const scale=Math.min(1,1000/Math.max(img.width,img.height));
+        c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+        const ctx=c.getContext('2d');
+        ctx.fillStyle='white'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+        resolve(c.toDataURL('image/jpeg',.82));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+$('pictures').onchange=async()=>{
+  const t=$('style').value;
+  const fs=[...$('pictures').files].slice(0,8);
+  try{ pictures[t]=await Promise.all(fs.map(imageData)); persistPictures(); updateGallery(); }
+  catch(e){ $('pictureStatus').textContent='그림을 읽지 못했습니다. JPG 또는 PNG 파일을 선택하세요.'; }
+  $('pictures').value='';
+};
+$('clearPictures').onclick=()=>{ delete pictures[$('style').value]; persistPictures(); updateGallery(); };
+$('style').addEventListener('change',()=>{
+  if(book){ book.theme=$('style').value; render(); }
+  else $('art').innerHTML=pageImage($('style').value,0,'',+$('count').value);
+  updateGallery();
+});
+$('count').addEventListener('change',()=>{ if(!book) $('art').innerHTML=pageImage($('style').value,0,'',+$('count').value); });
+updateGallery();
+</script>
+</html>
