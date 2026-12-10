@@ -33,7 +33,7 @@ footer{text-align:center;padding:22px;color:#625e70}
 .badge{display:inline-block;background:#f3efff;color:#51418a;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-top:8px}
 @media(max-width:760px){main{grid-template-columns:1fr}section{padding:18px}}
 @media print{header,footer,#editor,#preview{display:none}main{display:block}#print{display:block!important}.sheet{break-after:page;padding:20px}.sheet svg,.sheet img{width:100%;height:250px}.sheet:last-child{break-after:auto}}
-</style>
+#preview{min-width:0;align-self:start}#bookFrame{background:#fffdf8;border:1px solid #ded3c0;border-radius:18px;padding:16px;box-shadow:0 8px 20px #55432112}#art{height:auto;aspect-ratio:4/3;background:#f4f0e8}#art img,#art svg{display:block;width:100%;height:100%;object-fit:contain}#bookTitle{text-align:center;overflow-wrap:anywhere}#byline{display:block;text-align:center}#pageText{overflow-wrap:anywhere;margin:18px 0;min-height:100px}#pageStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}#pageStrip button{padding:4px;margin:0;font-size:12px}#pageStrip button[aria-current=true]{outline:2px solid #51418a;background:#ded3ff}#pageStrip img,#pageStrip svg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}#publish{background:#26734f}button:disabled{opacity:.45;cursor:not-allowed}#publishStatus{overflow-wrap:anywhere}@media print{.sheet{box-shadow:none;border:0}.sheet img,.sheet svg{width:100%;height:auto;max-height:150mm;object-fit:contain} .cover{text-align:center}.cover h2{font-size:32px;margin-top:28px}@page{size:A4;margin:14mm}}</style>
 <header>
   <h1>📚 명도재 동화 만들기</h1>
   <p>글로 펼치는 나만의 상상 그림책</p>
@@ -84,7 +84,7 @@ footer{text-align:center;padding:22px;color:#625e70}
 
   <section id="preview">
     <h2>📖 그림책 미리보기</h2>
-    <div id="art"></div>
+    <div id="bookFrame"><div id="art"></div>
     <h3 id="bookTitle">나만의 동화책</h3>
     <small id="byline">작가 이름</small>
     <p id="pageText">왼쪽에 동화 원고를 입력하고 동화책 만들기를 눌러 보세요.</p>
@@ -92,7 +92,7 @@ footer{text-align:center;padding:22px;color:#625e70}
       <button id="prev">◀ 이전</button>
       <span id="pageNum">0 / 0</span>
       <button id="next">다음 ▶</button>
-    </nav>
+    </nav><div id="pageStrip" aria-label="전체 그림책 쪽 미리보기"></div></div>
     <hr>
     <label for="rate">낭독 속도</label>
     <select id="rate"><option value="0.8">느리게</option><option value="1" selected>보통</option><option value="1.2">빠르게</option></select>
@@ -105,12 +105,12 @@ footer{text-align:center;padding:22px;color:#625e70}
       <button id="pdf">PDF / 인쇄</button>
       <button id="txt">원고 다운로드</button>
     </div>
-    <small id="audio" role="status">음성은 브라우저와 기기에 설치된 한국어 음성을 사용합니다.</small>
+    <small id="audio" role="status">음성은 브라우저와 기기에 설치된 한국어 음성을 사용합니다.</small><button class="primary" id="publish" disabled>📗 최종 동화책 출판</button><p id="publishStatus" role="status">동화책을 만든 후 표지와 전체 삽화가 포함된 독립형 전자책을 저장할 수 있어요.</p>
   </section>
 
   <div id="print" class="hide"></div>
 </main>
-<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.5</footer>
+<footer>명도재 AI 창작코딩학교 · 동화창작교실 V1.6</footer>
 <script>
 const $=id=>document.getElementById(id);
 let book=null, i=0;
@@ -278,6 +278,7 @@ function render(){
   $('pageNum').textContent = `${i+1} / ${book.pages.length}`;
   $('prev').disabled = i===0;
   $('next').disabled = i===book.pages.length-1;
+  $('publish').disabled=false; const strip=$('pageStrip');strip.replaceChildren();book.pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-current',String(i===j));b.innerHTML=pageImage(book.theme,j,p,book.pages.length)+'<span>'+(j+1)+'쪽</span>';b.onclick=()=>{stop();i=j;render()};strip.append(b)});
 }
 
 function sentenceParts(s){
@@ -334,7 +335,8 @@ $('make').onclick=()=>{
   const used=new Set(); book.imagePlan=book.pages.map((t,j)=>{const k=[...Object.keys(rules).filter(k=>rules[k].test(t)),book.theme,...Object.keys(BUILTIN)].find(k=>BUILTIN[k]&&!used.has(k));used.add(k);return k;});
   i=0;
   render();
-  $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집하고, 페이지마다 다른 삽화를 자동으로 배치했습니다.`;
+  $('status').textContent=`원고를 ${book.pages.length}쪽 그림책으로 편집했습니다. 오른쪽 미리보기에서 확인하세요.`;
+  $('publishStatus').textContent='미리보기를 확인한 후 최종 동화책 출판 버튼을 눌러 주세요.'; if(window.matchMedia('(max-width:760px)').matches) $('preview').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
 $('sample').onclick=()=>{
@@ -385,6 +387,15 @@ $('load').onclick=()=>{
   }catch(e){ $('status').textContent='저장 원고를 읽을 수 없습니다.'; }
 };
 
+$('publish').onclick=()=>{
+ if(!book)return;
+ const title=escapeHtml(book.title), author=escapeHtml(book.author);
+ const pages=book.pages.map((p,j)=>'<article class="leaf" hidden><div class="picture">'+pageImage(book.theme,j,p,book.pages.length)+'</div><p>'+escapeHtml(p)+'</p><small>'+(j+1)+' / '+book.pages.length+'</small></article>').join('');
+ const cover='<article class="leaf cover"><h1>'+title+'</h1><div class="picture">'+pageImage(book.theme,0,book.pages[0],book.pages.length)+'</div><h2>글 · '+author+'</h2><p>명도재 동화 창작교실</p></article>';
+ const reader='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{background:#eee7f7;color:#302b3c;margin:0;font:20px/1.8 system-ui,sans-serif}main{max-width:760px;margin:20px auto;padding:12px}.leaf{background:#fffdf7;border-radius:16px;padding:24px;box-shadow:0 6px 24px #0002;min-height:350px}.picture img,.picture svg{display:block;width:100%;max-height:58vh;object-fit:contain}.leaf p{white-space:pre-wrap;overflow-wrap:anywhere}.cover{text-align:center}.leaf small{display:block;text-align:center}nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0;flex-wrap:wrap}button{border:0;border-radius:9px;background:#51418a;color:white;padding:12px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.4}@media print{nav{display:none}.leaf,.leaf[hidden]{display:block!important;break-after:page;box-shadow:none}.leaf:last-child{break-after:auto}.picture img,.picture svg{max-height:145mm}@page{size:A4;margin:15mm}}</style></head><body><main>'+cover+pages+'<nav><button id="prev">◀ 이전</button><span id="num"></span><button id="next">다음 ▶</button><button id="read">🔊 읽기</button><button id="print">PDF / 인쇄</button></nav></main><scr'+'ipt>const leaves=[...document.querySelectorAll(".leaf")];let n=0;function show(){leaves.forEach((e,j)=>e.hidden=j!==n);document.getElementById("num").textContent=n===0?"표지":n+" / "+(leaves.length-1);document.getElementById("prev").disabled=n===0;document.getElementById("next").disabled=n===leaves.length-1}document.getElementById("prev").onclick=()=>{if(n>0)n--;show()};document.getElementById("next").onclick=()=>{if(n<leaves.length-1)n++;show()};document.getElementById("read").onclick=()=>{if(!("speechSynthesis" in window)){alert("음성 읽기를 지원하지 않는 브라우저입니다.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(leaves[n].innerText);u.lang="ko-KR";speechSynthesis.speak(u)};document.getElementById("print").onclick=()=>window.print();show();</scr'+'ipt></body></html>';
+ const url=URL.createObjectURL(new Blob([reader],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=book.title.replace(/[\\/:*?"<>|]/g,'_')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('publishStatus').textContent='전자책 HTML 파일 저장을 요청했습니다. 내려받은 파일을 열어 책장을 넘기거나 PDF로 인쇄할 수 있어요.';
+};
 $('pdf').onclick=()=>{
   if(!book) return;
   const el=$('print');
