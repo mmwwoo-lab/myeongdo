@@ -84,7 +84,7 @@ footer{text-align:center;padding:22px;color:#625e70}
     </select>
     <small>기본 예시그림 모드에서는 선택한 테마의 장면 예시를 바탕으로 쪽수에 맞춰 각각 다른 그림이 자동으로 들어갑니다. 직접 그림을 넣으면 선택한 그림이 페이지 순서대로 배치됩니다.</small>
 
-    <h2 style="margin-top:22px;font-size:21px">🖼️ 나의 동화 그림 입력 (최대 8장)</h2><p><small>각 쪽에 원하는 그림을 넣거나 아래 일괄 선택으로 여러 장을 등록하세요. 등록 순서대로 배치합니다. 16:9(예: 1600×900)를 권장하며, 다른 비율의 그림은 자르지 않고 여백을 넣어 맞춥니다. 비어 있는 쪽은 기본 삽화로 채웁니다.</small></p><div id="uploadCount" role="status"></div><div id="pageUploads"></div><label for="pictures">그림 여러 장 한 번에 넣기 (최대 8장)</label>
+    <h2 style="margin-top:22px;font-size:21px">🖼️ 나의 동화 그림 입력 <span id="imageLimit">(최대 4장)</span></h2><p><small>각 쪽에 원하는 그림을 넣거나 아래 일괄 선택으로 여러 장을 등록하세요. 선택한 쪽수만큼 그림을 넣을 수 있고, 등록 순서대로 배치합니다. 16:9(예: 1600×900)를 권장하며, 다른 비율의 그림은 자르지 않고 여백을 넣어 맞춥니다. 비어 있는 쪽은 기본 삽화로 채웁니다.</small></p><div id="uploadCount" role="status"></div><div id="pageUploads"></div><label for="pictures">그림 여러 장 한 번에 넣기 <span id="batchLimit">(최대 4장)</span></label>
     <input id="pictures" type="file" accept="image/*" multiple>
     <div id="gallery" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"></div>
     <button id="clearPictures">입력한 그림 전체 지우기</button>
@@ -125,7 +125,7 @@ footer{text-align:center;padding:22px;color:#625e70}
 
   <div id="print" class="hide"></div>
 </main>
-<footer>명도재 AI 창작코딩학교 · 동화창작교실 V2.0</footer>
+<footer>명도재 AI 창작코딩학교 · 동화창작교실 V2.1</footer>
 <script>
 const $=id=>document.getElementById(id);
 let book=null, i=0, isSample=true, dirty=false, draftAudio=null, audioVersion=0; let uploads=Array(8).fill(null), pending=0, uploadEpoch=0; const slotVersions=Array(8).fill(0); try{const u=JSON.parse(localStorage.getItem('myeongdoPageUploads')||'[]');if(Array.isArray(u))uploads=Array.from({length:8},(_,j)=>typeof u[j]==='string'&&/^data:image\/jpeg;base64,/.test(u[j])?u[j]:null)}catch(e){}
@@ -531,11 +531,13 @@ function persistPictures(){
 function updateGallery(){
  const n=+$('count').value;
  const g=$('pageUploads');g.replaceChildren();
- $('uploadCount').textContent='등록 '+uploads.filter(Boolean).length+' / 8장 · 현재 '+n+'쪽';
+ $('imageLimit').textContent='(최대 '+n+'장)';
+ $('batchLimit').textContent='(최대 '+n+'장)';
+ $('uploadCount').textContent='등록 '+uploads.slice(0,n).filter(Boolean).length+' / '+n+'장 · 현재 '+n+'쪽';
  $('gallery').replaceChildren();
- for(let j=0;j<8;j++){
-  const slot=document.createElement('div');slot.className='uploadSlot';slot.style.opacity=j<n?'1':'.65';
-  const label=document.createElement('label');label.textContent=(j+1)+'쪽 그림'+(j>=n?' (쪽수 확대 시 적용)':'');label.htmlFor='upload-'+j;
+ for(let j=0;j<n;j++){
+  const slot=document.createElement('div');slot.className='uploadSlot';
+  const label=document.createElement('label');label.textContent=(j+1)+'쪽 그림';label.htmlFor='upload-'+j;
   const display=document.createElement(uploads[j]?'img':'div');
   if(uploads[j]){display.src=uploads[j];display.alt=(j+1)+'쪽 삽화';}else{display.className='emptyArt';display.textContent='그림 선택';}
   const input=document.createElement('input');input.type='file';input.id='upload-'+j;input.accept='image/*';
@@ -569,9 +571,10 @@ function imageData(file){
 }
 $('pictures').onchange=async()=>{
  const fs=[...$('pictures').files];if(!fs.length)return;
- if(fs.length>8){$('pictureStatus').textContent='그림은 한 번에 8장까지 선택할 수 있습니다.';$('pictures').value='';return;}
+ const n=+$('count').value;
+ if(fs.length>n){$('pictureStatus').textContent=n+'쪽 그림책에는 그림을 최대 '+n+'장까지 넣을 수 있습니다. 그림 수를 줄이거나 쪽수를 늘려 주세요.';$('pictures').value='';return;}
  const epoch=++uploadEpoch;const versions=slotVersions.map((_,j)=>++slotVersions[j]);setPending(1);
- try{const imgs=await Promise.all(fs.map(imageData));if(epoch===uploadEpoch){imgs.forEach((src,j)=>{if(versions[j]===slotVersions[j])uploads[j]=src});if(imgs.length>+$('count').value){$('count').value=imgs.length<=6?'6':'8';markDirty();}persistPictures();syncUploads();}}
+ try{const imgs=await Promise.all(fs.map(imageData));if(epoch===uploadEpoch){imgs.forEach((src,j)=>{if(versions[j]===slotVersions[j])uploads[j]=src});persistPictures();syncUploads();}}
  catch(e){$('pictureStatus').textContent='그림을 읽지 못했습니다. JPG 또는 PNG 파일을 선택하세요.';}
  finally{setPending(-1);$('pictures').value='';}
 };
@@ -587,7 +590,7 @@ function markDirty(){
   $('status').textContent='바뀐 내용을 반영하려면 동화책 만들기를 다시 눌러 주세요.';
 }
 for(const id of ['title','author','topic','story','count'])$(id).addEventListener(id==='count'?'change':'input',markDirty);
-$('count').addEventListener('change',updateGallery);
+$('count').addEventListener('change',()=>{$('pictureStatus').textContent='';updateGallery();});
 function syncRecording(){
   $('recordingStatus').textContent=draftAudio?'첨부: '+draftAudio.name+' · 최종 HTML에도 포함됩니다.':'MP3 권장 · 최대 20 MB. 음원이 없어도 브라우저 낭독을 쓸 수 있습니다.';
   $('removeNarration').disabled=!draftAudio;
