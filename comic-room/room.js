@@ -50,6 +50,10 @@ function home() {
     item.append(card);
     list.append(item);
   }
+  const extra = element('li');
+  const extraLink = link('', 'daemyeong/');
+  extraLink.append(element('h3', '대명동 방 한 칸'), element('small', '벡터 스토리보드판 · 14쪽', 'dim'));
+  extra.append(extraLink); list.append(extra);
   main.append(list);
 }
 function trail(book) {
