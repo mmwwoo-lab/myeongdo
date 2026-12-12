@@ -58,6 +58,10 @@ function home() {
   const loginLink = link('', 'login/');
   loginLink.append(element('h3', '오늘도 세상은 로그인 중'), element('small', '완결 · 수채화 만화 31쪽 · 124컷', 'dim'));
   login.append(loginLink); list.append(login);
+  const moon = element('li');
+  const moonLink = link('', 'juri-moon/');
+  moonLink.append(element('h3', '주리못에 뜨는 달'), element('small', '완결 · 9쪽 · 36컷', 'dim'));
+  moon.append(moonLink); list.append(moon);
   main.append(list);
 }
 function trail(book) {
