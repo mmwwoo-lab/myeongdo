@@ -9,7 +9,7 @@
 .narrator-label{display:inline-flex;gap:5px;align-items:center;color:#263957;font-size:clamp(12px,3vw,14px);background:#fff9;border-radius:10px;padding:4px 6px}.narrator-label select{font:inherit;color:#263957;border:1px solid #b8c5e2;border-radius:7px;min-height:32px;background:white;padding:0 4px;max-width:140px}select:focus-visible{outline:3px solid #c48225;outline-offset:2px}
 </style></head><body><main>
 <header><small>도윤이의 꿈꾸는 그림동화 · 제011권</small><h1>할머니의 꽃신</h1></header>
-<div class="controls" aria-label="구연과 화면 조작"><label class="narrator-label">목소리 <select id="narrator" aria-label="낭독 목소리"><option value="female" selected>여자 아나운서풍</option><option value="standard">기본 낭독</option></select></label><button class="primary" id="read">🔊 이 페이지 읽기</button><button id="auto">▶ 이어 읽기</button><button id="stop">■ 정지</button><button id="full">전체 화면</button></div>
+<div class="controls" aria-label="구연과 화면 조작"><span class="narrator-label">여자 아나운서풍 낭독</span><button class="primary" id="read">🔊 이 페이지 읽기</button><button id="auto">▶ 이어 읽기</button><button id="stop">■ 정지</button><button id="full">전체 화면</button></div>
 <div class="book" id="book"><figure class="sheet" id="sheet"><img id="page" alt="" src="cover.jpg" width="900" height="600"><figcaption class="caption" id="caption">가족 사랑 · 오른쪽 버튼으로 첫 장을 넘겨 보세요.</figcaption></figure><button class="edge prev" id="prev" aria-label="이전 페이지">❮</button><button class="edge next" id="next" aria-label="다음 페이지">❯</button></div>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div><div id="status" role="status">표지 · 1 / 10</div>
 <footer><nav aria-label="도서관 이동"><a href="../../doyun-picturebooks/">100권 도서관으로</a><a href="../">출간 도서 목록</a></nav><p>글·기획 명도재 이명우 · 도서출판 명도재</p></footer>
@@ -36,15 +36,14 @@ function render(){
 }
 function stop(notice=false){continuous=false;ticket++;voice.pause();voice.onended=null;if(notice)status('낭독 정지')}
 function speak(){
- const current=++ticket;voice.pause();voice.src=(by('narrator').value==='female'?'female-':'audio-')+p(i)+'.mp3';status('낭독 중');
+ const current=++ticket;voice.pause();voice.src='female-'+p(i)+'.mp3';status('낭독 중');
  voice.onended=()=>{if(current!==ticket)return;if(continuous&&i<story.length-1){i++;render();speak()}else{continuous=false;status('낭독 완료')}};
  voice.play().catch(()=>{if(current===ticket){continuous=false;status('오디오를 재생하지 못했습니다. 다시 눌러 주세요.')}});
 }
 function go(n){if(n<0||n>=story.length)return;const resume=continuous;stop();i=n;render();if(resume){continuous=true;speak()}}
-by('narrator').onchange=()=>{if(!voice.paused){speak()}else status(by('narrator').selectedOptions[0].textContent+' 선택')};
 by('prev').onclick=()=>go(i-1);by('next').onclick=()=>go(i+1);by('read').onclick=()=>{continuous=false;speak()};by('auto').onclick=()=>{continuous=true;speak()};by('stop').onclick=()=>stop(true);
 by('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{status('이 기기에서는 전체 화면을 지원하지 않습니다.')}};
-document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});
 const book=by('book');book.addEventListener('touchstart',e=>{const f=e.changedTouches[0];x=e.target.closest('button')?null:[f.clientX,f.clientY]},{passive:true});
 book.addEventListener('touchend',e=>{if(!x)return;const f=e.changedTouches[0],dx=f.clientX-x[0],dy=f.clientY-x[1];x=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1))},{passive:true});
 window.addEventListener('pagehide',()=>stop());render();
