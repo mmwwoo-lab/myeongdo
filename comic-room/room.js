@@ -66,6 +66,10 @@ function home() {
   const staffLink = link('', 'ai-staff/');
   staffLink.append(element('h3', '퇴직했더니 AI 직원 열 명이 출근했다'), element('small', '완결 · 10쪽 · 40컷', 'dim'));
   staff.append(staffLink); list.append(staff);
+  const move = element('li');
+  const moveLink = link('', 'next-move/');
+  moveLink.append(element('h3', '내 삶의 다음 한 수'), element('small', '완결 · 펜화·수채화 만화 10쪽 · 40컷', 'dim'));
+  move.append(moveLink); list.append(move);
   main.append(list);
 }
 function trail(book) {
