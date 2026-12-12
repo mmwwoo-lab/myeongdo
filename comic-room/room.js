@@ -62,6 +62,10 @@ function home() {
   const moonLink = link('', 'juri-moon/');
   moonLink.append(element('h3', '주리못에 뜨는 달'), element('small', '완결 · 9쪽 · 36컷', 'dim'));
   moon.append(moonLink); list.append(moon);
+  const staff = element('li');
+  const staffLink = link('', 'ai-staff/');
+  staffLink.append(element('h3', '퇴직했더니 AI 직원 열 명이 출근했다'), element('small', '완결 · 10쪽 · 40컷', 'dim'));
+  staff.append(staffLink); list.append(staff);
   main.append(list);
 }
 function trail(book) {
