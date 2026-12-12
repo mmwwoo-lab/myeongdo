@@ -9,5 +9,23 @@
     "title": "달님이 잃어버린 모자",
     "url": "../picture-books/book-002/",
     "cover": "../picture-books/book-002/cover.jpg"
+  },
+  {
+    "volume": 3,
+    "title": "할아버지의 마법 안경",
+    "url": "../picture-books/book-003/",
+    "cover": "../picture-books/book-003/cover.jpg"
+  },
+  {
+    "volume": 4,
+    "title": "신천에 사는 아기 오리",
+    "url": "../picture-books/book-004/",
+    "cover": "../picture-books/book-004/cover.jpg"
+  },
+  {
+    "volume": 5,
+    "title": "고산골 아기 다람쥐",
+    "url": "../picture-books/book-005/",
+    "cover": "../picture-books/book-005/cover.jpg"
   }
 ]
