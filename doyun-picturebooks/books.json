@@ -3,5 +3,11 @@
     "volume": 1,
     "title": "도윤이와 말하는 구름",
     "url": "../picture-books/book-001/"
+  },
+  {
+    "volume": 2,
+    "title": "달님이 잃어버린 모자",
+    "url": "../picture-books/book-002/",
+    "cover": "../picture-books/book-002/cover.jpg"
   }
 ]
