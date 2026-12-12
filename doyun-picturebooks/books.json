@@ -29,6 +29,12 @@
     "cover": "../picture-books/book-005/cover.jpg"
   },
   {
+    "volume": 11,
+    "title": "할머니의 꽃신",
+    "url": "../picture-books/book-011/",
+    "cover": "../picture-books/book-011/cover.jpg"
+  },
+  {
     "volume": 19,
     "title": "초록별을 지키는 아이들",
     "url": "../picture-books/book-019/",
