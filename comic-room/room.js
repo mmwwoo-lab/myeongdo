@@ -54,6 +54,10 @@ function home() {
   const extraLink = link('', 'daemyeong/');
   extraLink.append(element('h3', '대명동 방 한 칸'), element('small', '벡터 스토리보드판 · 14쪽', 'dim'));
   extra.append(extraLink); list.append(extra);
+  const login = element('li');
+  const loginLink = link('', 'login/');
+  loginLink.append(element('h3', '오늘도 세상은 로그인 중'), element('small', '완결 · 수채화 만화 31쪽 · 124컷', 'dim'));
+  login.append(loginLink); list.append(login);
   main.append(list);
 }
 function trail(book) {
