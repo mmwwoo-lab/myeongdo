@@ -339,5 +339,29 @@
     "title": "색종이로 만든 우리 마을",
     "url": "../picture-books/book-080/",
     "cover": "../picture-books/book-080/cover.jpg"
+  },
+  {
+    "volume": 87,
+    "title": "고장 난 로켓을 고친 아이",
+    "url": "../picture-books/book-087/",
+    "cover": "../picture-books/book-087/cover.jpg"
+  },
+  {
+    "volume": 88,
+    "title": "쓰레기가 보물이 되는 공장",
+    "url": "../picture-books/book-088/",
+    "cover": "../picture-books/book-088/cover.jpg"
+  },
+  {
+    "volume": 89,
+    "title": "3D 프린터가 만든 신기한 놀이터",
+    "url": "../picture-books/book-089/",
+    "cover": "../picture-books/book-089/cover.jpg"
+  },
+  {
+    "volume": 90,
+    "title": "모두가 행복한 미래 도시",
+    "url": "../picture-books/book-090/",
+    "cover": "../picture-books/book-090/cover.jpg"
   }
 ]
