@@ -35,7 +35,7 @@ function render(){
 }
 function stop(notice=false){continuous=false;ticket++;voice.pause();voice.onended=null;if(notice)status('낭독 정지')}
 function speak(){
- const current=++ticket;voice.pause();voice.src='audio-'+p(i)+'.mp3';status('낭독 중');
+ const current=++ticket;voice.pause();voice.src='female-'+p(i)+'.mp3';status('낭독 중');
  voice.onended=()=>{if(current!==ticket)return;if(continuous&&i<story.length-1){i++;render();speak()}else{continuous=false;status('낭독 완료')}};
  voice.play().catch(()=>{if(current===ticket){continuous=false;status('오디오를 재생하지 못했습니다. 다시 눌러 주세요.')}});
 }
