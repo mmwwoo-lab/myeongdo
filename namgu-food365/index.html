@@ -51,6 +51,21 @@
 .area-disclosure summary{cursor:pointer;color:#176cab;font-weight:800;font-size:14px;min-height:30px;padding:3px}
 .area-disclosure[open] .tabs{padding-top:8px}
 @media(max-width:530px){.result-controls{padding:10px 12px}.result-controls .result-line{font-size:14px}.result-actions{justify-content:flex-end;gap:10px}.result-actions select,.result-line button{font-size:13px}.area-disclosure summary{font-size:13px}}
+
+.share-preview-bar{display:flex;justify-content:flex-end;max-width:850px;margin:-5px auto 4px}
+.share-preview-trigger{display:inline-flex;align-items:center;gap:7px;color:#1269a9;background:#fff;border:1px solid #c6ddec;border-radius:22px;padding:9px 15px;font-size:14px;font-weight:850;box-shadow:0 2px 5px #193a6110}
+.share-preview-trigger:hover{background:#e6f5ff}
+.preview-card{border:1px solid #d8e5ef;border-radius:15px;overflow:hidden;background:white;box-shadow:0 4px 12px #193a6110}
+.preview-card img{display:block;width:100%;height:auto;aspect-ratio:1199/675;object-fit:cover;background:#d9edfa}
+.preview-card-copy{padding:15px;background:#f1f7fb}
+.preview-card-host{font-size:12px;color:#566d85;overflow-wrap:anywhere;margin:0 0 4px;text-transform:lowercase}
+.preview-card h3{font-size:21px;color:var(--navy);margin:0 0 5px;line-height:1.3;overflow-wrap:anywhere}
+.preview-card p{margin:0;color:#465d73;font-size:15px}
+.preview-note{font-size:14px;color:#516b82;margin:0 0 12px}
+.preview-url{display:block;width:100%;border:1px solid var(--line);border-radius:9px;background:#f8fbfe;padding:11px;color:var(--navy);font-size:14px}
+.preview-feedback{min-height:22px;margin:8px 0 0;color:#1269a9;font-size:13px;font-weight:750}
+.preview-buttons .primary,.preview-buttons .secondary{flex:1;min-width:130px}
+@media(max-width:530px){.share-preview-bar{margin:-4px 8px 2px}.share-preview-trigger{font-size:13px;padding:8px 12px}.preview-card h3{font-size:18px}.preview-card-copy{padding:12px}.preview-card p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -58,6 +73,7 @@
 <main class="wrap">
 <section class="hero" aria-label="대구 남구 맛집 소개"><div class="hero-inner"><span class="ribbon">우리 동네 맛집, 한눈에 찾는</span><h1>대구 남구 맛집 <span>365</span></h1><p>앞산을 걷고, 골목의 맛을 만나다.</p></div></section>
 <form class="searchbox" id="searchForm"><span class="searchicon" aria-hidden="true">⌕</span><input id="search" type="search" aria-label="가게 이름, 메뉴, 동네 검색" placeholder="가게 이름이나 메뉴를 검색해보세요!" autocomplete="off"><button type="submit">검색</button></form>
+<div class="share-preview-bar"><button type="button" class="share-preview-trigger" id="sharePreview"><span aria-hidden="true">🖼️</span> 공유 미리보기</button></div>
 <section aria-label="음식 종류별 맛집"><div class="section-head"><h2>음식 종류별 맛집</h2><p>종류를 선택해 보세요</p></div><div class="categories" id="categories"></div></section>
 <section class="stats" aria-label="등록 맛집 현황">
 <div class="panel total"><p class="panel-title">🍽️ 등록 맛집 현황</p><strong>총 <span id="total">87</span>곳</strong><small>남구 82곳 · 인접 중구 5곳</small></div>
@@ -167,8 +183,38 @@ function exportMenus(){const items=Object.keys(saved).map(id=>lookup(id)).filter
 async function shareText(t){try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('내용을 복사했습니다.')}catch(e){if(e.name!=='AbortError'){let area=document.createElement('textarea');area.value=t;document.body.append(area);area.select();let ok=document.execCommand('copy');area.remove();toast(ok?'내용을 복사했습니다.':'복사가 지원되지 않습니다.')}}}
 function random(){let l=list();if(!l.length){toast('검색 결과가 없습니다. 필터를 초기화해 주세요.');return}open('오늘 뭐 먹지?',`<div class="roulette-preview" id="roulette"><div class="big">🎲</div><h3>맛집 추천 받기</h3><p>현재 검색 조건의 ${l.length}곳 중 무작위로 추천합니다.</p></div><div class="map-actions"><button class="primary" id="roll">추천 돌리기</button><button class="secondary hide" id="rollDetail">상세 소개</button></div>`,'random');let rollId;$('#roll').onclick=()=>{let button=$('#roll');button.disabled=true;$('#roulette').classList.add('spin');let count=0;let interval=setInterval(()=>{if(modalMode!=='random'||!$('#roulette')){clearInterval(interval);return}let r=l[Math.floor(Math.random()*l.length)];rollId=r.id;$('#roulette').innerHTML=`<div class="big">${getCat(r.category).emoji}</div><h3>${esc(r.name)}</h3><p>${esc(r.area)} · ${esc(r.menus[0])}</p>`;if(++count>=9){clearInterval(interval);$('#roulette')?.classList.remove('spin');if(modalMode==='random'){button.disabled=false;$('#rollDetail').classList.remove('hide')}}},85)};$('#rollDetail').onclick=()=>detail(rollId)}
 function speak(t){if(!('speechSynthesis'in window)){toast('이 브라우저는 음성 안내를 지원하지 않습니다.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();toast('음성 안내를 중지했습니다.');return}let u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.93;let v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;u.onerror=()=>toast('음성 재생이 지원되지 않습니다.');speechSynthesis.speak(u);toast('음성 안내 재생 중')}
+
+function showSharePreview(){
+ const meta=key=>document.querySelector('meta[property="'+key+'"]')?.content||'';
+ const title=meta('og:title')||document.title;
+ const description=meta('og:description')||'대구 남구 맛집을 한눈에 찾아보세요.';
+ const url=meta('og:url')||location.href;
+ const image=meta('og:image')||'assets/share-preview.jpg';
+ const host=new URL(url,location.href).hostname;
+ open('공유 미리보기',
+  '<p class="preview-note">SNS에 링크를 공유할 때 표시될 예상 모습입니다.</p>'+
+  '<article class="preview-card"><img id="previewArtwork" src="'+esc(image)+'" alt="'+esc(meta('og:image:alt')||'대구 남구 맛집 365 대표 이미지')+'">'+
+  '<div class="preview-card-copy"><div class="preview-card-host">'+esc(host)+'</div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div></article>'+
+  '<label class="detail-label" for="previewUrl">공유 주소</label><input id="previewUrl" class="preview-url" type="url" value="'+esc(url)+'" readonly>'+
+  '<div class="map-actions preview-buttons"><button type="button" class="primary" id="copyPreviewUrl">주소 복사</button><button type="button" class="secondary" id="sharePreviewUrl">공유하기</button></div>'+
+  '<p class="preview-feedback" id="previewFeedback" role="status"></p>', 'preview');
+ const status=$('#previewFeedback');
+ const copy=async()=>{
+  let ok=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);ok=true}}catch{}
+  if(!ok){const field=$('#previewUrl');field.focus();field.select();try{ok=document.execCommand('copy')}catch{}}
+  status.textContent=ok?'공유 주소를 복사했습니다.':'주소가 선택되었습니다. 직접 복사해 주세요.';
+ };
+ $('#copyPreviewUrl').onclick=copy;
+ $('#sharePreviewUrl').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title,text:description,url});status.textContent='공유 메뉴를 열었습니다.';return}catch(e){if(e.name==='AbortError')return}}
+  await copy();
+ };
+ $('#previewArtwork').onerror=()=>{const img=$('#previewArtwork');if(img.dataset.fallback)return;img.dataset.fallback='1';img.src='https://myeongdo-namgu-food365.korea8014lee.chatgpt.site/assets/banner.webp'};
+}
+
 function guide(){open('이용 안내','<p>우리 동네 맛집을 음식 종류와 지역별로 찾아보세요.</p><ol><li>검색창에 식당 이름, 메뉴, 동네를 입력하세요.</li><li>동네 또는 세부 상권을 먼저 선택하면 그 지역 전체 맛집이 표시됩니다. 이어 음식 종류나 검색어로 좁힐 수 있습니다.</li><li>상세 소개에서 메뉴를 선택하고 지도나 매장 전화로 확인하세요.</li><li>하트 버튼으로 내 메뉴를 저장하고, 목록을 공유하거나 HTML 파일로 보관할 수 있습니다.</li><li>추천 맛집은 현재 검색 결과에서 무작위 선택합니다. 음성 안내는 기기 브라우저의 한국어 음성을 사용합니다.</li></ol><p class="notice">등록 업소 정보는 첨부 자료 기반이며 실시간 영업 여부나 가격 변동을 제공하지 않습니다. 지도 링크에서 최신 정보를 확인하세요. 본 앱은 명도재 이명우가 만든 독립 미식 안내 서비스입니다.</p>','guide')}
-$('#search').addEventListener('input',e=>{state.search=e.target.value;render()});$('#searchForm').onsubmit=submitSearch;$('#sort').onchange=e=>{state.sort=e.target.value;render()};$('#reset').onclick=()=>{state={cat:'전체',area:'전체',search:'',sort:'default'};$('#search').value='';$('#sort').value='default';render();$('#areaFilters').open=true};[ '#home','#mhome'].forEach(s=>$(s).onclick=()=>window.scrollTo({top:0,behavior:'smooth'}));['#topExplore','#mexplore'].forEach(s=>$(s).onclick=()=>goResults('browse'));['#random','#topRandom','#mrandom'].forEach(s=>$(s).onclick=random);['#saved','#topSaved','#msaved'].forEach(s=>$(s).onclick=showSaved);['#guide','#mguide'].forEach(s=>$(s).onclick=guide);$('#audio').onclick=()=>speak('대구 남구 맛집 365에 오신 것을 환영합니다. 안지랑 곱창골목, 앞산 카페거리, 봉덕동과 대명동의 맛집 '+data.length+'곳을 소개합니다. 음식 종류와 동네를 선택하거나 검색창에서 좋아하는 메뉴를 찾아 보세요.');$('#closeModal').onclick=()=>$('#modal').close();$('#modal').addEventListener('close',()=>{modalMode='';if('speechSynthesis'in window)speechSynthesis.cancel()});$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});$('#downloadApp').onclick=async()=>{try{let content=await (await fetch(location.pathname)).text();if(!content.includes('id="dataset"'))throw Error();download('대구_남구_맛집_365.html',content)}catch{toast('앱 HTML 저장은 온라인 접속에서 이용해 주세요.')}};render();
+$('#sharePreview').onclick=showSharePreview;$('#search').addEventListener('input',e=>{state.search=e.target.value;render()});$('#searchForm').onsubmit=submitSearch;$('#sort').onchange=e=>{state.sort=e.target.value;render()};$('#reset').onclick=()=>{state={cat:'전체',area:'전체',search:'',sort:'default'};$('#search').value='';$('#sort').value='default';render();$('#areaFilters').open=true};[ '#home','#mhome'].forEach(s=>$(s).onclick=()=>window.scrollTo({top:0,behavior:'smooth'}));['#topExplore','#mexplore'].forEach(s=>$(s).onclick=()=>goResults('browse'));['#random','#topRandom','#mrandom'].forEach(s=>$(s).onclick=random);['#saved','#topSaved','#msaved'].forEach(s=>$(s).onclick=showSaved);['#guide','#mguide'].forEach(s=>$(s).onclick=guide);$('#audio').onclick=()=>speak('대구 남구 맛집 365에 오신 것을 환영합니다. 안지랑 곱창골목, 앞산 카페거리, 봉덕동과 대명동의 맛집 '+data.length+'곳을 소개합니다. 음식 종류와 동네를 선택하거나 검색창에서 좋아하는 메뉴를 찾아 보세요.');$('#closeModal').onclick=()=>$('#modal').close();$('#modal').addEventListener('close',()=>{modalMode='';if('speechSynthesis'in window)speechSynthesis.cancel()});$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});$('#downloadApp').onclick=async()=>{try{let content=await (await fetch(location.pathname)).text();if(!content.includes('id="dataset"'))throw Error();download('대구_남구_맛집_365.html',content)}catch{toast('앱 HTML 저장은 온라인 접속에서 이용해 주세요.')}};render();
 })();
 </script>
 </body>
