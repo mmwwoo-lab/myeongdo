@@ -23,6 +23,17 @@
 .filter-row{align-items:flex-start}.filter-row select{margin-top:4px;margin-left:auto}
 .stats{grid-template-columns:.9fr 1.65fr}.stats .panel:last-child{grid-column:1/-1}.regions .area-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 @media(max-width:530px){.stats{grid-template-columns:1fr}.stats .panel:last-child{grid-column:auto}.tabs .area-buttons,.regions .area-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.area-option,.regions button.area-option{font-size:13px;padding:8px;min-height:43px}.area-option b{font-size:11px}.section-head{align-items:start}.section-head p{max-width:42%;text-align:right;overflow-wrap:anywhere}}
+
+.result-heading h2:focus{outline:none}
+.result-controls{padding:12px 16px}
+.result-controls .result-line{margin:0;gap:8px;min-height:38px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--navy)}
+.result-controls .result-line strong{font-weight:850;overflow-wrap:anywhere;flex:1 1 160px}
+.result-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.result-actions select{border:1px solid #cbdce9;background:white;border-radius:10px;padding:7px 10px;color:var(--navy);font-size:14px}
+.area-disclosure{margin-top:8px;border-top:1px solid #dfe9f0;padding-top:8px}
+.area-disclosure summary{cursor:pointer;color:#176cab;font-weight:800;font-size:14px;min-height:30px;padding:3px}
+.area-disclosure[open] .tabs{padding-top:8px}
+@media(max-width:530px){.result-controls{padding:10px 12px}.result-controls .result-line{font-size:14px}.result-actions{justify-content:flex-end;gap:10px}.result-actions select,.result-line button{font-size:13px}.area-disclosure summary{font-size:13px}}
 </style>
 </head>
 <body>
@@ -45,8 +56,8 @@
 <button class="action" id="guide"><span>ℹ️</span>이용 안내</button>
 </section>
 <section class="results" id="results" aria-label="맛집 목록">
-<div class="section-head"><h2>동네별 맛집 찾아보기</h2><p id="selectedLabel">전체 맛집</p></div>
-<div class="filters"><div class="filter-row"><div id="tabs" class="tabs" aria-label="동네 및 세부 상권 선택"></div><select id="sort" aria-label="맛집 정렬"><option value="default">등록순</option><option value="name">이름순</option><option value="verified">정보 확인 우선</option><option value="late">심야 정보 우선</option></select></div><div class="result-line"><span id="count" aria-live="polite"></span><button id="reset">전체 초기화</button></div></div>
+<div class="section-head result-heading"><h2 id="resultHeading" tabindex="-1">동네별 맛집 찾아보기</h2><p id="selectedLabel">전체 맛집</p></div>
+<div class="filters result-controls"><div class="result-line"><strong id="count" aria-live="polite"></strong><div class="result-actions"><button id="reset" type="button">전체 초기화</button><select id="sort" aria-label="맛집 정렬"><option value="default">등록순</option><option value="name">이름순</option><option value="verified">정보 확인 우선</option><option value="late">심야 정보 우선</option></select></div></div><details id="areaFilters" class="area-disclosure" open><summary>동네 및 세부 상권 선택</summary><div id="tabs" class="tabs" aria-label="동네 및 세부 상권 선택"></div></details></div>
 <div class="grid" id="grid"></div><div id="empty" class="empty hide">조건에 맞는 맛집이 없습니다. 다른 메뉴 또는 동네로 검색해 보세요.</div>
 </section>
 <div class="notice"><strong>정보 이용 안내</strong> · 첨부 자료와 추가 조사 자료의 맛집 87곳(남구 82곳, 인접 중구 남문시장 5곳)을 수록했습니다. 동네별 전체 집계에는 하위 상권이 포함되며, 세부 상권은 해당 동네와 중복 집계됩니다. 일부 업소 정보만 검색 결과와 대조했으며, 영업시간·메뉴·가격·위치·전화번호는 변동될 수 있어 방문 전 지도 또는 매장에 확인해 주세요. <a href="https://www.nam.daegu.kr/tour/index.do?menu_id=00001676" target="_blank" rel="noopener">남구청 문화관광(안지랑 곱창골목)</a></div>
@@ -94,18 +105,36 @@ let state={cat:'전체',area:'전체',search:'',sort:'default'},saved={},modalMo
 try{const raw=JSON.parse(localStorage.getItem('namgu_selected_menus_v2')||'{}');for(const [id,menus] of Object.entries(raw)){if(lookup(id)&&Array.isArray(menus)&&menus.length)saved[id]=menus.filter(m=>typeof m==='string');}}catch{}
 const persist=()=>{try{localStorage.setItem('namgu_selected_menus_v2',JSON.stringify(saved))}catch{};document.querySelectorAll('.saved-count').forEach(n=>n.textContent=Object.keys(saved).length)};
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2200)}
-function goResults(){document.querySelector('#results').scrollIntoView({behavior:'smooth',block:'start'})}
-function setArea(a){if(!areas.includes(a))return;state.area=a;state.cat='전체';state.search='';$('#search').value='';render();goResults()}
-function setCat(c){state.cat=state.cat===c?'전체':c;render();goResults()}
-function list(){let search=state.search.trim().toLowerCase();let l=data.filter(r=>(state.cat==='전체'||r.category===state.cat)&&matchArea(r,state.area)&&(!search||[r.name,r.category,r.area,r.zone||'',r.address,...r.menus].join(' ').toLowerCase().includes(search)));if(state.sort==='name')l.sort((a,b)=>a.name.localeCompare(b.name,'ko'));if(state.sort==='verified')l.sort((a,b)=>Number(verified.has(b.id))-Number(verified.has(a.id)));if(state.sort==='late')l.sort((a,b)=>Number(b.lateNight)-Number(a.lateNight));return l}
+function goResults(mode='browse'){
+ const heading=$('#resultHeading'), filters=$('#areaFilters');
+ if(mode==='list'||mode==='search') filters.open=false; else filters.open=true;
+ if(mode==='search') $('#search').blur();
+ requestAnimationFrame(()=>{
+   heading.focus({preventScroll:true});
+   const header=document.querySelector('body > header');
+   const y=$('#results').getBoundingClientRect().top+window.scrollY-(header?.offsetHeight||72)-10;
+   window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+ });
+}
+function submitSearch(event){
+ event.preventDefault();
+ state.search=$('#search').value.trim();
+ state.area='전체';state.cat='전체';
+ render();
+ goResults('search');
+}
+function setArea(a){if(!areas.includes(a))return;state.area=a;state.cat='전체';state.search='';$('#search').value='';render();goResults('list')}
+function setCat(c){state.cat=state.cat===c?'전체':c;render();goResults('list')}
+function list(){const terms=state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);let l=data.filter(r=>{const haystack=[r.name,r.category,r.area,r.zone||'',r.address,r.highlight,...r.menus,matchArea(r,'대명동')?'대명동':''].join(' ').toLowerCase();return (state.cat==='전체'||r.category===state.cat)&&matchArea(r,state.area)&&terms.every(term=>haystack.includes(term))});if(state.sort==='name')l.sort((a,b)=>a.name.localeCompare(b.name,'ko'));if(state.sort==='verified')l.sort((a,b)=>Number(verified.has(b.id))-Number(verified.has(a.id)));if(state.sort==='late')l.sort((a,b)=>Number(b.lateNight)-Number(a.lateNight));return l}
 function render(){
 $('#total').textContent=data.length;
 $('#categories').innerHTML=cats.map(c=>`<button class="category" style="${vars(c)}" data-cat="${c.name}" aria-pressed="${state.cat===c.name}"><span class="emoji" aria-hidden="true">${c.emoji}</span><span class="name">${c.name}</span><span class="count">${data.filter(r=>r.category===c.name).length}곳</span></button>`).join('');
 const max=Math.max(...cats.map(c=>data.filter(r=>r.category===c.name).length));$('#barChart').innerHTML=cats.map(c=>{const n=data.filter(r=>r.category===c.name).length;return `<div class="barcol" style="${vars(c)}"><b>${n}</b><div class="bar" style="height:${n/max*55}px"></div><span>${c.short}</span></div>`}).join('');
 $('#regions').innerHTML=areaButtons(true);
 $('#tabs').innerHTML=areaButtons(false);
+$('#resultHeading').textContent=state.search?'맛집 검색 결과':'동네별 맛집 찾아보기';
 $('#selectedLabel').textContent=[areaText(state.area),state.cat==='전체'?'':state.cat,state.search?'검색: '+state.search:''].filter(Boolean).join(' · ');
-const rows=list();$('#count').textContent=`${areaText(state.area)} · ${rows.length}곳`;$('#empty').classList.toggle('hide',rows.length>0);$('#grid').innerHTML=rows.map(card).join('');persist();
+const rows=list();$('#count').textContent=state.search?`“${state.search}” 검색 결과 ${rows.length}곳`:`${areaText(state.area)} · ${rows.length}곳`;$('#empty').classList.toggle('hide',rows.length>0);$('#grid').innerHTML=rows.map(card).join('');persist();
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
 document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>setArea(b.dataset.area));
 $('#grid').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>detail(b.dataset.view));
@@ -123,7 +152,7 @@ async function shareText(t){try{if(navigator.share){await navigator.share({text:
 function random(){let l=list();if(!l.length){toast('검색 결과가 없습니다. 필터를 초기화해 주세요.');return}open('오늘 뭐 먹지?',`<div class="roulette-preview" id="roulette"><div class="big">🎲</div><h3>맛집 추천 받기</h3><p>현재 검색 조건의 ${l.length}곳 중 무작위로 추천합니다.</p></div><div class="map-actions"><button class="primary" id="roll">추천 돌리기</button><button class="secondary hide" id="rollDetail">상세 소개</button></div>`,'random');let rollId;$('#roll').onclick=()=>{let button=$('#roll');button.disabled=true;$('#roulette').classList.add('spin');let count=0;let interval=setInterval(()=>{if(modalMode!=='random'||!$('#roulette')){clearInterval(interval);return}let r=l[Math.floor(Math.random()*l.length)];rollId=r.id;$('#roulette').innerHTML=`<div class="big">${getCat(r.category).emoji}</div><h3>${esc(r.name)}</h3><p>${esc(r.area)} · ${esc(r.menus[0])}</p>`;if(++count>=9){clearInterval(interval);$('#roulette')?.classList.remove('spin');if(modalMode==='random'){button.disabled=false;$('#rollDetail').classList.remove('hide')}}},85)};$('#rollDetail').onclick=()=>detail(rollId)}
 function speak(t){if(!('speechSynthesis'in window)){toast('이 브라우저는 음성 안내를 지원하지 않습니다.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();toast('음성 안내를 중지했습니다.');return}let u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.93;let v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;u.onerror=()=>toast('음성 재생이 지원되지 않습니다.');speechSynthesis.speak(u);toast('음성 안내 재생 중')}
 function guide(){open('이용 안내','<p>우리 동네 맛집을 음식 종류와 지역별로 찾아보세요.</p><ol><li>검색창에 식당 이름, 메뉴, 동네를 입력하세요.</li><li>동네 또는 세부 상권을 먼저 선택하면 그 지역 전체 맛집이 표시됩니다. 이어 음식 종류나 검색어로 좁힐 수 있습니다.</li><li>상세 소개에서 메뉴를 선택하고 지도나 매장 전화로 확인하세요.</li><li>하트 버튼으로 내 메뉴를 저장하고, 목록을 공유하거나 HTML 파일로 보관할 수 있습니다.</li><li>추천 맛집은 현재 검색 결과에서 무작위 선택합니다. 음성 안내는 기기 브라우저의 한국어 음성을 사용합니다.</li></ol><p class="notice">등록 업소 정보는 첨부 자료 기반이며 실시간 영업 여부나 가격 변동을 제공하지 않습니다. 지도 링크에서 최신 정보를 확인하세요. 본 앱은 명도재 이명우가 만든 독립 미식 안내 서비스입니다.</p>','guide')}
-$('#search').addEventListener('input',e=>{state.search=e.target.value;render()});$('#searchForm').onsubmit=e=>{e.preventDefault();goResults()};$('#sort').onchange=e=>{state.sort=e.target.value;render()};$('#reset').onclick=()=>{state={cat:'전체',area:'전체',search:'',sort:'default'};$('#search').value='';$('#sort').value='default';render()};[ '#home','#mhome'].forEach(s=>$(s).onclick=()=>window.scrollTo({top:0,behavior:'smooth'}));['#topExplore','#mexplore'].forEach(s=>$(s).onclick=goResults);['#random','#topRandom','#mrandom'].forEach(s=>$(s).onclick=random);['#saved','#topSaved','#msaved'].forEach(s=>$(s).onclick=showSaved);['#guide','#mguide'].forEach(s=>$(s).onclick=guide);$('#audio').onclick=()=>speak('대구 남구 맛집 365에 오신 것을 환영합니다. 안지랑 곱창골목, 앞산 카페거리, 봉덕동과 대명동의 맛집 '+data.length+'곳을 소개합니다. 음식 종류와 동네를 선택하거나 검색창에서 좋아하는 메뉴를 찾아 보세요.');$('#closeModal').onclick=()=>$('#modal').close();$('#modal').addEventListener('close',()=>{modalMode='';if('speechSynthesis'in window)speechSynthesis.cancel()});$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});$('#downloadApp').onclick=async()=>{try{let content=await (await fetch(location.pathname)).text();if(!content.includes('id="dataset"'))throw Error();download('대구_남구_맛집_365.html',content)}catch{toast('앱 HTML 저장은 온라인 접속에서 이용해 주세요.')}};render();
+$('#search').addEventListener('input',e=>{state.search=e.target.value;render()});$('#searchForm').onsubmit=submitSearch;$('#sort').onchange=e=>{state.sort=e.target.value;render()};$('#reset').onclick=()=>{state={cat:'전체',area:'전체',search:'',sort:'default'};$('#search').value='';$('#sort').value='default';render();$('#areaFilters').open=true};[ '#home','#mhome'].forEach(s=>$(s).onclick=()=>window.scrollTo({top:0,behavior:'smooth'}));['#topExplore','#mexplore'].forEach(s=>$(s).onclick=()=>goResults('browse'));['#random','#topRandom','#mrandom'].forEach(s=>$(s).onclick=random);['#saved','#topSaved','#msaved'].forEach(s=>$(s).onclick=showSaved);['#guide','#mguide'].forEach(s=>$(s).onclick=guide);$('#audio').onclick=()=>speak('대구 남구 맛집 365에 오신 것을 환영합니다. 안지랑 곱창골목, 앞산 카페거리, 봉덕동과 대명동의 맛집 '+data.length+'곳을 소개합니다. 음식 종류와 동네를 선택하거나 검색창에서 좋아하는 메뉴를 찾아 보세요.');$('#closeModal').onclick=()=>$('#modal').close();$('#modal').addEventListener('close',()=>{modalMode='';if('speechSynthesis'in window)speechSynthesis.cancel()});$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});$('#downloadApp').onclick=async()=>{try{let content=await (await fetch(location.pathname)).text();if(!content.includes('id="dataset"'))throw Error();download('대구_남구_맛집_365.html',content)}catch{toast('앱 HTML 저장은 온라인 접속에서 이용해 주세요.')}};render();
 })();
 </script>
 </body>
