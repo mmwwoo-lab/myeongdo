@@ -35,6 +35,18 @@ dialog{width:min(420px,95%);border:1px solid #ded4c3;border-radius:17px;padding:
  footer{gap:7px;padding:7px 4px 12px}.pages{gap:1px}.pages button{min-width:28px;padding:4px 7px}.bar{gap:6px;padding:5px;font-size:13px}.bar select{width:60px;padding:7px 0}#play{min-width:0;width:99px;gap:3px;padding:5px;height:40px}.bar button:not(#play){padding:4px}time{font-size:11px}.bar svg{width:18px}#dur{display:none}
 }
 @media(max-height:530px){header{height:36px}footer{gap:3px;padding:3px}.bar{padding:3px}#play{height:31px}.pages button{height:22px}.bar button:not(#play),.bar select{padding:3px}#book:not(.cover){--w:min(60cqh,40cqw)}}
+
+.pages .turn{background:var(--ink);color:#fff;min-width:99px;height:44px;border-radius:23px;font-size:16px;gap:4px;padding:0 15px;font-weight:700}
+.pages .turn:hover:not(:disabled){background:#32645b}
+.pages .turn:disabled{background:#dedad0;color:#68675e;opacity:1}
+.pages .turn svg{width:18px}
+.pages .pageinfo{width:0;position:relative;overflow:visible;white-space:nowrap;left:8px;margin:0}
+#step button{font-size:clamp(12px,1.5cqw,16px);border:1px solid #d7cdbb;padding:6px 10px;gap:2px;min-height:34px;color:var(--ink)}
+#step{gap:1.1cqw}
+@media(max-width:960px){.pages .pageinfo{display:none}}
+@media(max-width:700px),(max-aspect-ratio:1/1){.pages .turn{min-width:76px;padding:0 8px;font-size:15px;gap:1px}.pages button{height:42px}.pages .turn svg{width:16px}#step{gap:3cqw}#step button{font-size:clamp(12px,3.6cqw,16px);padding:6px 8px}}
+@media(max-width:360px){.pages .turn{min-width:64px;padding:0 5px;font-size:14px}.pages button{min-width:25px;padding:4px}.pages{gap:0}}
+@media(max-height:530px){.pages .turn{height:34px;min-width:78px;font-size:14px}#step button{font-size:11px;min-height:24px;padding:3px 6px}#step svg{display:none}}
 </style>
 <header><div class="brand"><a href="../" aria-label="명도재 만화방으로 돌아가기" title="만화방으로 돌아가기" class="stamp" style="text-decoration:none">‹ 만화방</a>고산골 겨울 나들이 <small>명도재 이명우 생활만화</small></div><div>
 <button id="mode" class="mobile" aria-label="한 컷씩 보기"></button><button id="toc" title="목차" aria-label="목차"></button><button id="full" title="전체 화면" aria-label="전체 화면"></button></div></header>
@@ -43,7 +55,7 @@ dialog{width:min(420px,95%);border:1px solid #ded4c3;border-radius:17px;padding:
 <div class="page" id="right"><div><div class="chapter" id="chapter"></div><div id="title" class="title"></div></div><div class="crop"><img id="big" alt=""></div>
 <div class="caption"><small id="who"></small><strong id="line"></strong></div><div id="step"><button id="back" aria-label="이전 컷"></button><span id="count"></span><button id="forward" aria-label="다음 컷"></button></div></div></div>
 <button id="next" class="edge" aria-label="다음 장"></button></main>
-<footer><div id="err" hidden></div><div class="pages" id="nav"></div>
+<footer><div id="err" hidden></div><div class="pages" id="nav" role="navigation" aria-label="책장 이동"></div>
 <div class="bar"><button id="play"></button><button id="reset" title="처음으로" aria-label="처음으로"></button><input id="seek" type="range" min="0" max="128.897" value="0" step=".05" aria-label="낭독 위치"><time><span id="now">0:00</span><span id="dur"> / 2:08</span></time><select id="speed" aria-label="낭독 속도"><option value=".8">0.8배</option><option value="1" selected>1배</option><option value="1.2">1.2배</option><option value="1.5">1.5배</option></select><button id="sound" title="음소거" aria-label="음소거"></button></div></footer>
 <dialog id="menu"><h2>차례<button id="close" aria-label="닫기">✕</button></h2><div id="list"></div><p><a href="../" style="color:#224c46">← 명도재 만화방으로 돌아가기</a></p><p>그림을 누르면 그 컷부터 들을 수 있습니다. 화면을 좌우로 쓸거나 방향키로 책장을 넘겨 보세요. <span class="mobile">상단의 돋보기로 한 컷씩 크게 볼 수 있습니다.</span></p><p>명도재 이명우 생활만화 · AI 음성 낭독</p></dialog>
 <audio id="a" preload="auto"></audio><audio id="fx" preload="auto"></audio>
@@ -54,13 +66,13 @@ a.src=media('SUQzBAAAAAAAZ1RJVDIAAAAcAAAD6rOg7IKw6rOoIOqyqOyauCDrgpjrk6TsnbQAVFB
 const icons={prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',play:'M7 4l13 8-13 8z',pause:'M8 5v14M16 5v14',full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',toc:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',reset:'M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14',mute:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5l-5 5',mode:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10h8m-4-4v8',grid:'M3 3h18v18H3zM12 3v18M3 12h18'};
 const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
 for(let id of ['prev','next','full','toc','mode','reset','sound'])$(id).innerHTML=ico(id)+(['full','toc'].includes(id)?'<span>'+$(id).title+'</span>':'');
-$('back').innerHTML=ico('prev');$('forward').innerHTML=ico('next');
+$('back').innerHTML=ico('prev')+'이전 컷';$('forward').innerHTML='다음 컷'+ico('next');
 let page=-1,index=-1,ended=false,focus=false,clickStop=0;
 function btn(parent,label,fn,cls=''){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;b.className=cls;$(parent).append(b);return b}
-let before=btn('nav',ico('prev'),()=>move(-1),'mobile');before.setAttribute('aria-label','이전 장');
+let before=btn('nav',ico('prev')+'이전',()=>move(-1),'turn');before.id='prevPage';before.title='이전 장';
 let tabs=titles.map((title,p)=>{btn('list','<b>'+(p?p+'장':'표지')+'</b>'+title,()=>{$('menu').close();go(p)});let b=btn('nav',p||'표지',()=>go(p));b.title=title;return b});
-let after=btn('nav',ico('next'),()=>move(1),'mobile');after.setAttribute('aria-label','다음 장');
-let info=document.createElement('span');$('nav').append(info);
+let after=btn('nav','다음'+ico('next'),()=>move(1),'turn');after.id='nextPage';after.title='다음 장';
+let info=document.createElement('span');info.className='pageinfo';$('nav').append(info);
 const boxes=Array.from({length:8},(_,k)=>btn('cells','',()=>{if(performance.now()<clickStop)return;let i=(page-1)*8+k+1;seekTo(cue.find(d=>d.i===i&&d.s!=='해설').t);start()}));
 function turn(old,p){
  $('flying')?.remove();if(old<0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
