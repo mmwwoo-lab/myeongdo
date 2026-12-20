@@ -3,24 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="명도재 만화방. 미래 창업 그래픽노블 《2047, 내일을 코딩하다》 전 10회.">
+<meta name="description" content="명도재 이명우의 생활만화와 그래픽노블, 오디오 만화를 한 자리에서 만나 보세요.">
 <title>명도재 만화방</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="room.js?v=20261220-gosangol"></script>
+<link rel="stylesheet" href="shelf.css?v=1">
+<script type="module" src="room.js?v=20261220-shelf"></script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="명도재 만화방 | 2047, 내일을 코딩하다">
-<meta property="og:description" content="문학과 AI, 그림과 상상력이 만나는 명도재 만화방. 미래 창업 그래픽노블 전 10회 무료 열람.">
+<meta property="og:title" content="명도재 만화방 | 이명우의 만화 서재">
+<meta property="og:description" content="문학과 AI, 그림과 상상력이 만나는 명도재 만화방. 생활만화부터 오디오 만화까지, 마음에 드는 책을 골라 보세요.">
 <meta property="og:url" content="https://mmwwoo-lab.github.io/myeongdo/comic-room/">
-<meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/comic-room/2047/01.webp">
+<meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/comic-room/room-art.webp">
 <meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="1396">
-<meta property="og:image:height" content="987">
-<meta property="og:image:alt" content="2047, 내일을 코딩하다 만화책 표지">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="사람과 로봇이 함께 만화를 읽는 미래형 명도재 만화방">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header class="site"><div class="wrap bar"><a class="brand" href="./">명도재 <strong>만화방</strong></a><a href="https://myeongdo-creative-coding-school.vercel.app/">← 명도재 AI 창작코딩학교</a></div></header>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="./"><svg width="39" height="37" viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14Q14 8 6 9L6 29Q15 28 22 34Q29 28 38 29V9Q30 8 22 14V34"/><path d="M2 13v20q11-2 20 4 9-6 20-4V13M22 3v5m-8-4 2 4m14-4-2 4"/></svg>명도재 <strong>만화방</strong></a>
+<nav id="tabs" aria-label="서재 메뉴"><a href="#all">도서 진열장</a><a href="#likes">찜한 만화</a><a href="#recent">최근 본 만화</a><a href="#mine">내 책장</a></nav>
+<button class="addBook" id="add" type="button"><span aria-hidden="true">＋</span>만화 추가</button></div></header>
 <main id="main" class="wrap" tabindex="-1">
 <h2>작품 목록</h2>
 <ul class="catalog">
@@ -37,6 +41,27 @@
 </ul>
 <noscript><p>만화방 탐색에 자바스크립트가 필요합니다. <a href="2047/01.webp">첫 작품 표지</a>는 바로 열 수 있습니다.</p></noscript>
 </main>
-<footer class="wrap footer">명도재 만화방</footer>
-</body>
-</html>
+<footer class="wrap footer"><b>명도재 이명우</b> <a href="https://myeongdo-creative-coding-school.vercel.app/">명도재 AI 창작코딩학교 ↗</a></footer>
+<dialog id="editor" class="pop">
+<form id="bookForm">
+<div class="dialogHead"><h2 id="editorTitle">새 만화 추가</h2><button type="button" data-close aria-label="닫기">✕</button></div>
+<p class="helper">이 브라우저의 내 책장에 저장합니다. 공개 등록은 저장 후 따로 진행할 수 있습니다.</p>
+<div class="types" id="types"><button type="button" data-type="comic">만화책 파일</button><button type="button" data-type="pages">그림 여러 장</button><button type="button" data-type="link">웹 주소</button></div>
+<div id="localInput">
+<label class="drop" id="drop"><span id="pickerText"></span><input type="file" id="pick"><small id="filename"></small></label>
+<div id="order"></div>
+</div>
+<label id="urlInput" hidden>작품 주소<input id="url" type="url" placeholder="https://"></label>
+<label>진열 목록<select id="sectionSelect" style="width:100%;margin:4px 0 0"></select></label>
+<div class="meta"><div id="coverBox"><label id="coverPick"><span>표지 선택</span><input type="file" id="cover" accept="image/png,image/jpeg,image/webp,image/gif"></label></div>
+<div><label>작품 제목<input id="bookTitle" required maxlength="90" placeholder="제목을 입력하세요"></label>
+<label>작가<input id="author" maxlength="50" value="명도재 이명우"></label></div></div>
+<label>작품 소개 <small>선택</small><input id="intro" maxlength="140" placeholder="예) 고산골에서 신천까지, 두 사람의 겨울 산책"></label>
+<div id="problem" role="alert"></div>
+<div class="formActions"><button type="button" data-close>취소</button><button type="submit" class="addBook" id="save">내 책장에 저장</button></div>
+</form></dialog>
+<dialog id="manage" class="pop"><div class="dialogHead"><h2 id="manageTitle"></h2><button data-close aria-label="닫기">✕</button></div>
+<div id="manageBody"></div></dialog>
+<dialog id="viewer"><div class="viewBar"><button data-close>‹ 만화방</button><b id="viewTitle"></b><button id="full" type="button">전체 화면</button></div><div id="canvas"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

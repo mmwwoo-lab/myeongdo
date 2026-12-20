@@ -1,3 +1,4 @@
+import {shelf,setTab} from './shelf.js?v=1';
 import { series } from './catalog.js';
 
 const main = document.querySelector('#main');
@@ -37,44 +38,6 @@ function bookHeader(book, home = false) {
   details.append(actions);
   header.append(details, picture(book.cover, book.title + ' 표지', true));
   return header;
-}
-function home() {
-  main.replaceChildren();
-  
-  main.append(element('h2', '작품 목록'));
-  const list = element('ul', '', 'catalog');
-  for (const book of series) {
-    const item = element('li');
-    const card = link('', book.id === 'studio' ? route(book, book.episodes[0].id) : route(book));
-    card.append(element('h3', book.title), element('small', `${book.status} · ${book.episodes.length}회`, 'dim'));
-    item.append(card);
-    list.append(item);
-  }
-  const extra = element('li');
-  const extraLink = link('', 'daemyeong/');
-  extraLink.append(element('h3', '대명동 방 한 칸'), element('small', '완결 · 수채화 만화 14쪽 · 56컷', 'dim'));
-  extra.append(extraLink); list.append(extra);
-  const login = element('li');
-  const loginLink = link('', 'login/');
-  loginLink.append(element('h3', '오늘도 세상은 로그인 중'), element('small', '완결 · 수채화 만화 31쪽 · 124컷', 'dim'));
-  login.append(loginLink); list.append(login);
-  const moon = element('li');
-  const moonLink = link('', 'juri-moon/');
-  moonLink.append(element('h3', '주리못에 뜨는 달'), element('small', '완결 · 9쪽 · 36컷', 'dim'));
-  moon.append(moonLink); list.append(moon);
-  const staff = element('li');
-  const staffLink = link('', 'ai-staff/');
-  staffLink.append(element('h3', '퇴직했더니 AI 직원 열 명이 출근했다'), element('small', '완결 · 10쪽 · 40컷', 'dim'));
-  staff.append(staffLink); list.append(staff);
-  const move = element('li');
-  const moveLink = link('', 'next-move/');
-  moveLink.append(element('h3', '내 삶의 다음 한 수'), element('small', '완결 · 펜화·수채화 만화 10쪽 · 40컷', 'dim'));
-  move.append(moveLink); list.append(move);
-  const winter = element('li');
-  const winterLink = link('', 'gosangol-winter/');
-  winterLink.append(element('h3', '고산골 겨울 나들이'), element('small', '완결 · 오디오 생활만화 5장 · 40컷', 'dim'));
-  winter.append(winterLink); list.append(winter);
-  main.append(list);
 }
 function trail(book) {
   const nav = element('nav', '', 'trail');
@@ -143,7 +106,8 @@ function render(focus = false) {
   try { parts = location.hash.slice(1).split('/').map(decodeURIComponent); } catch {}
   const book = series.find(item => item.id === parts[0]);
   const index = book?.episodes.findIndex(ep => ep.id === parts[1]) ?? -1;
-  if (!book) home();
+  setTab(book ? book.id : parts[0]);
+  if (!book) shelf(main,series,parts[0]);
   else if (index < 0) bookPage(book);
   else reader(book, index);
   document.title = index >= 0 ? `${index + 1}회 · ${book.title} | 명도재 만화방` :
