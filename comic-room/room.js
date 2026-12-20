@@ -70,6 +70,10 @@ function home() {
   const moveLink = link('', 'next-move/');
   moveLink.append(element('h3', '내 삶의 다음 한 수'), element('small', '완결 · 펜화·수채화 만화 10쪽 · 40컷', 'dim'));
   move.append(moveLink); list.append(move);
+  const winter = element('li');
+  const winterLink = link('', 'gosangol-winter/');
+  winterLink.append(element('h3', '고산골 겨울 나들이'), element('small', '완결 · 오디오 생활만화 5장 · 40컷', 'dim'));
+  winter.append(winterLink); list.append(winter);
   main.append(list);
 }
 function trail(book) {
