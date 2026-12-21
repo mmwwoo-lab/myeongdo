@@ -31,7 +31,7 @@ h2{font-size:24px;margin:40px 0 6px}.sub{color:var(--muted);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding-bottom:10px;align-items:stretch}
 .card{background:linear-gradient(165deg,#ffffff 0,#ece7f5 55%,#d8d0e8 100%);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;text-align:left;color:var(--text);padding:0;font:inherit;box-shadow:0 16px 34px rgba(74,60,105,.32),inset 0 1px 0 rgba(255,255,255,.9);display:flex;flex-direction:column;height:100%}
 .card:hover{transform:translateY(-6px) perspective(800px) rotateX(2deg);border-color:var(--cyan);box-shadow:0 26px 48px rgba(0,0,0,.55),0 0 0 1px rgba(183,148,230,.35),inset 0 1px 0 rgba(255,255,255,.2)}
-.card img{width:100%;height:300px;aspect-ratio:4/5;object-fit:cover;display:block}
+.card img{width:100%;height:300px;aspect-ratio:4/5;object-fit:contain;object-position:center;background:linear-gradient(180deg,#f6f3fb,#ddd6ea);display:block}
 .card .body{padding:14px 16px 16px}.card h3{margin:0 0 6px;font-size:19px}
 .badge{display:inline-block;background:rgba(183,148,230,.2);color:var(--cyan);border:1px solid rgba(183,148,230,.55);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:9px}
 .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
