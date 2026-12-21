@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="명도재 이명우의 시화를 오디오북과 라디오 방송으로 보고 듣는 미래형 시화방입니다.">
+<title>명도재 시화방</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="명도재 시화방 | 이명우의 시화 방송국">
+<meta property="og:description" content="시와 그림, 낭독이 만나는 명도재 시화방. 오디오북처럼 듣고 라디오 방송처럼 만나 보세요.">
+<meta property="og:url" content="https://mmwwoo-lab.github.io/myeongdo/sihwa-room/">
+<meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/sihwa-room/works/bukguk-ui-botnamu.jpg">
+<style>
+:root{--bg:#071426;--panel:#0d2138;--panel2:#122c4a;--line:#2b4a6e;--text:#f2f7ff;--muted:#a9c2dd;--gold:#f2c14e;--cyan:#57d7ff;--red:#ff4d5e}
+*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#17456e 0,transparent 60%),radial-gradient(800px 400px at 0 0,#12365c 0,transparent 55%),var(--bg);color:var(--text)}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,20,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;text-decoration:none}.brand strong{color:var(--gold)}
+nav{display:flex;gap:16px;margin-left:auto}nav a{color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--text)}
+.onair{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:.08em}
+.onair i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero{padding:44px 0 10px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:14px 0 8px}.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;margin:0 auto;max-width:640px}
+.scene{margin:26px auto 6px;max-width:860px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0a2a4d,#071426);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.scene svg{display:block;width:100%;height:auto}
+h2{font-size:24px;margin:40px 0 6px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;text-align:left;color:var(--text);padding:0;font:inherit}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.card .body{padding:14px 16px 16px}.card h3{margin:0 0 6px;font-size:19px}
+.badge{display:inline-block;background:rgba(87,215,255,.16);color:var(--cyan);border:1px solid rgba(87,215,255,.45);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:9px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+#player{display:none;margin:26px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+#player.open{display:block}
+#player .cols{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:26px}
+#player video{width:100%;border-radius:14px;background:#000;aspect-ratio:9/16;object-fit:contain}
+#player h3{margin:4px 0 10px;font-size:26px}#player p{color:var(--muted);line-height:1.75}
+.btn{display:inline-block;background:var(--gold);color:#231a02;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px;margin-top:12px}
+.guide{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:20px 22px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.guide code{background:#081a30;color:var(--cyan);padding:2px 7px;border-radius:6px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center;line-height:1.8}
+@media(max-width:720px){#player .cols{grid-template-columns:1fr}nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./">명도재 <strong>시화방</strong></a>
+<span class="onair"><i></i>ON AIR</span>
+<nav><a href="#shelf">시화 진열장</a><a href="#add">시화 추가</a><a href="../comic-room/">명도재 만화방</a><a href="../">명도재</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<h1>시와 그림이 방송되는<br><span>미래형 시화 도서관</span></h1>
+<p>명도재 이명우의 시화를 오디오북처럼 듣고, 라디오 방송국처럼 만나 보세요.<br>현대식 건물 도서관에서 로봇 사서가 시집을 펼치고, 방송탑 너머로 낭독이 흘러갑니다.</p>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 860 320" role="img" aria-label="현대식 도서관 건물과 로봇, 방송탑">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3560"/><stop offset="1" stop-color="#071426"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57d7ff" stop-opacity=".55"/><stop offset="1" stop-color="#f2c14e" stop-opacity=".35"/></linearGradient></defs>
+<rect width="860" height="320" fill="url(#sky)"/>
+<g fill="#dceeff"><circle cx="80" cy="42" r="2"/><circle cx="210" cy="26" r="1.6"/><circle cx="640" cy="36" r="2"/><circle cx="770" cy="60" r="1.6"/><circle cx="470" cy="22" r="1.4"/></g>
+<path d="M120 300 L170 110 L330 80 L380 300 Z" fill="url(#glass)" stroke="#57d7ff" stroke-width="2"/>
+<g stroke="#bfe9ff" stroke-opacity=".55"><path d="M160 300 L205 104"/><path d="M215 300 L245 96"/><path d="M275 300 L290 88"/><path d="M145 220 L362 196"/><path d="M158 160 L348 140"/></g>
+<rect x="205" y="238" width="95" height="62" rx="6" fill="#081a30" stroke="#f2c14e"/>
+<text x="252" y="276" text-anchor="middle" fill="#f2c14e" font-size="21" font-weight="bold">시화방</text>
+<g stroke="#57d7ff" stroke-width="3" fill="none"><path d="M700 300 L735 90 L770 300"/><path d="M712 240 L758 240"/><path d="M722 180 L748 180"/></g>
+<circle cx="735" cy="82" r="7" fill="#ff4d5e"/>
+<g fill="none" stroke="#ff8a94" stroke-width="3" stroke-linecap="round"><path d="M700 58 a48 48 0 0 1 70 0"/><path d="M682 38 a76 76 0 0 1 106 0"/></g>
+<g><rect x="470" y="168" width="92" height="86" rx="24" fill="#e8f4ff"/><rect x="488" y="188" width="56" height="34" rx="14" fill="#0d2138"/><circle cx="505" cy="205" r="6" fill="#57d7ff"/><circle cx="528" cy="205" r="6" fill="#57d7ff"/><path d="M505 232 q12 8 24 0" stroke="#57d7ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M516 168 v-22" stroke="#e8f4ff" stroke-width="5" stroke-linecap="round"/><circle cx="516" cy="140" r="7" fill="#f2c14e"/>
+<path d="M470 205 q-42 18 -52 52" stroke="#e8f4ff" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M562 205 q40 14 54 44" stroke="#e8f4ff" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M452 258 q32 -14 64 0 q32 -14 64 0 v34 q-32 -14 -64 0 q-32 -14 -64 0 Z" fill="#fff7df" stroke="#f2c14e" stroke-width="2"/><path d="M516 258 v34" stroke="#f2c14e" stroke-width="2"/></g>
+<rect y="300" width="860" height="20" fill="#050f1e"/>
+</svg>
+</div>
+</section>
+
+<section id="shelf">
+<h2>시화 진열장</h2>
+<p class="sub">카드를 누르면 방송실에서 시화 영상이 재생됩니다.</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="player" aria-live="polite">
+<div class="cols">
+<video id="video" controls playsinline preload="metadata"></video>
+<div>
+<span class="badge" id="pBadge">시화 영상</span>
+<h3 id="pTitle"></h3>
+<p id="pDesc"></p>
+<p id="pMeta"></p>
+<a class="btn" id="pDownload" href="#" download>MP4 내려받기</a>
+</div>
+</div>
+</section>
+
+<section id="add">
+<h2>시화 추가</h2>
+<div class="guide">
+새 시화는 이 저장소의 <code>sihwa-room/works/</code> 폴더에 영상·그림 파일을 올리고,
+<code>sihwa-room/works.json</code>에 제목·소개·파일 경로를 한 항목 추가하면 진열장에 바로 나타납니다.
+꼼꼼이에게 시화 파일과 제목을 건네며 “시화방에 추가해줘”라고 하셔도 됩니다.
+</div>
+</section>
+</main>
+
+<footer>명도재 이명우 시화방 · 오디오북과 라디오 방송으로 만나는 시화<br>AI로 생성·수정된 콘텐츠가 포함될 수 있습니다.</footer>
+
+<script>
+const grid=document.getElementById('grid');
+fetch('works.json').then(r=>r.json()).then(works=>{
+  works.forEach(w=>{
+    const b=document.createElement('button');b.className='card';
+    b.innerHTML=`<img src="${w.poster}" alt="${w.title}"><div class="body"><span class="badge">${w.kind}</span><h3>${w.title}</h3><p>${w.description}</p></div>`;
+    b.onclick=()=>openWork(w);
+    grid.appendChild(b);
+  });
+  if(works.length) openWork(works[0],false);
+});
+function openWork(w,scroll=true){
+  const p=document.getElementById('player');p.classList.add('open');
+  const v=document.getElementById('video');v.src=w.video;v.poster=w.poster;
+  document.getElementById('pBadge').textContent=w.kind;
+  document.getElementById('pTitle').textContent=w.title;
+  document.getElementById('pDesc').textContent=w.description;
+  document.getElementById('pMeta').textContent=`${w.author} · ${w.date} · ${w.duration}`;
+  document.getElementById('pDownload').href=w.video;
+  if(scroll)p.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
