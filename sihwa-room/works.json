@@ -1,1 +1,143 @@
-[{"title": "가창 405번 버스가 가을을 싣고", "kind": "시화 영상", "author": "명도재 이명우", "date": "2026-12-21", "duration": "1분 30초", "description": "가창 대일리에 이르는 길과 405번 버스에 실린 가을을 노래한 명도재 이명우의 시화 영상입니다.", "video": "works/gachang-405-bus.mp4", "poster": "works/gachang-405-bus.jpg"}, {"title": "앞산제색도", "kind": "시화 영상", "author": "명도재 이명우", "date": "2026-12-21", "duration": "1분 40초", "description": "비 갠 앞산과 인왕산에서 앞산까지 이어지는 산수를 노래한 명도재 이명우의 시화 영상입니다.", "video": "works/apsan-jesaekdo.mp4", "poster": "works/apsan-jesaekdo.jpg"}, {"author": "명도재 이명우", "date": "2026-12-21", "description": "한 그릇 우뭇가사리에 바다의 기억을 담은 명도재 이명우의 시화 영상입니다.", "duration": "1분 32초", "kind": "시화 영상", "poster": "works/umutgasari-bada.jpg", "title": "우뭇가사리 한 그릇이 바다를 품다", "video": "works/umutgasari-bada.mp4"}, {"author": "명도재 이명우", "date": "2026-12-21", "description": "산딸기 한 알을 루비반지에 비유한 명도재 이명우의 시화 영상입니다.", "duration": "1분 4초", "kind": "시화 영상", "poster": "works/sanddalgi-ruby-banjee.jpg", "title": "산딸기 루비반지", "video": "works/sanddalgi-ruby-banjee.mp4"}, {"author": "명도재 이명우", "date": "2026-12-21", "description": "줄기만 길게 뻗어 끝내 잎을 만나지 못한 상사화에 어머니를 향한 그리움을 담은 명도재 이명우의 시화 영상입니다.", "duration": "1분 13초", "kind": "시화 영상", "poster": "works/sangsahwa.jpg", "title": "상사화(想思花)", "video": "works/sangsahwa.mp4"}, {"author": "명도재 이명우", "date": "2026-12-21", "description": "북방의 별빛 아래 봇나무를 노래한 명도재 이명우의 시화 영상입니다. 그림과 낭독을 함께 감상해 보세요.", "duration": "1분 21초", "kind": "시화 영상", "poster": "works/bukguk-ui-botnamu.jpg", "title": "북국의 봇나무", "video": "works/bukguk-ui-botnamu.mp4"}]
+[
+  {
+    "title": "가창 405번 버스가 가을을 싣고",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "duration": "1분 30초",
+    "description": "가창 대일리에 이르는 길과 405번 버스에 실린 가을을 노래한 명도재 이명우의 시화 영상입니다.",
+    "video": "works/gachang-405-bus.mp4",
+    "poster": "works/gachang-405-bus.jpg"
+  },
+  {
+    "title": "앞산제색도",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "duration": "1분 40초",
+    "description": "비 갠 앞산과 인왕산에서 앞산까지 이어지는 산수를 노래한 명도재 이명우의 시화 영상입니다.",
+    "video": "works/apsan-jesaekdo.mp4",
+    "poster": "works/apsan-jesaekdo.jpg"
+  },
+  {
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "description": "한 그릇 우뭇가사리에 바다의 기억을 담은 명도재 이명우의 시화 영상입니다.",
+    "duration": "1분 32초",
+    "kind": "시화 영상",
+    "poster": "works/umutgasari-bada.jpg",
+    "title": "우뭇가사리 한 그릇이 바다를 품다",
+    "video": "works/umutgasari-bada.mp4"
+  },
+  {
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "description": "산딸기 한 알을 루비반지에 비유한 명도재 이명우의 시화 영상입니다.",
+    "duration": "1분 4초",
+    "kind": "시화 영상",
+    "poster": "works/sanddalgi-ruby-banjee.jpg",
+    "title": "산딸기 루비반지",
+    "video": "works/sanddalgi-ruby-banjee.mp4"
+  },
+  {
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "description": "줄기만 길게 뻗어 끝내 잎을 만나지 못한 상사화에 어머니를 향한 그리움을 담은 명도재 이명우의 시화 영상입니다.",
+    "duration": "1분 13초",
+    "kind": "시화 영상",
+    "poster": "works/sangsahwa.jpg",
+    "title": "상사화(想思花)",
+    "video": "works/sangsahwa.mp4"
+  },
+  {
+    "author": "명도재 이명우",
+    "date": "2026-12-21",
+    "description": "북방의 별빛 아래 봇나무를 노래한 명도재 이명우의 시화 영상입니다. 그림과 낭독을 함께 감상해 보세요.",
+    "duration": "1분 21초",
+    "kind": "시화 영상",
+    "poster": "works/bukguk-ui-botnamu.jpg",
+    "title": "북국의 봇나무",
+    "video": "works/bukguk-ui-botnamu.mp4"
+  },
+  {
+    "title": "달팽이",
+    "kind": "시화 뮤직비디오",
+    "author": "명도재 이명우",
+    "date": "2026-12-25",
+    "duration": "2분 45초",
+    "description": "명도재 이명우 작사·작곡, 느린 걸음의 여정을 담은 뮤직비디오입니다. AI로 생성·수정된 콘텐츠입니다.",
+    "video": "works/dalpaengi-mv.mp4",
+    "poster": "works/dalpaengi-mv.jpg",
+    "parts": [
+      "works/dalpaengi-mv.mp4.part00",
+      "works/dalpaengi-mv.mp4.part01",
+      "works/dalpaengi-mv.mp4.part02",
+      "works/dalpaengi-mv.mp4.part03",
+      "works/dalpaengi-mv.mp4.part04",
+      "works/dalpaengi-mv.mp4.part05",
+      "works/dalpaengi-mv.mp4.part06",
+      "works/dalpaengi-mv.mp4.part07",
+      "works/dalpaengi-mv.mp4.part08",
+      "works/dalpaengi-mv.mp4.part09",
+      "works/dalpaengi-mv.mp4.part10",
+      "works/dalpaengi-mv.mp4.part11",
+      "works/dalpaengi-mv.mp4.part12",
+      "works/dalpaengi-mv.mp4.part13",
+      "works/dalpaengi-mv.mp4.part14",
+      "works/dalpaengi-mv.mp4.part15",
+      "works/dalpaengi-mv.mp4.part16"
+    ],
+    "aspect": "16/9",
+    "size": 96392729,
+    "sha256": "9bac6ea98a0dd01f8147a886a6d143a3a49595e174589aa9c9bb0aa3c1e88909"
+  },
+  {
+    "title": "어른이라는 이름의 아이",
+    "kind": "시화 뮤직비디오",
+    "author": "명도재 이명우",
+    "date": "2026-12-25",
+    "duration": "2분 58초",
+    "description": "명도재 이명우 작사·작곡, 어른이 된 뒤에도 간직한 마음을 영상으로 풀어낸 작품입니다. AI로 생성·수정된 콘텐츠입니다.",
+    "video": "works/eoreun-iryeum-ui-ai-mv.mp4",
+    "poster": "works/eoreun-iryeum-ui-ai-mv.jpg",
+    "parts": [
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part00",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part01",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part02",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part03",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part04",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part05",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part06",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part07",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part08",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part09",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part10",
+      "works/eoreun-iryeum-ui-ai-mv.mp4.part11"
+    ],
+    "aspect": "16/9",
+    "size": 70581703,
+    "sha256": "701823caa4717a7c232bcb85eba7aa58666497d04633d464152a02458ec56785"
+  },
+  {
+    "title": "아버지의 길",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-25",
+    "duration": "1분 9초",
+    "description": "삶의 길을 걸어온 아버지의 모습과 그리움을 담은 명도재 이명우의 시화 영상입니다.",
+    "video": "works/abeoji-ui-gil.mp4",
+    "poster": "works/abeoji-ui-gil.jpg",
+    "aspect": "16/9"
+  },
+  {
+    "title": "풍경소리",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-25",
+    "duration": "1분 5초",
+    "description": "처마 아래 풍경의 맑은 울림을 담은 명도재 이명우의 시화 영상입니다.",
+    "video": "works/punggyeong-sori.mp4",
+    "poster": "works/punggyeong-sori.jpg",
+    "aspect": "16/9"
+  }
+]

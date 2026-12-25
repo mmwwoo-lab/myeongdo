@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;colo
 <h3 id="pTitle"></h3>
 <p id="pDesc"></p>
 <p id="pMeta"></p>
-<a class="btn" id="pDownload" href="#" download>MP4 내려받기</a>
+<p id="pStatus" role="status" hidden></p><a class="btn" id="pDownload" href="#" download>MP4 내려받기</a>
 </div>
 </div>
 </section>
@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;colo
 
 <script>
 const grid=document.getElementById('grid');
-fetch('works.json').then(r=>r.json()).then(works=>{
+fetch('works.json?v=20261225').then(r=>r.json()).then(works=>{
   works.forEach(w=>{
     const b=document.createElement('button');b.className='card';
     b.innerHTML=`<img src="${w.poster}" alt="${w.title}"><div class="body"><span class="badge">${w.kind}</span><h3>${w.title}</h3><p>${w.description}</p></div>`;
@@ -103,16 +103,49 @@ fetch('works.json').then(r=>r.json()).then(works=>{
   });
   if(works.length) openWork(works[0],false);
 });
+let currentLoad=null,currentObjectUrl=null;
 function openWork(w,scroll=true){
+  if(currentLoad)currentLoad.abort();
+  currentLoad=new AbortController();const load=currentLoad;
   const p=document.getElementById('player');p.classList.add('open');
-  const v=document.getElementById('video');v.src=w.video;v.poster=w.poster;
+  const v=document.getElementById('video');v.pause();v.removeAttribute('src');v.load();
+  if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=null;}
+  v.poster=w.poster;v.style.aspectRatio=w.aspect||'9/16';
   document.getElementById('pBadge').textContent=w.kind;
   document.getElementById('pTitle').textContent=w.title;
   document.getElementById('pDesc').textContent=w.description;
   document.getElementById('pMeta').textContent=`${w.author} · ${w.date} · ${w.duration}`;
-  document.getElementById('pDownload').href=w.video;
+  const status=document.getElementById('pStatus'),dl=document.getElementById('pDownload');
+  status.hidden=true;status.textContent='';dl.href=w.video;dl.removeAttribute('aria-disabled');dl.style.pointerEvents='';
+  dl.download=w.video.split('/').pop();dl.textContent='MP4 내려받기';
   if(scroll)p.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!Array.isArray(w.parts)||!w.parts.length){v.src=w.video;return;}
+  status.hidden=false;status.textContent='원본 영상 불러오는 중…';dl.removeAttribute('href');dl.setAttribute('aria-disabled','true');dl.style.pointerEvents='none';dl.textContent='MP4 준비 중';
+  (async()=>{
+    try{
+      const chunks=new Array(w.parts.length);let next=0,done=0,total=0;
+      async function worker(){
+        while(true){
+          const i=next++;if(i>=w.parts.length)return;
+          const r=await fetch(w.parts[i],{signal:load.signal});if(!r.ok)throw Error('HTTP '+r.status);
+          chunks[i]=await r.blob();total+=chunks[i].size;done++;
+          if(currentLoad===load)status.textContent='원본 영상 불러오는 중… '+done+'/'+w.parts.length;
+        }
+      }
+      await Promise.all(Array.from({length:Math.min(4,w.parts.length)},worker));
+      if(currentLoad!==load||load.signal.aborted)return;
+      if(w.size&&total!==w.size)throw Error('영상 크기 불일치');
+      currentObjectUrl=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));v.src=currentObjectUrl;
+      status.textContent='원본 영상 준비 완료. 재생 버튼을 눌러 주세요.';
+      dl.href=currentObjectUrl;dl.removeAttribute('aria-disabled');dl.style.pointerEvents='';dl.textContent='MP4 내려받기';
+    }catch(e){
+      if(currentLoad!==load||load.signal.aborted)return;
+      status.textContent='영상을 불러오지 못했습니다. 작품 카드를 다시 선택해 주세요.';
+      dl.textContent='MP4 준비 실패';
+    }
+  })();
 }
+window.addEventListener('pagehide',()=>{if(currentLoad)currentLoad.abort();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);});
 </script>
 </body>
 </html>
