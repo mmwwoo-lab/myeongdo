@@ -139,5 +139,23 @@
     "video": "works/punggyeong-sori.mp4",
     "poster": "works/punggyeong-sori.jpg",
     "aspect": "16/9"
+  },
+  {
+    "title": "서강대교를 건너는 민주주의",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-25",
+    "duration": "2분 32초",
+    "description": "서강대교를 건너 여의도로 향하는 대학생들의 걸음에서 민주주의의 내일을 바라보는 퇴직 교사의 시선을 담은 수채화 시화 영상입니다.",
+    "video": "works/seogang-democracy.mp4",
+    "poster": "works/seogang-democracy.jpg",
+    "parts": [
+      "works/seogang-democracy.mp4.part00",
+      "works/seogang-democracy.mp4.part01",
+      "works/seogang-democracy.mp4.part02"
+    ],
+    "aspect": "16/9",
+    "size": 13424178,
+    "sha256": "8ce34fcd960bb66db310c28d86c08d7bbb0f63b1aec7de162a75fd3f26b32c9a"
   }
 ]
