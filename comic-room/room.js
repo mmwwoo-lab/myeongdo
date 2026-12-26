@@ -1,4 +1,4 @@
-import {shelf,setTab} from './shelf.js?v=20261226-winter';
+import {shelf,setTab} from './shelf.js?v=20261226-audio';
 import { series } from './catalog.js';
 
 const main = document.querySelector('#main');

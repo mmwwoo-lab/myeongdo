@@ -5,7 +5,7 @@ function node(tag,txt='',cls=''){let n=document.createElement(tag);n.textContent
 function button(parent,txt,fn,cls=''){const el=node('button',txt,cls);el.type='button';el.onclick=fn;parent.append(el);return el}
 const baseCats=['생활만화','문학만화','AI와 미래'];
 const rows=[
- ['winter-tree','겨울 나무와의 대화','10편 · 80컷','winter-tree/page-01.jpg',0],
+ ['winter-tree','겨울 나무와의 대화','10장 · 80컷','winter-tree/page-01.jpg',0],
  ['gosangol-winter','고산골 겨울 나들이','5장 · 40컷','gosangol-winter/cover.webp',0],
  ['next-move','내 삶의 다음 한 수','10쪽 · 40컷','next-move/pages/01.webp',0,'sw','#60533c'],
  ['login','오늘도 세상은 로그인 중','31쪽 · 124컷','login/pages/01.webp',0,'nw','#405967'],
@@ -16,7 +16,7 @@ const rows=[
  ['gaulbi','가을비가 묻는 길','13회','gaulbi/01.webp',1,'half','#27344b'],
  ['ai-staff','퇴직했더니 AI 직원 열 명이 출근했다','10쪽 · 40컷','ai-staff/pages/01.webp',2,'nw','#2e4257'],
  ['2047','2047, 내일을 코딩하다','10회','2047/01.webp',2,'half','#1c3642']];
-const base=rows.map(([id,title,sub,cover,c,tile,tone])=>({id,title,sub,cover,cat:baseCats[c],tile,tone,author:'명도재 이명우',audio:id==='gosangol-winter',href:['2047','names','studio','gaulbi'].includes(id)?'#'+id+(id==='studio'?'/1':''):id+'/'}));
+const base=rows.map(([id,title,sub,cover,c,tile,tone])=>({id,title,sub,cover,cat:baseCats[c],tile,tone,author:'명도재 이명우',audio:['gosangol-winter','winter-tree'].includes(id),href:['2047','names','studio','gaulbi'].includes(id)?'#'+id+(id==='studio'?'/1':''):id+'/'}));
 const tabs={all:'도서 진열장',likes:'찜한 만화',recent:'최근 본 만화',mine:'내 책장'};
 let current='',filter='',library=[],local=[],published=[],cats=[],order='default',query='',db,serial=0;
 const urls=[];
