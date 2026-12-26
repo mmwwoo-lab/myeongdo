@@ -5,6 +5,7 @@ function node(tag,txt='',cls=''){let n=document.createElement(tag);n.textContent
 function button(parent,txt,fn,cls=''){const el=node('button',txt,cls);el.type='button';el.onclick=fn;parent.append(el);return el}
 const baseCats=['생활만화','문학만화','AI와 미래'];
 const rows=[
+ ['winter-tree','겨울 나무와의 대화','10편 · 80컷','winter-tree/page-01.jpg',0],
  ['gosangol-winter','고산골 겨울 나들이','5장 · 40컷','gosangol-winter/cover.webp',0],
  ['next-move','내 삶의 다음 한 수','10쪽 · 40컷','next-move/pages/01.webp',0,'sw','#60533c'],
  ['login','오늘도 세상은 로그인 중','31쪽 · 124컷','login/pages/01.webp',0,'nw','#405967'],
