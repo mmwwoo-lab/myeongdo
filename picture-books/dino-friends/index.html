@@ -75,10 +75,13 @@ progress{height:7px;width:100%;accent-color:#4c8565}
 .book.is-cover .paper .words{font-size:clamp(15px,1.47vw,19px);line-height:1.62;max-width:23em;font-weight:650;text-wrap:balance;white-space:pre-line;margin:0}
 .book.is-cover .paper .words+.words{margin-top:13px}
 .book.is-cover .paper .credit{font-size:clamp(13px,1.35vw,17px);margin:24px 0 0;color:#536652;font-weight:750}
-.book.is-cover .picture{overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f9edd1,#dfcfab);padding:24px 28px 35px 22px}
-.book.is-cover .picture img{position:relative;inset:auto;display:block;width:100%;height:100%;max-height:100%;object-fit:contain;z-index:2;background:#fff8e7;border:1px solid #ac986d;border-left:8px solid #89794c;border-radius:4px 10px 10px 4px;box-shadow:2px 2px 0 #fff7e2,5px 5px 0 #e8ddc4,8px 8px 0 #c7b996,10px 10px 0 #f4e9d0,12px 12px 0 #bca97e,14px 15px 0 #8f7d55,17px 20px 22px #48381d50;transform:rotate(-.8deg)}
-.book.is-cover .picture:before{content:"";position:absolute;pointer-events:none;z-index:3;inset:24px auto 35px 29px;width:13px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#48391e40,#fff7e630,#3e2b1815)}
-@media(max-width:750px){.book.is-cover .picture{padding:18px 24px 27px 18px}.book.is-cover .picture:before{inset:18px auto 27px 24px}.book.is-cover .paper{min-height:285px;padding:24px 20px 30px}.book.is-cover .paper h1{font-size:32px;margin-bottom:18px}.book.is-cover .paper .eyebrow{font-size:16px;margin-bottom:10px}.book.is-cover .paper .words{font-size:16px}.book.is-cover .paper .credit{margin-top:18px}}
+/* The artwork is the flat, full-page cover itself. Thickness belongs to the whole book, not a framed image. */
+.book.is-cover{margin-bottom:9px;border:1px solid #cfc3a5;background:#e3dfcc;border-radius:15px;box-shadow:0 2px 0 #fffaf0,0 4px 0 #d6caaa,0 6px 0 #f2e8d2,0 8px 0 #c0b18b,0 10px 0 #f8f1dd,0 12px 0 #b5a681,0 14px 0 #887958,0 22px 38px #36493245}
+.book.is-cover::before{content:"";position:absolute;left:3px;right:3px;bottom:-13px;height:12px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(to bottom,#e5dcc6 0 1px,#fcf7e8 1px 3px);border-bottom:2px solid #9c8864;pointer-events:none;z-index:-1}
+.book.is-cover .picture{padding:0;background:var(--wash,#e7eedb);overflow:hidden;border-radius:14px 0 0 14px}
+.book.is-cover .picture img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;border:none;border-radius:0;box-shadow:none;transform:none}
+.book.is-cover .picture:before{content:none}
+@media(max-width:750px){.book.is-cover .picture{padding:0;border-radius:14px 14px 0 0}.book.is-cover .paper{min-height:285px;padding:24px 20px 30px}.book.is-cover .paper h1{font-size:32px;margin-bottom:18px}.book.is-cover .paper .eyebrow{font-size:16px;margin-bottom:10px}.book.is-cover .paper .words{font-size:16px}.book.is-cover .paper .credit{margin-top:18px}}
 </style></head>
 <body><main>
 <header><div class="brand">명도재 그림동화</div><span id="number">표지 · 본문 10편</span></header>
