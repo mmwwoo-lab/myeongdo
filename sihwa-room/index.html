@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;colo
 
 <script>
 const grid=document.getElementById('grid');
-fetch('works.json?v=20261226').then(r=>r.json()).then(works=>{
+fetch('works.json?v=20261226-2').then(r=>r.json()).then(works=>{
   works.forEach(w=>{
     const b=document.createElement('button');b.className='card';
     b.innerHTML=`<img src="${w.poster}" alt="${w.title}"><div class="body"><span class="badge">${w.kind}</span><h3>${w.title}</h3><p>${w.description}</p></div>`;

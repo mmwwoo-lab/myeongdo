@@ -174,5 +174,22 @@
     "aspect": "16/9",
     "size": 7729399,
     "sha256": "0814af4a6e7e0bb5f357e8235683fac5151fd3d1ad111d28bdc915cb0627edc8"
+  },
+  {
+    "title": "십이월 스무나흘의 책갈피",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-26",
+    "duration": "1분 40초",
+    "description": "성탄 전야에 세상을 떠난 김소월과 미당 서정주의 문학을 기리며 두 시인의 시와 오늘의 디지털 서재를 연결한 수채화 시화 영상입니다.",
+    "video": "works/sibiwol-chaekgalpi.mp4",
+    "poster": "works/sibiwol-chaekgalpi.jpg",
+    "parts": [
+      "works/sibiwol-chaekgalpi.mp4.part00",
+      "works/sibiwol-chaekgalpi.mp4.part01"
+    ],
+    "aspect": "16/9",
+    "size": 7177118,
+    "sha256": "a9e0eee49996f3fc3c941c5ff351cf3df0d118770d943bc322b9218c1eb9d59b"
   }
 ]
