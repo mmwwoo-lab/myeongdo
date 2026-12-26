@@ -191,5 +191,22 @@
     "aspect": "16/9",
     "size": 7177118,
     "sha256": "a9e0eee49996f3fc3c941c5ff351cf3df0d118770d943bc322b9218c1eb9d59b"
+  },
+  {
+    "title": "찬바람과 장갑",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-26",
+    "duration": "1분",
+    "description": "찬바람과 빨간 장갑, 강아지와 함께하는 겨울 놀이를 어린이의 눈높이로 노래한 따뜻한 수채화 동시 시화 영상입니다.",
+    "video": "works/chanbaram-janggap.mp4",
+    "poster": "works/chanbaram-janggap.jpg",
+    "parts": [
+      "works/chanbaram-janggap.mp4.part00",
+      "works/chanbaram-janggap.mp4.part01"
+    ],
+    "aspect": "16/9",
+    "size": 5262309,
+    "sha256": "77bf1519e8859d02479c6913ebca96e250e36e2dec30001c9dc672269101a23d"
   }
 ]
