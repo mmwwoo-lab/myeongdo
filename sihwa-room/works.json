@@ -157,5 +157,22 @@
     "aspect": "16/9",
     "size": 13424178,
     "sha256": "8ce34fcd960bb66db310c28d86c08d7bbb0f63b1aec7de162a75fd3f26b32c9a"
+  },
+  {
+    "title": "새벽의 출석부",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-26",
+    "duration": "1분 29초",
+    "description": "명도재 서재의 새벽, 노트북과 찻잔, 공책을 통해 다시 배우는 퇴직 교사의 마음을 담아낸 수채화 시화 영상입니다.",
+    "video": "works/saebyeok-chulseokbu.mp4",
+    "poster": "works/saebyeok-chulseokbu.jpg",
+    "parts": [
+      "works/saebyeok-chulseokbu.mp4.part00",
+      "works/saebyeok-chulseokbu.mp4.part01"
+    ],
+    "aspect": "16/9",
+    "size": 7729399,
+    "sha256": "0814af4a6e7e0bb5f357e8235683fac5151fd3d1ad111d28bdc915cb0627edc8"
   }
 ]
