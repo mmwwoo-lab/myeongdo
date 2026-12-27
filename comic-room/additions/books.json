@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "green-thimble",
+    "title": "초록 골무",
+    "sub": "영상만화 · 3:59",
+    "author": "명도재 이명우",
+    "intro": "퇴직 미술교사 윤서와 옛 제자의 수채화를 통해 기억의 소중함을 되새기는 명도재 소설 만화책 영상.",
+    "cat": "문학만화",
+    "cover": "green-thimble/poster.webp",
+    "tile": "sw",
+    "tone": "#30483c",
+    "audio": true,
+    "href": "green-thimble/"
+  }
+]
