@@ -60,7 +60,7 @@ def render():
     html=(ROOT/'screen.html').read_text(encoding='utf8')
     html=html.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
     html=html.replace('@@FONT@@',base64.b64encode((ROOT/'ink.woff').read_bytes()).decode())
-    html=html.replace('@@ART@@',base64.b64encode((ROOT/'landscape.jpg').read_bytes()).decode())
+    html=html.replace('@@ART@@',base64.b64encode((ROOT/'sheep.jpg').read_bytes()).decode())
     licenses='\n\n'.join(p.name+'\n'+p.read_text(encoding='utf8') for p in sorted(ROOT.glob('LICENSE*.txt')))
     return html.replace('@@LICENSES@@',licenses.replace('&','&amp;').replace('<','&lt;'))
 

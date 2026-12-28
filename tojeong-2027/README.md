@@ -1,8 +1,12 @@
 # 명도재 토정비결 · 2027 정미년
 
+[![명도재 토정비결 2027 정미년](./preview-sheep-2027.jpg)](https://mmwwoo-lab.github.io/myeongdo/tojeong-2027/)
+
 [웹에서 운세 보기](https://mmwwoo-lab.github.io/myeongdo/tojeong-2027/) · [윈도우용 ZIP 내려받기](https://github.com/mmwwoo-lab/myeongdo/raw/refs/heads/main/tojeong-2027/Myeongdo2027_Windows.zip)
 
 이름, 성별, 양력 또는 음력 생년월일, 태어난 시간을 입력하면 만 나이와 정미년 세는나이를 계산합니다. 윤달과 시간 모름을 지원합니다. 2027년 총운과 취업·결혼·재물·건강 운세, 양력 1~12월 풀이를 인쇄하거나 PDF와 텍스트로 저장할 수 있습니다.
+
+결과 화면의 **운세 카드 저장**을 누르면 양 가족 그림과 총운·분야별 요약을 담은 PNG를 받을 수 있습니다. 개인정보 가리기는 카드 이미지만 바꿉니다. 월별 운세에서 각 달을 펼치면 초순·중순·하순의 흐름과 분야별 조언, 이달의 실천을 확인할 수 있습니다.
 
 ## 설치 없이 사용하기
 
@@ -14,4 +18,4 @@
 
 전통 작괘법을 참고해 새로 쓴 오락용 풀이입니다. 계산 기준과 출처는 앱의 ‘풀이 기준과 출처’에서 확인할 수 있습니다.
 
-화면은 `source/landscape.jpg`를 사용합니다. 별도로 받은 WebP 그림은 `source/landscape.webp`로 함께 보관했습니다.
+화면과 결과 카드의 붉은 양 가족은 `source/sheep.jpg`에 담았습니다. 이전 산수화 배경은 저장소에 그대로 보관했습니다.

@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 py -3.12 -m pip install pyinstaller==6.16.0
 if errorlevel 1 goto fail
-py -3.12 -m PyInstaller --clean --noconfirm --onefile --windowed --name Myeongdo2027 --add-data "screen.html;." --add-data "landscape.jpg;." --add-data "ink.woff;." --add-data "LICENSE*.txt;." main.py
+py -3.12 -m PyInstaller --clean --noconfirm --onefile --windowed --name Myeongdo2027 --add-data "screen.html;." --add-data "sheep.jpg;." --add-data "ink.woff;." --add-data "LICENSE*.txt;." main.py
 if errorlevel 1 goto fail
 echo Ready: dist\Myeongdo2027.exe
 pause
