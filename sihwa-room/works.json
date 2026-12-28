@@ -208,5 +208,24 @@
     "aspect": "16/9",
     "size": 5262309,
     "sha256": "77bf1519e8859d02479c6913ebca96e250e36e2dec30001c9dc672269101a23d"
+  },
+  {
+    "title": "고치지 않은 얼굴",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2026-12-28",
+    "duration": "1분 29초",
+    "description": "정년 이후 AI와 함께 시·그림·동화를 만드는 명도재의 서재. 기술의 속도와 사람이 살아온 시간, 화면에 비치는 얼굴의 여운을 담은 수채화 시화 영상입니다.",
+    "video": "works/unchanged-face.mp4",
+    "poster": "works/unchanged-face.jpg",
+    "parts": [
+      "works/unchanged-face.mp4.part00",
+      "works/unchanged-face.mp4.part01",
+      "works/unchanged-face.mp4.part02",
+      "works/unchanged-face.mp4.part03"
+    ],
+    "aspect": "16/9",
+    "size": 10020789,
+    "sha256": "6863270ac54c7d7f2334164904df93c8bac101e50ffa02db17c71996d9ef189a"
   }
 ]
