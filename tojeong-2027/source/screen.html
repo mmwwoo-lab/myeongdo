@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>명도재 토정비결 · 2027 정미년</title>
+<style>
+@font-face{font-family:Ink;src:url(data:font/woff;base64,@@FONT@@);font-weight:700;font-display:swap}
+:root{--green:#124c43;--ink:#173730;--tea:#8c552e;--line:#e1dbcc;--muted:#65685f;--paper:#faf7ee;--serif:Ink,"Batang","Noto Serif CJK KR",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,select,.segments label{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0}
+button:hover{color:#a34427}
+svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.4}
+[hidden]{display:none!important}
+:focus-visible,input:focus-visible+span{outline:3px solid #ad7426;outline-offset:3px}
+.hero{height:clamp(336px,29vw,490px);background:linear-gradient(180deg,transparent 72%,var(--paper)),url(data:image/jpeg;base64,@@ART@@) center top/100% 100% no-repeat;position:relative;display:grid;justify-items:center;align-content:start;text-align:center;padding-top:clamp(58px,5.5vw,102px)}
+.era{display:flex;gap:16px;align-items:center;font:700 19px/1.4 var(--serif);letter-spacing:.13em;color:#934129}
+.era:before,.era:after{content:"";width:48px;height:1px;background:currentColor;opacity:.55}
+h1{font-size:clamp(46px,4.5vw,78px);letter-spacing:-.055em;position:relative;margin:6px 0 8px;color:#123e35}
+.seal{font:700 .28em/1.04 var(--serif);letter-spacing:0;color:#fff5d8;background:#a83320;display:inline-grid;position:absolute;top:21%;left:calc(100% + .6em);padding:.24em .13em;border-radius:4px;box-shadow:0 0 0 1px #a83320,inset 0 0 0 1px #ffddb2;transform:rotate(3deg)}
+.hero p{font-family:var(--serif);font-size:clamp(16px,1.35vw,22px);letter-spacing:.03em;color:#5b4831;font-weight:700}
+main{width:min(820px,93%);margin:clamp(-186px,-10vw,-96px) auto 0;position:relative}
+.sheet{padding:30px 44px 34px;border:1px solid #daceb7;border-radius:21px;background:#fffefa;box-shadow:0 12px 34px #573f2010,0 3px 8px #73552606}
+.flex,.title,.row,.actions,.tools,.segments,.dates{display:flex;align-items:center}
+.title,.flex{justify-content:space-between;gap:10px}
+.title{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.title h2,.section{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.04em}
+.title h2 svg,.section svg{color:#a0763a;width:26px;height:26px}
+.tools{gap:18px;color:#59645c;font-size:14px;flex-shrink:0}
+.tools button{gap:5px}
+.row{gap:24px;align-items:start;margin-bottom:18px}
+.row>div{min-width:0;flex:1}
+.label{display:flex;align-items:center;min-height:24px;gap:8px;font-size:15px;font-weight:bold;margin-bottom:7px}
+small{font-size:13px;font-weight:400;color:var(--muted)}
+.control,.segments span,.age{display:flex;align-items:center;background:#fff;border:1px solid #d8d5cb;border-radius:9px;height:49px;width:100%;min-width:0;padding:0 14px}
+.control:hover,.segments span:hover{border-color:#6c9489}
+input::placeholder,select:invalid{color:#777a71}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%234e5f55' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 14px center!important;padding-right:34px!important}
+select option{color:#233e36}
+.segments,.dates{gap:8px;position:relative}
+.segments label{flex:1;min-width:0}
+.segments input{width:1px;height:1px;position:absolute;opacity:0}
+.segments span{justify-content:center;padding:0 1px;gap:7px;white-space:nowrap}
+.segments input:checked+span{background:#eef6ef;border:1.5px solid #28705e;color:var(--green);font-weight:700;box-shadow:inset 0 0 0 .5px #28705e}
+.segments input:checked+span:before{content:"";width:10px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px)}
+#leapBox{font-weight:400;cursor:pointer;display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--green)}
+#leapBox input{margin:0;accent-color:var(--green);width:17px;height:17px}
+.dates input{flex:1.25;width:35%;appearance:textfield}
+.dates select{flex:1;width:30%;padding-left:11px!important;padding-right:23px!important;background-position:right 9px center!important}
+.age{background:#f6f5ee;color:#616862;border-color:#e8e5da;gap:7px;font-size:15px}
+.age svg{color:#7b8c7d}
+.age b{font-size:16px;color:var(--green)}
+.info{padding:10px 12px;background:#f1f5ee;text-align:center;color:var(--green);border-radius:7px;margin:0 0 17px;font-size:14px}
+.error{color:#a52816;margin:4px 0 12px;text-align:center;font-size:15px}
+.primary{color:#fffef5;background:var(--green);border-radius:10px;min-height:58px;font-size:19px;font-weight:700;gap:12px;padding:10px 18px}
+.primary:hover{color:white;background:#0b6154}
+#go{margin-top:6px;width:100%}
+.primary svg:first-child{color:#f5d8a3;width:24px;height:24px}
+.foot{text-align:center;color:var(--muted);margin:20px auto 30px;font-size:14px;line-height:2}
+.foot svg{margin-right:5px}
+.foot button{text-decoration:underline;text-underline-offset:4px}
+dialog{padding:28px;border:1px solid var(--line);border-radius:18px;width:min(530px,92%);background:#fffef9;max-height:85dvh;color:inherit}
+dialog::backdrop{background:#0c2825aa}
+dialog h3{font-size:18px;color:var(--green);margin:21px 0 5px}
+dialog p{font-size:15px;color:#3e4d48}
+dialog .title{margin-bottom:12px}
+summary{cursor:pointer}
+details{font-size:14px;margin-top:16px;line-height:1.8}
+pre{word-break:break-all;white-space:pre-wrap;max-height:250px;overflow:auto;background:#f4f0e8;font-size:12px}
+.actions{flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.actions button,.again{border:1px solid #c6caba;border-radius:9px;background:#fffefa;padding:10px 16px;font-weight:bold;font-size:15px}
+.actions button.primary{color:white;background:var(--green);min-height:0;border-color:var(--green)}
+.actions button.primary:hover{background:#0b6154}
+#report .sheet{margin-bottom:20px}
+#report .center{text-align:center}
+#report h2{font-size:27px;margin:6px 0 10px}
+#report h3{font-size:19px;color:var(--green);margin-bottom:7px}
+#report p{line-height:1.84;color:#414941}
+.person{font-size:15px}
+.gua{display:inline-block;font:700 16px var(--serif);color:#9f4122;border:1px solid #c89072;padding:5px 16px;border-radius:30px;letter-spacing:.06em;margin-top:24px}
+#report .intro{font-size:17px;margin:14px 0 10px}
+.tip{background:#f5f4e9;border-radius:9px;padding:16px 20px;margin-top:18px}
+#report .section{font-size:23px;border-bottom:1px solid var(--line);padding-bottom:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.grid article{padding:15px 0;border-bottom:1px dotted #d6d2c4;break-inside:avoid}
+.grid article:nth-child(-n+2){padding-top:0}
+.grid article:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+.grid h3 span{color:#9e4428;margin-right:10px;display:inline-block}
+#report .notice{font-size:14px;color:#65685f;text-align:center}
+#report .again{margin:20px auto 0;display:flex}
+#report details p{font-size:14px;margin-top:6px}
+.onlyprint{display:none}
+@media(max-width:900px){
+.hero{height:303px;padding-top:58px;background-size:100% 100%,auto 100%}
+main{margin-top:-78px}.sheet{padding:26px}.hero p{font-size:16px}h1{font-size:43px}.era{font-size:17px}
+.row{gap:16px}.dates .control{padding-left:9px}.age{padding:0 9px;font-size:14px}.dates{gap:5px}}
+@media(max-width:740px){
+.hero{height:245px;padding-top:56px;background-size:100% 100%,100% 100%;background-color:#ffefd6}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 47%,#fff2d9eb 10%,#fff2d986 45%,transparent 72%)}
+.hero>*{position:relative}
+h1{font-size:clamp(30px,7.7vw,40px);margin:7px 0}.era{font-size:15px;gap:12px}.era:before,.era:after{width:26px}
+.hero p{font-size:14px;letter-spacing:0}
+main{width:min(94%,560px);margin-top:-54px}.sheet{padding:21px 18px 23px;border-radius:16px}
+.title{padding-bottom:14px;margin-bottom:16px}.title h2{font-size:20px;gap:6px}.title h2 svg{width:21px}.tools{font-size:13px;gap:12px}
+.row{display:grid;gap:14px;margin-bottom:14px;grid-template-columns:minmax(0,1fr)}
+.control,.segments span,.age{height:46px}.label{margin-bottom:5px}
+.age{font-size:15px;padding:0 12px}.grid{display:block}
+.grid article:nth-child(2),.grid article:nth-last-child(2){padding:15px 0;border-bottom:1px dotted #d6d2c4}
+.actions button{font-size:14px;padding:9px}.actions{gap:6px}
+#report h2{font-size:23px}.foot{font-size:13px}.tip{padding:14px}#report .section{font-size:21px}
+}
+@media(max-width:560px){
+.hero{height:225px;padding-top:62px;background-color:var(--paper);background-size:100% max(155px,41vw),100% max(155px,41vw)}
+.hero:before{background:radial-gradient(ellipse at 50% 42%,#fff2d9ee 12%,#fff2d988 39%,transparent 66%)}
+main{margin-top:-57px}}
+@media(max-width:380px){.sheet{padding:18px 13px}.title h2 svg,.tools svg,.actions svg{display:none}.age{font-size:14px}.hero p{font-size:13px}.tools{gap:9px}.title h2{font-size:18px}}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+body{background:white;color:#111;font-size:11pt}main{margin:0;width:100%}
+.hero,.actions,.foot,form,dialog,#report .again,details,.noprint{display:none!important}
+.onlyprint{display:block;text-align:center;font:700 16pt var(--serif);border-bottom:2px solid #184a42;padding:0 0 8px;margin-bottom:12px}
+#report .sheet{padding:0;border:0;box-shadow:none;margin:0 0 16px}
+#report h2{font-size:17pt}#report .section{font-size:15pt;padding-bottom:7px;margin:12px 0}
+#report p,#report .intro,#report .person{font-size:11.5pt;line-height:1.68}
+#report h3{font-size:12pt;margin-bottom:4px}.gua{margin-top:12px;font-size:11pt}
+.tip{margin-top:10px;padding:8px 12px;border:1px solid #ced5c9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.grid article,.grid article:nth-child(2),.grid article:nth-last-child(2){padding:10px 0}
+#monthly{break-before:page}#monthly article{padding:17px 0}#report #monthly p{font-size:11pt;line-height:1.58}#report .calc{display:block!important;margin-top:18px;border-top:1px solid #d6d2c4;padding-top:12px}#report .calc p{font-size:10pt}#report .notice{font-size:9pt;margin-top:16px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .4-1 2M12 17v.2"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M9 4Q10 12 17 13 10 14 9 22 8 14 1 13 8 12 9 4ZM18 1q.5 5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5 0 5-5Z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m3 0h2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></symbol>
+</defs></svg>
+<header class="hero">
+<div class="era">2027 정미년</div>
+<h1>명도재 토정비결<span class="seal" aria-hidden="true">明<br>道<br>齋</span></h1>
+<p>붉은 양의 해, 나의 한 해를 펼쳐 봅니다</p>
+</header>
+<main>
+<noscript>이 프로그램을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<form class="sheet" id="form" autocomplete="off" novalidate>
+<div class="title"><h2><svg><use href="#book"/></svg>기본 정보 입력</h2>
+<div class="tools"><button type="button" id="guide"><svg><use href="#help"/></svg>이용 안내</button><button type="button" id="resetBtn"><svg><use href="#reset"/></svg>초기화</button></div></div>
+<div class="row">
+<div><label class="label" for="name">이름</label><input class="control" id="name" maxlength="30" placeholder="이름을 입력하세요" required></div>
+<div><div id="sexlabel" class="label">성별</div><div class="segments" role="radiogroup" aria-labelledby="sexlabel">
+<label><input type="radio" name="gender" value="남성" required><span>남성</span></label>
+<label><input type="radio" name="gender" value="여성"><span>여성</span></label>
+<label><input type="radio" name="gender" value="미표기"><span>미표기</span></label></div></div>
+</div>
+<div class="row">
+<div><div class="label"><span id="calLabel">양력 · 음력</span><label id="leapBox" hidden><input type="checkbox" id="leap">윤달</label></div>
+<div class="segments" role="radiogroup" aria-labelledby="calLabel">
+<label><input type="radio" name="calendar" value="양력" checked><span>양력</span></label>
+<label><input type="radio" name="calendar" value="음력"><span>음력</span></label></div></div>
+<div><label class="label" for="year">생년월일 <small id="yearHint">1900~2027년</small></label><div class="dates">
+<input class="control" type="text" id="year" inputmode="numeric" aria-label="태어난 연도 네 자리" placeholder="출생 연도" maxlength="4" required>
+<select class="control" aria-label="태어난 달" id="month" required><option value="">월</option></select>
+<select class="control" aria-label="태어난 날" id="day" required><option value="">일</option></select></div></div>
+</div>
+<div class="row">
+<div><label class="label" for="hour">태어난 시간 <small>12시진</small></label><select id="hour" class="control"><option value="0">시간 모름</option></select></div>
+<div><div class="label" id="ageLabel">나이 <small>자동 계산</small></div><output class="age" id="age" aria-labelledby="ageLabel" aria-live="polite"></output></div>
+</div>
+<div class="info" id="converted" hidden></div>
+<div id="message" class="error" role="alert" hidden></div>
+<button type="submit" class="primary" id="go"><svg><use href="#spark"/></svg>2027년 운세 보기<svg><use href="#arrow"/></svg></button>
+</form>
+<div id="report" hidden>
+<div class="actions"><button id="edit">정보 수정</button><button id="save">텍스트 저장</button><button class="primary" id="printBtn"><svg><use href="#print"/></svg>인쇄 · PDF 저장</button></div>
+<div id="result"></div>
+<button class="again" id="again"><svg><use href="#reset"/></svg>다른 사람 운세 보기</button>
+</div>
+<footer class="foot"><div><svg><use href="#lock"/></svg>입력 정보는 이 기기에서만 처리되며 앱에 저장되지 않습니다.</div>
+<button id="about">풀이 기준과 출처</button>　·　명도재 明道齋</footer>
+</main>
+<dialog id="dialog" aria-labelledby="guideTitle">
+<div class="title"><h2 id="guideTitle">이용 안내</h2><button id="close" aria-label="닫기">닫기 ✕</button></div>
+<p>이름과 성별을 입력하고 생년월일의 양력 또는 음력을 선택하세요. 음력 윤달에 태어난 경우에만 ‘윤달’을 체크하세요. 자시는 밤 11시부터 다음 날 0시 59분까지이며, 날짜는 입력한 생일 그대로 봅니다. 태어난 시각을 모르면 ‘시간 모름’ 그대로 진행하시면 됩니다.</p>
+<h3>나이와 달력</h3>
+<p>만 나이는 기기의 오늘 날짜와 양력 생일을 기준으로 계산합니다. 괘를 구할 때는 2027에서 음력 출생 연도를 빼고 1을 더한 세는나이를 씁니다. 두 나이의 차이가 클 수 있습니다. 띠는 음력 설 기준입니다.</p>
+<h3>어떻게 풀이하나요?</h3>
+<p>정미년 태세수 19에 세는나이를 더해 8로, 2027년 음력 생월의 일수에 월건수를 더해 6으로, 음력 생일에 해당하는 날의 일진수를 더해 3으로 나눈 나머지를 차례로 붙입니다. 나머지가 0이면 각각 8, 6, 3으로 봅니다. 윤달은 본달로, 30일이 없는 달은 29일로 풉니다.</p>
+<h3>명도재의 현대적 풀이</h3>
+<p>144괘를 바탕으로 명도재가 새롭게 구성한 오락용 해석입니다. 이름과 성별은 결과 표기에, 태어난 시간은 별도의 조언에만 쓰입니다. 월별 운세는 양력 기준입니다. 미래를 보장하지 않으며 진료·투자·진로 등 중요한 결정의 근거로 삼지 마세요.</p>
+<h3>저장과 인쇄</h3>
+<p>결과에서 ‘인쇄 · PDF 저장’을 누르고 프린터 또는 PDF로 저장을 선택하세요. 텍스트 저장과 인쇄물에는 입력한 정보가 포함됩니다. 공용 기기에서는 사용 후 ‘다른 사람 운세 보기’로 지우세요.</p>
+<details><summary>참고 자료 및 오픈소스</summary><p>한국민족문화대백과사전 「토정비결」 · 사주술사 토정비결 조견표(간지 수와 작괘 기준) · Korean Lunar Calendar 0.4.0</p><pre>https://encykorea.aks.ac.kr/Article/E0059207
+https://sajusulsa.com/free/tojeong/table
+https://pypi.org/project/korean-lunar-calendar/
+
+@@LICENSES@@</pre></details>
+</dialog>
+<script>
+const DATA=/*DATA*/;
+const $=id=>document.getElementById(id), form=$('form'), dayms=86400000;
+const pad=n=>String(n).padStart(2,'0');
+for(let i=1;i<=12;i++){
+ $('month').add(new Option(i+'월',i));
+ $('hour').add(new Option('자축인묘진사오미신유술해'[i-1]+'시 ('+'子丑寅卯辰巳午未申酉戌亥'[i-1]+')　'+pad((i*2+21)%24)+':00 ~ '+pad((i*2-2)%24)+':59',i));
+}
+for(let i=1;i<=31;i++)$('day').add(new Option(i+'일',i));
+const strDate=(y,m,d)=>y+'년 '+m+'월 '+d+'일';
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const toDay=(y,m,d)=>Date.UTC(y,m-1,d)/dayms;
+function getBirth(y,m,d,lunar,leap,now=new Date()){
+ let number, row;
+ if(!Number.isInteger(y)||y<1900||y>2027)return {error:'출생 연도는 1900년부터 2027년까지 네 자리로 입력해 주세요.',id:'year'};
+ if(lunar){
+  row=DATA.months.find(r=>r[0]===y&&r[1]===m&&r[2]===+leap);
+  if(!row)return {error:'입력하신 해의 해당 월에는 윤달이 없습니다. 윤달 표시나 생년월일을 확인해 주세요.',id:'leap'};
+  if(d>row[4])return {error:'이 음력 달은 '+row[4]+'일까지입니다.',id:'day'};
+  number=row[3]+d-1;
+ } else {
+  number=toDay(y,m,d);
+  if(new Date(number*dayms).getUTCDate()!==d)return {error:'달력에 없는 날짜입니다. 월과 일을 확인해 주세요.',id:'day'};
+  row=DATA.months.find(r=>r[3]<=number&&number<r[3]+r[4]);
+ }
+ const thisYear=now.getFullYear(),thisMonth=now.getMonth()+1,today=now.getDate();
+ if(number>toDay(thisYear,thisMonth,today))return {error:'미래의 날짜는 입력할 수 없습니다.',id:'year'};
+ if(!row||number>=toDay(2028,1,1))return {error:'2027년 12월 31일(양력)까지 지원합니다.',id:'year'};
+ const [ly,lm,ll,start]=row,ld=number-start+1;
+ const date=new Date(number*dayms),sy=date.getUTCFullYear(),sm=date.getUTCMonth()+1,sd=date.getUTCDate();
+ const age=thisYear-sy-(thisMonth*100+today<sm*100+sd?1:0);
+ const [count,a]=DATA.upper[ly], [mg,w,b,days]=DATA.target[lm-1], useDay=Math.min(days.length,ld), [dg,j,c]=days[useDay-1];
+ const animal=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'][(ly-4)%12]+'띠';
+ return {solar:'양력 '+strDate(sy,sm,sd),lunar:'음력 '+ly+'년 '+(ll?'윤':'')+lm+'월 '+ld+'일',age,count,animal,code:''+a+b+c,days:days.length,useDay,mg,w,dg,j,lm,ld,ll,ly,sy,today:strDate(thisYear,thisMonth,today)};
+}
+function warn(msg,id){
+ $('message').textContent=msg;$('message').hidden=!msg;
+ if(id)$(id).focus();
+}
+function update(submit=false){
+ const lunar=form.elements.calendar.value==='음력';
+ $('leapBox').hidden=!lunar;if(!lunar)$('leap').checked=false;
+ warn('');$('converted').hidden=true;
+ $('age').innerHTML=icon('cal')+'생년월일을 입력해 주세요';
+ const y=$('year').value.trim(),m=+$('month').value,d=+$('day').value;
+ if(!/^\d{4}$/.test(y)||!m||!d){
+  if(submit)warn('태어난 연도 네 자리와 월, 일을 모두 입력해 주세요.',!/^\d{4}$/.test(y)?'year':!m?'month':'day');
+  return;
+ }
+ const b=getBirth(+y,m,d,lunar,$('leap').checked);
+ if(b.error){warn(b.error,submit?b.id:null);return;}
+ $('age').innerHTML='<b>만 '+b.age+'세</b> · 2027년 세는나이 '+b.count+'세';
+ $('converted').textContent=b.solar+'　/　'+b.lunar+'　·　'+b.animal;
+ $('converted').hidden=false;return b;
+}
+form.addEventListener('input',()=>update());
+form.addEventListener('change',()=>update());
+const fieldLabels=['취업 · 직업운','결혼 · 인연운','재물 · 재력운','건강운'];
+function fieldsFor(b,r){
+ const f=DATA.fields.map((arr,i)=>arr[r.fields[i]]);
+ if(2027-b.sy<19){
+ f[0]='좋아하는 일을 발견하는 시기입니다. '+['책 속에서 본 직업을 그림으로 그려 보세요.','관심 있는 일을 하는 어른에게 하루 일과를 물어보세요.','새로운 활동을 친구와 함께 해 보세요.'][r.picks[0]];
+ f[1]='가족과 친구 사이에서 마음을 나누는 법을 배울 때입니다. 함께 놀 때 서로 원하는 것을 묻고 차례로 골라 보세요.';
+ f[2]='작은 물건을 아껴 쓰는 습관이 자랍니다. 가족과 함께 필요한 것과 갖고 싶은 것을 나누어 생각해 보세요.';
+ if(2027-b.sy<7){
+ f[0]='앞날의 꿈은 놀이 속에서 자랍니다. 아이가 자주 손을 뻗는 물건을 살펴보고 함께 이름을 불러 주세요.';
+ f[1]='가족의 표정과 목소리가 귀한 인연의 시작입니다. 눈을 맞추고 아이의 작은 몸짓에 응답해 주세요.';
+ f[2]='익숙한 장난감도 다른 방법으로 놀면 새로워집니다. 아끼는 물건을 가족과 함께 정리해 보세요.';
+ f[3]='잘 놀고 편히 쉬는 일상의 리듬을 살펴보세요. 아이가 피곤해하는 날에는 바깥 일정을 줄여 보세요.';
+ }
+ }else if(2027-b.sy>=60){
+ f[0]=['쌓아 온 경험이 새 일의 밑천이 됩니다. 잘 아는 분야에서 짧은 강의나 자문, 시간제 일을 찾아보세요.','오랜 인연을 통해 뜻밖의 제안이 올 수 있습니다. 일의 보람과 내 생활의 여유를 함께 살펴보세요.','새 역할을 맡는다면 지나온 경험을 담은 한 장짜리 소개가 유용하겠습니다. 가까운 모임에 먼저 건네 보세요.'][r.picks[2]];
+ }
+ return f;
+}
+function display(b){
+ const r=DATA.readings[b.code],name=esc($('name').value.trim()),gender=form.elements.gender.value, hour=+$('hour').value;
+ const clock=$('hour').selectedOptions[0].text,profile=[name+' 님',gender==='미표기'?'':gender,b.animal,clock].filter(Boolean).join(' · ');
+ const field=fieldsFor(b,r),monthly=DATA.monthsText.map(([key,...list],i)=>[key,list[r.picks[i]]]);
+ const info=b.lunar+' · '+b.solar+'<br>만 '+b.age+'세 ('+b.today+' 기준) · 정미년 세는나이 '+b.count+'세';
+ const title='명도재 토정비결　2027 정미년';
+ const detail='상괘 '+b.code[0]+'　세는나이 '+b.count+' + 정미년 태세수 19 → 8로 나눈 나머지<br>중괘 '+b.code[1]+'　음력 '+b.lm+'월 '+b.days+'일간 + '+b.mg+'월 월건수 '+b.w+' → 6으로 나눈 나머지<br>하괘 '+b.code[2]+'　생일 '+b.useDay+'일 + '+b.dg+'일 일진수 '+b.j+' → 3으로 나눈 나머지<br>나머지 0은 나눈 수로 표시합니다.'+(b.ll?' 윤달은 본달로 계산했습니다.':'')+(b.useDay!==b.ld?' 정미년 해당 달에 30일이 없어 29일로 계산했습니다.':'');
+ $('result').innerHTML=`
+ <div class="onlyprint">${title}</div>
+ <section class="sheet">
+ <div class="center"><h2 tabindex="-1" id="resultTitle">${name} 님의 2027년 총운</h2>
+ <p class="person">${profile} · ${form.elements.calendar.value} 입력<br>${info}</p>
+ <div class="gua">제${b.code}괘　·　${r.theme}</div><h2>${r.title}</h2></div>
+ <p class="intro">${r.intro} ${r.turn}</p>
+ <p><b>올해의 실천</b>　${r.act}</p>
+ <div class="tip"><p><b>${hour?clock.split(' ')[0]+'에 태어난 분께':'새해의 한마디'}</b>　${DATA.hours[hour]}</p></div>
+ <details><summary>내 괘의 계산 과정</summary><p>${detail}</p></details>
+ </section>
+ <section class="sheet"><h2 class="section">${icon('book')}분야별 운세</h2><div class="grid">${field.map((s,i)=>`<article><h3>${fieldLabels[i]}</h3><p>${s}</p></article>`).join('')}</div></section>
+ <section class="calc" hidden><h3>내 괘의 계산 과정</h3><p>${detail}</p></section>
+ <section class="sheet" id="monthly"><div class="onlyprint">${name} 님 · 2027 정미년 · 제${b.code}괘</div><h2 class="section">${icon('cal')}월별 운세 <small>양력 기준</small></h2>
+ <div class="grid">${monthly.map(([key,s],i)=>`<article><h3><span>${i+1}월</span> ${key}</h3><p>${s}</p></article>`).join('')}</div></section>
+ <p class="notice">전통 작괘법을 바탕으로 명도재가 새로 쓴 오락용 풀이입니다.<br>건강과 재정 등 중요한 결정은 실제 상황과 전문가의 조언을 우선하세요.</p>`;
+ form.hidden=true;$('report').hidden=false;window.scrollTo(0,0);
+ $('resultTitle').focus({preventScroll:true});
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!$('name').value.trim()){warn('이름을 입력해 주세요.','name');return;}
+ if(!form.elements.gender.value){warn('성별 또는 미표기를 선택해 주세요.');form.elements.gender[0].focus();return;}
+ const b=update(true);if(b)display(b);
+});
+function back(reset){
+ $('report').hidden=true;form.hidden=false;$('result').replaceChildren();
+ if(reset)form.reset();update();window.scrollTo(0,0);$('name').focus({preventScroll:true});
+}
+$('resetBtn').onclick=$('again').onclick=()=>back(true);
+$('edit').onclick=()=>back(false);
+$('guide').onclick=$('about').onclick=()=>$('dialog').showModal();
+$('close').onclick=()=>$('dialog').close();
+$('printBtn').onclick=()=>window.print();
+$('save').onclick=()=>{
+ const body=$('result').cloneNode(true);
+ body.querySelectorAll('details,.onlyprint,svg').forEach(el=>el.remove());
+ body.querySelectorAll('br').forEach(el=>el.replaceWith('\r\n'));
+ body.querySelectorAll('h2,h3,p,.gua').forEach(el=>el.after('\r\n'));
+ const txt='명도재 토정비결 · 2027 정미년\r\n'+body.textContent.trim().replace(/\r/g,'').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/\n/g,'\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',txt],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='명도재_토정비결_2027.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+update();
+</script></body></html>
