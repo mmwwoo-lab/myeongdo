@@ -1,278 +1,717 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ece9e1">
-<meta name="application-name" content="도윤이의 크리스마스 그림책">
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ece9e1">
+<meta name="application-name" content="도윤이의 크리스마스 캐럴 사운드북 v2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://mmwwoo-lab.github.io/myeongdo/picture-books/golden-bell/">
-<meta name="description" content="꼬마 생쥐의 금방울 소리를 찾아 도윤이와 눈꽃 마을로 떠나요. 표지와 본문, 뒤표지까지 12쪽으로 만나는 명도재 이명우의 크리스마스 소리그림책.">
+<meta name="description" content="도윤이와 함께하는 크리스마스 소리그림책. 12쪽의 구연과 캐럴을 감상하세요.">
 <meta property="og:type" content="book"><meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="꼬마 생쥐의 금방울 | 도윤이의 꿈꾸는 그림동화">
-<meta property="og:description" content="책을 펼치면 시작되는 여성 AI 구연과 크리스마스 캐럴 여섯 곡을 만나 보세요.">
-<meta property="og:url" content="https://mmwwoo-lab.github.io/myeongdo/picture-books/golden-bell/"><meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/picture-books/golden-bell/art-0.webp">
-<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="도윤이와 여우가 함께 썰매를 타는 크리스마스 캐럴 사운드북 표지">
+<meta property="og:title" content="크리스마스 캐럴 사운드북 | 도윤이의 꿈꾸는 그림동화">
+<meta property="og:description" content="그림책을 펼치면 구연과 쪽별 캐럴을 들을 수 있어요.">
+<meta property="og:url" content="https://mmwwoo-lab.github.io/myeongdo/picture-books/golden-bell/">
+<meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/picture-books/golden-bell/v2/zoom-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>꼬마 생쥐의 금방울 | 도윤이의 꿈꾸는 그림동화</title>
+<title>도윤이의 크리스마스 캐럴 사운드북 | 도윤이의 꿈꾸는 그림동화</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#173f36;background:radial-gradient(ellipse at center,#faf9f5,#e7e4db);font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;word-break:keep-all}
-main{width:100%;padding:8px 0 12px;display:flex;flex-direction:column;align-items:center;gap:16px}
-header,nav{display:flex;align-items:center;justify-content:space-between;width:min(91vw,780px);gap:5px}header{font-size:clamp(14px,2vw,18px);font-weight:bold;letter-spacing:-.04em}
-button{border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;background:transparent;-webkit-tap-highlight-color:transparent}
-button:disabled{opacity:.28;cursor:default}button:focus-visible{outline:3px solid #ca8110;outline-offset:4px}
-#large{font-size:13px;min-height:36px;padding:0 13px;border-radius:22px;border:1px solid #b3bab0;background:#fff9}
-svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#volume{--w:min(46vw,calc((100vh - 161px)*.70714),610px);--w:min(46vw,calc((100svh - 161px)*.70714),610px);position:relative;display:flex;perspective:1600px;box-shadow:0 2px #fff,0 4px #c3b9a6,0 6px #fffcf6,0 9px #124537,0 16px 26px #34281340,0 0 0 4px #134c40;background:#124537;border-radius:3px;isolation:isolate;touch-action:pan-y pinch-zoom}
-#volume img{display:block;width:var(--w);height:calc(var(--w)*1.41414);object-fit:fill;user-select:none;-webkit-user-drag:none}
-#volume img[hidden],#volume button[hidden]{display:none}
-#volume.spread:after{content:"";position:absolute;left:46%;width:8%;top:0;bottom:0;background:linear-gradient(90deg,transparent,#5748310d 32%,#34241335 49%,#4027144a 50%,#4b301e18 56%,transparent);pointer-events:none}
-#music{position:absolute;bottom:3.45%;right:calc(var(--w)*.052);width:clamp(44px,calc(var(--w)*.146),70px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(#efb230 var(--progress,0%),#fff4d3 0);border:1px solid #dfb567;box-shadow:0 2px 7px #39210047;z-index:5}
-#music span{display:grid;width:100%;height:100%;place-items:center;border-radius:50%;background:linear-gradient(#d4423f,#aa1e2b);color:#fff}
-#music[aria-pressed=true] span{background:#0b6855}
-#music svg{width:64%;height:64%;fill:currentColor;stroke:none}
-#music[aria-pressed=false] .pause,#music[aria-pressed=true] .note{display:none}
-nav{margin-top:5px}
-nav button{width:46px;height:46px;border-radius:100%;background:#184b3d;color:#fff;flex-shrink:0;box-shadow:0 2px 3px #0002}
-#info{text-align:center}#where{font-size:16px;font-weight:700;letter-spacing:-.04em}#help{font-size:13px;color:#635a4d;margin-top:6px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:#173f36;background:radial-gradient(ellipse at center,#faf9f5,#e7e4db);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;min-height:100vh;min-height:100svh;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{width:100%;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;gap:8px;padding:8px 0 10px}
+header{display:flex;align-items:center;justify-content:space-between;width:min(94vw,860px);gap:6px;font-size:clamp(12px,1.8vw,17px);font-weight:800;letter-spacing:-.04em}
+header .series{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tools{display:flex;gap:6px;align-items:center;flex:none}
+button{border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0;background:transparent;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.28;cursor:default}
+button:focus-visible{outline:3px solid #ca8110;outline-offset:3px}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill{min-height:34px;padding:0 11px;border-radius:20px;border:1px solid #b3bab0;background:#fff9;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill[aria-pressed="true"]{background:#e6f1e7;border-color:#86a898}
+#autoBtn[aria-pressed="false"] b{color:#a0392f}
+#stage{width:100%;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#spread{--u:.8;--spine:50%;position:relative;display:flex;perspective:1600px;border-radius:3px;isolation:isolate;touch-action:pan-y pinch-zoom}
+#spread.spread{background:#124537;box-shadow:0 2px #fff,0 4px #c3b9a6,0 6px #fffcf6,0 9px #124537,0 16px 26px #34281340,0 0 0 4px #134c40}
+#spread.spread::after{content:"";position:absolute;left:calc(var(--spine) - 4.2%);width:8.4%;top:0;bottom:0;background:linear-gradient(90deg,transparent,#5748310d 32%,#34241330 49%,#40271445 50%,#4b301e18 56%,transparent);pointer-events:none;z-index:4}
+#spread.flipping{visibility:hidden}
+.page{position:relative;flex:0 0 auto;overflow:hidden;background:#124537}
+.page[hidden]{display:none}
+.page.blank{visibility:hidden}
+.page.solo{box-shadow:0 2px #fff,0 4px #c3b9a6,0 6px #fffcf6,0 9px #124537,0 16px 26px #34281340,0 0 0 4px #134c40}
+.page img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.note{position:absolute;right:5.2%;bottom:3.45%;width:clamp(34px,calc(var(--u)*72px),62px);aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(#efb230 var(--progress,0%),#fff4d3 0);border:1px solid #dfb567;box-shadow:0 2px 7px #39210055;z-index:5}
+.note[hidden]{display:none}
+.note span{display:grid;width:100%;height:100%;place-items:center;border-radius:50%;background:linear-gradient(#d4423f,#aa1e2b);color:#fff}
+.note[aria-pressed="true"] span{background:#0b6855}
+.note svg{width:62%;height:62%;fill:currentColor;stroke:none}
+.note[aria-pressed="false"] .pause,.note[aria-pressed="true"] .notei{display:none}
+#playall{position:absolute;left:50%;bottom:2.9%;transform:translateX(-50%);display:none;align-items:center;gap:.5em;padding:.42em 1.05em .48em .48em;border-radius:2em;
+font-size:calc(var(--u)*42px);font-weight:800;color:#153f35;background:linear-gradient(#f8e7b6,#e3bd69);border:1.5px solid #c79a3f;box-shadow:0 3px 9px #0000002e;z-index:6;white-space:nowrap}
+#playall span.ring{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;padding:3px;background:conic-gradient(#cf5a2b var(--progress,0%),#fff6dd 0)}
+#playall span.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fffaf0;color:#9a2c22}
+#playall svg{width:1.05em;height:1.05em;fill:currentColor;stroke:none}
+#playall[aria-pressed="false"] .pause,#playall[aria-pressed="true"] .notei{display:none}
+#navigation{display:flex;align-items:center;justify-content:space-between;width:min(94vw,860px);gap:8px}
+#navigation .navbtn{width:44px;height:44px;border-radius:100%;background:#184b3d;color:#fff;flex-shrink:0;box-shadow:0 2px 3px #0002}
+#navigation .navbtn:disabled{visibility:hidden}
+#navigation #next.openBook{width:auto;border-radius:26px;padding:0 15px;font-size:14px;font-weight:800}
+#navigation #next.openBook span{display:inline}
+#navigation #next span{display:none}
+#info{text-align:center;min-width:0;flex:1}
+#where{font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{font-size:12.5px;color:#5d5548;margin-top:3px;line-height:1.3}
+#narrbar{display:flex;align-items:center;justify-content:center;gap:8px;width:min(94vw,860px)}
+#narrbar .pill{min-height:36px;padding:0 14px}
+#narrToggle{background:#184b3d;color:#fff;border-color:#184b3d}
+#narrToggle[data-state="blocked"]{background:#ca8110;border-color:#ca8110;animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.15)}}
 dialog{width:100%;max-width:100vw;height:100%;max-height:100dvh;padding:0;border:0;background:#102a24;color:white}
-dialog[open]{display:grid;place-items:center}dialog img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-#close{position:absolute;top:10px;right:12px;min-width:52px;height:42px;font-size:15px;background:#153a34e8;border:1px solid white;border-radius:25px}
-@media (max-aspect-ratio:1/1){#volume{--w:min(91vw,calc((100svh - 161px)*.70714),610px)}}
-@media (orientation:landscape) and (max-height:570px){
- main{gap:8px;padding:4px 0 12px}#volume{--w:min(37vw,calc((100svh - 32px)*.70714))}header,nav{position:absolute;inset:0;pointer-events:none;width:100%;margin:0;padding:0 2vw}header>span,#info{display:none}
- #large{position:absolute;top:12px;right:1.5vw;z-index:10;font-size:12px;padding:0 7px}
- nav button,header button{pointer-events:auto}#music{width:clamp(34px,calc(var(--w)*.166),45px);bottom:1.7%;right:calc(var(--w)*.034)}
-}
-@media(max-width:365px){#where{font-size:14px}#help{font-size:12px}nav button{width:41px;height:41px}}
+dialog[open]{display:grid;place-items:center}
+dialog img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#close{position:absolute;top:10px;right:12px;min-width:52px;height:42px;font-size:15px;background:#153a34e8;border:1px solid white;border-radius:25px;padding:0 12px;color:#fff}
 
-#openLabel{display:none}
-#next.openBook{width:auto;border-radius:30px;padding:0 14px;font-size:15px;font-weight:bold}
-#next.openBook #openLabel{display:inline}
-#next.openBook svg{width:16px;height:16px}
-#prev[disabled]{visibility:hidden}
-nav.front{justify-content:center;gap:24px}
-nav.front #prev{display:none}
-#volume.cover #left{cursor:pointer}
-@media(max-width:520px){nav.front{gap:10px}nav.front #help{font-size:12px}nav.front #where{font-size:15px}#next.openBook{padding:0 12px;font-size:14px}}
-@media(orientation:landscape) and (max-height:570px){nav.front{justify-content:flex-end}#next.openBook{padding:0 11px}}
-@media(orientation:landscape) and (max-height:570px) and (max-width:480px){#next.openBook #openLabel{display:none}}
+/* ---- v2: 3D page-turn overlay ---- */
+#flipLayer{position:fixed;inset:0;z-index:40;pointer-events:none;perspective:2000px;perspective-origin:50% 50%;-webkit-perspective:2000px;contain:layout style}
+#flipLayer[hidden]{display:none}
+#flipBook{position:absolute;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#flipBoard{position:absolute;inset:0;border-radius:3px;background:#124537;box-shadow:0 2px #fff,0 4px #c3b9a6,0 6px #fffcf6,0 9px #124537,0 16px 26px #34281340,0 0 0 4px #134c40;opacity:0}
+.flipBox{position:absolute;top:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipBox[hidden]{display:none}
+.flipBox img{position:absolute;display:block;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none}
+#flipLeaf{position:absolute;left:0;top:0;transform-origin:left center;-webkit-transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;opacity:1}
+.flipFace{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipFace img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.flipFace img[hidden]{display:none}
+.flipBack{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);background:#f6eedb}
+.flipShade{position:absolute;inset:0;display:block;pointer-events:none;opacity:0}
+#flipFrontShade{background:linear-gradient(90deg,rgba(30,17,6,.62),rgba(30,17,6,.26) 30%,rgba(30,17,6,.06) 62%,rgba(255,255,255,.07))}
+#flipBackShade{background:linear-gradient(270deg,rgba(30,17,6,.58),rgba(30,17,6,.22) 34%,rgba(30,17,6,.05) 66%,rgba(255,255,255,.06))}
+#flipSpine{position:absolute;top:0;bottom:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#5748310d 32%,#34241330 49%,#40271445 50%,#4b301e18 56%,transparent)}
+
+@media (max-width:420px){
+  header{font-size:12px}
+  .pill{font-size:11.5px;min-height:31px;padding:0 8px;gap:4px}
+  .tools{gap:4px}
+  #where{font-size:14px}
+  #status{font-size:11.5px}
+  #navigation .navbtn{width:40px;height:40px}
+  main{gap:6px}
+}
+@media (max-width:370px){ header .series{display:none} header{justify-content:center} }
+@media (orientation:landscape) and (max-height:560px){
+  main{gap:5px;padding:4px 0 6px}
+  header{font-size:11.5px}
+  .pill{min-height:28px;font-size:11px;padding:0 8px}
+  #navigation .navbtn{width:36px;height:36px}
+  #narrbar .pill{min-height:30px}
+  #where{font-size:13px}
+  #status{font-size:11px;margin-top:1px}
+  #navigation #next.openBook{font-size:12.5px;padding:0 10px}
+}
 @media (prefers-reduced-motion:no-preference){
- @keyframes bookReady {from{opacity:.68;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
- #volume{animation:bookReady .38s ease-out both}
+  @keyframes bookReady{from{opacity:.68;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  #spread{animation:bookReady .38s ease-out both}
 }
-#volume{touch-action:pan-y pinch-zoom}
-@supports (height:100dvh){body{min-height:100dvh}}
-#shelf{color:inherit;text-decoration:none;display:flex;align-items:center;min-height:36px}
-@media(orientation:landscape) and (max-height:570px){#shelf{position:absolute;left:1.5vw;top:12px;font-size:0;pointer-events:auto;z-index:12}#shelf:before{content:'‹ 목록';font-size:13px}}
-#voiceBar{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:7}
-#voiceBar button{font-size:14px;min-height:40px;line-height:1.2;font-weight:700;padding:7px 13px;border-radius:24px;color:#20493e;background:#fffdf6;border:1px solid #b4c0b9}
-#voiceBar #speak{background:#185543;color:#fff;border-color:#185543;min-width:115px}
-#voiceBar #auto[aria-pressed=false]{background:transparent;color:#685b50}
-#voiceBar svg{width:18px;height:18px;flex-shrink:0}
-#voiceBar button:active,nav button:active{transform:scale(.95)}
-#speak[aria-pressed=true] .voiceStart,#speak[aria-pressed=false] .voiceStop{display:none}
-#volume{--w:min(46vw,calc((100svh - 210px)*.70714),610px);perspective:2200px}
-#volume .turning{position:absolute;top:0;left:0;pointer-events:none;height:100%;width:var(--w);z-index:3;transform-style:preserve-3d;will-change:transform}
-#volume .turning img{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#volume .turning .reverse{transform:rotateY(180deg)}
-#volume .still{position:absolute;top:0;z-index:2;pointer-events:none}
-#volume .turning:after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#472e1714,transparent 25%,#2912000b 95%);pointer-events:none}
-#volume .turning img,#volume .still{height:100%}
-#volume:not(.spread) .turning{overflow:hidden}
-#volume{animation:none}
-#volume #music{z-index:6}
-#where{font-size:clamp(14px,1.8vw,17px)}
-#help{min-height:18px}
-main{gap:12px}
-@media (max-aspect-ratio:1/1){
- #volume{--w:min(91vw,calc((100svh - 212px)*.70714),610px)}
-}
-@media(max-width:480px){
- #voiceBar{gap:5px}
- #voiceBar button{font-size:13px;padding:7px 10px;gap:4px}
- #voiceBar #speak{min-width:98px}
- #voiceBar svg{width:16px}
-}
-@media(max-width:355px){#voiceBar button{font-size:12px;padding:7px}#voiceBar #restart svg{display:none}}
-@media(orientation:landscape) and (max-height:570px){
- main{gap:4px;padding:4px 0}
- #volume{--w:min(36vw,calc((100svh - 63px)*.70714))}
- #voiceBar{margin-top:10px}
- #voiceBar button{min-height:34px;font-size:12px;padding:4px 10px}
- #voiceBar #speak{min-width:100px}
- #prev,#next{position:relative;z-index:8}
- #next.openBook{width:42px;padding:0}#next.openBook #openLabel{display:none}
- #shelf{left:1vw}
+@media (prefers-reduced-motion:reduce){
+  #flipLayer{display:none !important}
 }
 
-#voiceBar button[hidden]{display:none}
-#voiceBar.last #auto{visibility:hidden}
 </style></head><body>
-<noscript><p style="padding:12px;text-align:center">그림책을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<noscript><p style="padding:12px;text-align:center">파일을 내려받은 뒤 ‘내 파일’에서 책을 선택해 Chrome으로 열어 주세요.</p></noscript>
 <main>
-<header><a id="shelf" href="../#golden-bell" aria-label="도윤이의 꿈꾸는 그림동화 목록으로 돌아가기">‹ 도윤이의 꿈꾸는 그림동화</a><button id="large" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>그림 크게</button></header>
-<section id="volume" aria-label="꼬마 생쥐의 금방울">
-<img id="left" draggable="false" src="cover.jpg" alt="꼬마 생쥐의 금방울"><img id="right" draggable="false" alt="" hidden>
-<button id="music" aria-label="캐럴 듣기" aria-pressed="false"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path class="note" d="M11 6L28 2V22a5.6 4.5 -16 1 1-3-4V9L14 12V25a5.6 4.5 -16 1 1-3-4Z"/><path class="pause" d="M7 5h6v22H7zM19 5h6v22h-6z"/></svg></span></button>
-</section>
-<div id="voiceBar" role="group" aria-label="동화 구연">
-<button id="speak" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="voiceStart" d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path class="voiceStop" d="M8 5v14M16 5v14" stroke-width="4"/></svg><span id="speakLabel">구연 듣기</span></button>
-<button id="restart" type="button" aria-label="현재 펼친 쪽 처음부터 다시 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>다시 듣기</button>
-<button id="auto" type="button" aria-pressed="true">자동 구연 켜짐</button>
+<header><span class="series" title="도윤이의 크리스마스 캐럴 사운드북">도윤이의 꿈꾸는 그림동화</span>
+<div class="tools">
+<button id="autoBtn" class="pill" aria-pressed="true" title="쪽을 펼치면 구연을 자동으로 들려줘요">자동 구연 <b>켜짐</b></button>
+<button id="large" class="pill" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>그림 크게</button>
+<button id="home" class="pill" aria-label="표지로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>표지</button>
+</div></header>
+<div id="stage">
+<section id="spread" aria-label="도윤이의 크리스마스 캐럴 사운드북">
+<div class="page" id="pageL"><img id="imgL" draggable="false" alt=""><button class="note" id="noteL" aria-pressed="false" aria-label="쪽 캐럴 듣기" title="쪽 캐럴 듣기"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path class="notei" d="M11 6L28 2V22a5.6 4.5 -16 1 1-3-4V9L14 12V25a5.6 4.5 -16 1 1-3-4Z"/><path class="pause" d="M7 5h6v22H7zM19 5h6v22h-6z"/></svg></span></button>
+<button id="playall" aria-pressed="false"><span class="ring"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path class="notei" d="M11 6L28 2V22a5.6 4.5 -16 1 1-3-4V9L14 12V25a5.6 4.5 -16 1 1-3-4Z"/><path class="pause" d="M7 5h6v22H7zM19 5h6v22h-6z"/></svg></i></span><span id="paLabel">전곡 이어 듣기</span></button>
 </div>
-<nav id="navigation" aria-label="쪽 이동"><button id="prev" aria-label="이전 쪽"><svg viewBox="0 0 24 24"><path d="M15 5L8 12l7 7"/></svg></button><div id="info" aria-live="polite"><div id="where"></div><div id="help">오른쪽 음표를 누르면 캐럴이 나와요.</div></div><button id="next" aria-label="다음 쪽"><span id="openLabel">책 펼치기</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
-<audio id="player" preload="metadata"></audio>
+<div class="page" id="pageR" hidden><img id="imgR" draggable="false" alt=""><button class="note" id="noteR" aria-pressed="false" aria-label="쪽 캐럴 듣기" title="쪽 캐럴 듣기"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path class="notei" d="M11 6L28 2V22a5.6 4.5 -16 1 1-3-4V9L14 12V25a5.6 4.5 -16 1 1-3-4Z"/><path class="pause" d="M7 5h6v22H7zM19 5h6v22h-6z"/></svg></span></button></div>
+</section>
+</div>
+<nav id="navigation" aria-label="쪽 이동">
+<button id="prev" class="navbtn" aria-label="이전 쪽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12l7 7"/></svg></button>
+<div id="info" aria-live="polite"><div id="where"></div><div id="status"></div></div>
+<button id="next" class="navbtn" aria-label="다음 쪽"><span>책 펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div id="narrbar">
+<button id="narrToggle" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="narrToggleLabel">구연 듣기</span></button>
+<button id="narrRestart" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>다시 듣기</button>
+</div>
+<audio id="player" preload="auto"></audio>
 <dialog id="zoom" aria-label="큰 그림"><img id="big" alt=""><button id="close">닫기</button></dialog>
+<div id="flipLayer" aria-hidden="true" hidden>
+ <div id="flipBook">
+  <div id="flipBoard"></div>
+  <div class="flipBox" id="flipOldL" hidden><img id="flipOldLImg" alt=""></div>
+  <div class="flipBox" id="flipNewL" hidden><img id="flipNewLImg" alt=""></div>
+  <div class="flipBox" id="flipOldR" hidden><img id="flipOldRImg" alt=""></div>
+  <div class="flipBox" id="flipNewR" hidden><img id="flipNewRImg" alt=""></div>
+  <div id="flipLeaf">
+   <div class="flipFace flipFront" id="flipFrontFace"><img id="flipFrontImg" alt=""><i class="flipShade" id="flipFrontShade"></i></div>
+   <div class="flipFace flipBack" id="flipBackFace"><img id="flipBackImg" alt=""><i class="flipShade" id="flipBackShade"></i></div>
+  </div>
+  <div id="flipSpine"></div>
+ </div>
+</div>
 </main>
+<script>window.__BOOK__={"pages":[{"w":960,"h":1080,"src":"v2/page-01.jpg","alt":"앞표지 · 썰매를 타고 밝게 손을 흔드는 도윤이와 여우, 말, 눈송이와 크리스마스트리"},{"w":960,"h":1080,"src":"v2/page-02.jpg","alt":"눈 내리는 한옥 마을과 반짝이는 크리스마스트리, 금빛 종이 달린 종탑, 눈 대추나무 위의 새"},{"w":960,"h":1080,"src":"v2/page-03.jpg","alt":"등불을 든 외할아버지 곁에서 빨간 장갑으로 창문을 두드리는 도윤이"},{"w":990,"h":1080,"src":"v2/page-04.jpg","alt":"크리스마스 파티에서 손뼉을 치는 도윤이와 여우, 고양이, 생쥐"},{"w":930,"h":1080,"src":"v2/page-05.jpg","alt":"딸기 케이크를 내민 오소리, 컵케이크를 든 토끼, 식탁에 기댄 강아지"},{"w":1089,"h":1080,"src":"v2/page-06.jpg","alt":"금방울을 흔드는 도윤이, 호른을 부는 토끼, 작은 금방울을 든 생쥐"},{"w":831,"h":1080,"src":"v2/page-07.jpg","alt":"나팔을 부는 오소리와 튜바를 부는 고양이, 눈 덮인 마을과 종탑"},{"w":960,"h":1080,"src":"v2/page-08.jpg","alt":"창가에 빨간 양말을 함께 거는 도윤이와 외할아버지"},{"w":960,"h":1080,"src":"v2/page-09.jpg","alt":"등불 아래 동화책을 읽어 주는 외할아버지와 곁에 앉은 도윤이, 모락모락 코코아"},{"w":733,"h":1080,"src":"v2/page-10.jpg","alt":"달이 뜬 밤, 창밖 눈 내린 한옥 마을과 창가에 걸린 빨간 양말"},{"w":1187,"h":1080,"src":"v2/page-11.jpg","alt":"강아지와 토끼 곁에서 별빛 아래 곤히 잠든 도윤이, 하늘을 나는 산타 할아버지 썰매"},{"w":960,"h":1080,"src":"v2/page-12.jpg","alt":"뒤표지 · 아침 노을이 번지는 눈 덮인 한옥 지붕과 빨간 양말, 금방울, 숲새"}],"narr":["v2/narr-01.mp3","v2/narr-02.mp3","v2/narr-03.mp3","v2/narr-04.mp3","v2/narr-05.mp3","v2/narr-06.mp3","v2/narr-07.mp3","v2/narr-08.mp3","v2/narr-09.mp3","v2/narr-10.mp3","v2/narr-11.mp3","v2/narr-12.mp3"],"music":["v2/carol-01.mp3","v2/carol-02.mp3","v2/carol-03.mp3","v2/carol-04.mp3","v2/carol-05.mp3","v2/carol-06.mp3","v2/carol-07.mp3","v2/carol-08.mp3","v2/carol-09.mp3","v2/carol-10.mp3","v2/carol-11.mp3","v2/carol-12.mp3"],"musicTitles":["첫눈의 초대","눈 내리는 마을","등불 아래 기다림","캐럴 파티 왈츠","딸기 케이크 왈츠","금방울 캐럴","마을 음악대 행진","양말을 걸며","등불 아래 이야기","별빛 창가","꿈나라 썰매","별이 지지 않는 아침"],"zoom":["v2/zoom-01.jpg","v2/zoom-02.jpg","v2/zoom-03.jpg","v2/zoom-04.jpg","v2/zoom-05.jpg","v2/zoom-06.jpg","v2/zoom-07.jpg"],"scenes":["앞표지","눈 내리는 마을","딸기 케이크 파티","눈 내린 마을 음악회","등불 아래 이야기","별빛 창가의 밤","뒤표지"]};</script>
 <script>
-const $=k=>document.getElementById(k),left=$('left'),right=$('right'),vol=$('volume'),music=$('music'),song=$('player'),prev=$('prev'),next=$('next'),help=$('help'),zoom=$('zoom'),mode=matchMedia('(max-aspect-ratio:1/1)');
-const pages=[left.getAttribute('src'),...["page-1.jpg","page-2.jpg","page-3.jpg","page-4.jpg","page-5.jpg","page-6.jpg","page-7.jpg","page-8.jpg","page-9.jpg","page-10.jpg","page-11.jpg"]],art=["art-0.webp","art-1.webp","art-2.webp","art-3.webp","art-4.webp","art-5.webp"],tracks=["carol-0.mp3","carol-1.mp3","carol-2.mp3","carol-3.mp3","carol-4.mp3","carol-5.mp3"],desc=["도윤이에게 들려주는 겨울 이야기 꼬마 생쥐의 금방울 명도재 이명우","딸랑딸랑, 눈썰매 눈길을 달리는 썰매 뒤로 작은 소리가 따라왔어요. “딸……랑.” 2","도윤이가 고삐를 살짝 당겼어요. “어디서 나는 소리지?” 그루터기 위에서 생쥐가 금방울을 흔들고 있었어요. 3","별 하나, 방울 하나 “나도 음악회에 가고 싶어.” 생쥐가 선물 상자에서 빼꼼 고개를 내밀었어요. 4","도윤이가 나뭇가지에 제 방울을 달다가 말했어요. “우리 둘이 나란히 서서 방울을 흔들자!” 5","눈꽃 마을 음악대 뿌우, 빠밤! 둥두둥! 생쥐가 발끝으로 서서 힘껏 방울을 흔들었어요. 6","“내 소리가 안 들려.” 생쥐의 귀가 축 처졌어요. 도윤이는 번쩍 들었던 방울을 등 뒤에 살며시 감췄어요. 7","달님이 덮어 준 이불 그날 밤, 도윤이의 꿈에 산타 할아버지가 왔어요. “쉿, 귀를 기울여 보렴.” 8","사뿐, 사뿐. 눈송이들이 기와에 내려앉았어요. “아, 이렇게 조용하면 작은 소리도 들리는구나!” 9","딸기 케이크를 나눠요 케이크를 나누던 도윤이가 외쳤어요. “오늘 첫 곡은 생쥐 차례야!” 다들 숨을 죽이고 기다렸어요. 10","딸랑, 딸랑, 딸랑! 작은 방울이 세 번 울리자 도윤이도 친구들도 짝, 짝, 짝! 11","“도윤아, 내 소리 들렸어?” “응. 내 손도 따라 불렀는걸!” 도윤이의 두 손이 다시 노래했어요. 짝, 짝, 짝. 도윤이의 꿈꾸는 그림동화 크리스마스 캐럴 사운드북 명도재 이명우   ·   2026년 12월 AI와 함께 만든 그림책"];
-const titles=['첫눈이 보낸 초대장','딸랑딸랑, 눈썰매','별 하나, 방울 하나','눈꽃 마을 음악대','달님이 덮어 준 이불','딸기 케이크를 나눠요','캐럴 여섯 곡 이어 듣기'];
-const labels=['도윤이와 여우의 빨간 썰매','눈밭을 달리는 파란 썰매','벽난로 곁에서 트리를 꾸미는 친구들','금방울과 나팔을 연주하는 동물 음악대','달빛 아래 잠든 도윤이와 하늘을 나는 썰매','딸기 케이크 앞에서 박수치는 도윤이'];
-const voices=["read-0.mp3?v=young1", "read-1.mp3?v=young1", "read-2.mp3?v=young1", "read-3.mp3?v=young1", "read-4.mp3?v=young1", "read-5.mp3?v=young1", "read-6.mp3?v=young1", "read-7.mp3?v=young1", "read-8.mp3?v=young1", "read-9.mp3?v=young1", "read-10.mp3?v=young1"];
-let pos=0,scene=0,version=0,start=null,automatic=true,kind='',item=-1,playing=false,readingEnd=0,paired=false;
-const speak=$('speak'),autoBtn=$('auto'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-function musicState(on){
- music.setAttribute('aria-pressed',String(on));
- music.title=titles[scene]+(on?' 일시 정지':' 재생');
- music.setAttribute('aria-label',music.title);
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var D=window.__BOOK__;
+var PAGES=D.pages, NARR=D.narr, MUSIC=D.music, MT=D.musicTitles, ZOOM=D.zoom, SCENES=D.scenes;
+var pageL=$('pageL'), pageR=$('pageR'), imgL=$('imgL'), imgR=$('imgR');
+var spread=$('spread'), stage=$('stage');
+var noteL=$('noteL'), noteR=$('noteR');
+var player=$('player');
+var prevBtn=$('prev'), nextBtn=$('next'), whereEl=$('where'), statusEl=$('status');
+var narrToggle=$('narrToggle'), narrToggleLabel=$('narrToggleLabel'), narrRestart=$('narrRestart');
+var autoBtn=$('autoBtn'), largeBtn=$('large'), homeBtn=$('home');
+var playall=$('playall'), paLabel=$('paLabel');
+var zoomDlg=$('zoom'), bigImg=$('big'), closeBtn=$('close');
+
+// v2 flip overlay
+var flipLayer=$('flipLayer'), flipBook=$('flipBook'), flipBoard=$('flipBoard'), flipSpine=$('flipSpine'), flipLeaf=$('flipLeaf');
+var fOldL=$('flipOldL'), fOldLImg=$('flipOldLImg'), fNewL=$('flipNewL'), fNewLImg=$('flipNewLImg');
+var fOldR=$('flipOldR'), fOldRImg=$('flipOldRImg'), fNewR=$('flipNewR'), fNewRImg=$('flipNewRImg');
+var fFrontImg=$('flipFrontImg'), fBackImg=$('flipBackImg'), fFrontShade=$('flipFrontShade'), fBackShade=$('flipBackShade');
+var fFrontFace=$('flipFrontFace'), fBackFace=$('flipBackFace');
+
+var mqPortrait = window.matchMedia ? window.matchMedia('(max-aspect-ratio: 1/1)') : {matches:false};
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+
+var DUR_PAIR=660, DUR_SINGLE=560;
+var pos=0, zoomIdx=0, autoNarr=true;
+try{ if(localStorage.getItem('doyunCarolsAutoNarr')==='0') autoNarr=false; }catch(e){}
+
+var mode='idle';        // idle | narr | music | playall
+var narrQueue=[], narrIdx=0, narrPage=null, narrDone=false, blocked=false;
+var musicPage=null, paIdx=0, version=0, lastLeftPage=0;
+
+var LAY={wL:0,wR:0,ph:0};
+var flipping=false, flipAnims=[], flipTimer=null;
+
+function isSingle(){ return !!mqPortrait.matches; }
+function viewCount(){ return isSingle()?12:7; }
+// slots of a view in the book frame: [leftSlotPageIdx|null, rightSlotPageIdx|null]
+function slotPages(p){
+  if (isSingle()) return [p, null];
+  if (p===0) return [null, 0];      // closed cover sits in the RIGHT half of the book frame
+  if (p===6) return [11, null];     // back cover sits in the LEFT half
+  return [2*p-1, 2*p];
 }
-function showState(message){
- const narr=kind==='voice',lit=narr&&playing;
- musicState(kind==='music'&&playing);
- speak.setAttribute('aria-pressed',String(lit));
- $('speakLabel').textContent=lit?'구연 멈춤':narr&&song.currentTime>0&&!song.ended?'이어 듣기':'구연 듣기';
- autoBtn.textContent=automatic?'자동 구연 켜짐':'자동 구연 꺼짐';
- autoBtn.setAttribute('aria-pressed',String(automatic));
- const label=item===0?'앞표지':item===11?'뒤표지':(item+1)+'쪽';
- help.textContent=message||(playing?(narr?label+' 구연 중 · 음표를 누르면 캐럴이 나와요.':titles[item]+' · 캐럴 연주 중'):kind?'잠시 멈췄어요.':'오른쪽 음표로 캐럴을 들어 보세요.');
+function pagesOf(p){
+  var s=slotPages(p), out=[];
+  if (s[0]!=null) out.push(s[0]);
+  if (s[1]!=null) out.push(s[1]);
+  return out;
 }
-function stopSound(){
- ++version;song.onended=null;song.onerror=null;song.pause();kind='';item=-1;playing=false;
- music.style.setProperty('--progress','0%');
+function isPairView(p){ return !isSingle() && p>=1 && p<=5; }
+function canFlip(dir, from, to){
+  if (isSingle()) return true;
+  var os=slotPages(from), ns=slotPages(to);
+  if (dir>0) return os[1]!=null && ns[0]!=null;
+  return ns[1]!=null && os[0]!=null;
 }
-async function listen(type,index,resume=false){
- const seq=++version;
- song.onended=null;song.onerror=null;
- if(!resume){
-  song.pause();music.style.setProperty('--progress','0%');
-  kind=type;item=index;
-  song.src=type==='voice'?voices[index]:tracks[index];song.load();
- }
- playing=true;
- const fail=error=>{
-  if(version!==seq)return;
-  playing=false;
-  if(error&&error.name==='NotAllowedError'){
-   showState(type==='voice'?'구연 듣기 또는 책 펼치기를 눌러 주세요.':'음표를 눌러 캐럴을 들어 보세요.');
-  }else{
-   kind='';item=-1;showState('소리를 불러오지 못했어요. 다시 눌러 주세요.');
+function zoomOf(p){
+  if (isSingle()){ if(p===0) return 0; if(p===11) return 6; return Math.floor((p+1)/2); }
+  return p;
+}
+function labelOf(p){
+  if (isSingle()){
+    if (p===0) return '앞표지';
+    if (p===11) return '뒤표지';
+    return SCENES[Math.floor((p+1)/2)];
   }
- };
- song.onerror=fail;
- song.onended=()=>{
-  if(version!==seq)return;
-  if(type==='voice'&&index<readingEnd){listen('voice',index+1);return}
-  if(type==='music'&&scene===6&&index<5){listen('music',index+1);return}
-  stopSound();showState(type==='voice'?'다시 듣기로 한 번 더 읽을 수 있어요.':'음표를 누르면 다시 들려요.');
- };
- showState('소리를 준비하고 있어요.');
- try{await song.play();if(version===seq)showState()}catch(e){fail(e)}
+  return SCENES[p];
 }
-function pauseSound(){
- ++version;playing=false;song.pause();showState();
+function whereText(p){
+  if (isSingle()){
+    if (p===0) return '앞표지  ·  크리스마스 캐럴 사운드북';
+    if (p===11) return '뒤표지';
+    return (p+1)+'쪽  ·  '+labelOf(p);
+  }
+  if (p===0) return '앞표지  ·  크리스마스 캐럴 사운드북';
+  if (p===6) return '뒤표지';
+  return (2*p)+'–'+(2*p+1)+'쪽  ·  '+SCENES[p];
 }
-function choose(type){
- if(pos===11)type='music';
- if(kind===type&&playing){pauseSound();return}
- if(kind===type&&!song.ended&&!song.error)return listen(kind,item,true);
- return listen(type,type==='voice'?pos:scene===6?0:scene);
+function setProgress(el,p){ el.style.setProperty('--progress', p+'%'); }
+function rectOf(el){
+  var r=el.getBoundingClientRect();
+  return {left:r.left, top:r.top, width:r.width, height:r.height};
 }
-speak.onclick=()=>choose('voice');
-music.onclick=()=>choose('music');
-$('restart').onclick=()=>listen('voice',pos);
-autoBtn.onclick=()=>{
- automatic=!automatic;
- if(pos===11){showState('음표를 누르면 캐럴 여섯 곡이 이어져요.');return}
- if(automatic){if(kind==='voice'&&playing)showState();else listen('voice',pos)}
- else{if(kind==='voice')stopSound();showState('원할 때 구연 듣기를 눌러 주세요.')}
-};
-song.ontimeupdate=()=>music.style.setProperty('--progress',(kind==='music'&&song.duration>0?100*song.currentTime/song.duration:0)+'%');
-function clearLeaves(){
- for(const e of vol.querySelectorAll('.turning,.still'))e.remove();
- for(const e of [left,right]){if(e.getAnimations)for(const a of e.getAnimations())a.cancel()}
+
+function resetAudio(){
+  version++;
+  try{ player.pause(); }catch(e){}
+  player.onended=null;
+  player.removeAttribute('src');
+  try{ player.load(); }catch(e){}
+  mode='idle'; narrQueue=[]; narrIdx=0; narrPage=null; musicPage=null; narrDone=false; blocked=false;
+  setProgress(noteL,0); setProgress(noteR,0); setProgress(playall,0);
 }
-function sheet(src,cls){
- const img=document.createElement('img');img.className=cls;img.alt='';img.draggable=false;img.src=src;img.setAttribute('aria-hidden','true');return img;
+function guardPlay(id){
+  var pr;
+  try{ pr=player.play(); }catch(e){ if(id===version){ blocked=true; updateUI(); } return; }
+  if (pr && pr.catch) pr.catch(function(){ if(id===version){ blocked=true; updateUI(); } });
 }
-function flip(old,wasPair,d){
- if(reduce.matches||!left.animate)return;
- const forward=d>0,easing='cubic-bezier(.32,.05,.21,1)',duration=580;
- if(!paired||!wasPair){
-  const oldPic=sheet(pages[old+(wasPair&&forward?1:0)],'still');
-  oldPic.style[forward?'right':'left']='0';vol.append(oldPic);
-  oldPic.style.transformOrigin=forward?'left center':'right center';
-  const move=oldPic.animate([{transform:'translateX(0) rotateY(0deg)',opacity:1},{transform:'translateX('+(-d*65)+'%) rotateY('+(-d*75)+'deg)',opacity:0}],{duration,easing});
-  move.onfinish=()=>oldPic.remove();
-  for(const el of paired?[left,right]:[left])el.animate([{transform:'translateX('+(d*52)+'%)',opacity:.4},{transform:'translateX(0)',opacity:1}],{duration,easing});
-  return;
- }
- const stay=sheet(pages[old+(forward?0:1)],'still');
- stay.style[forward?'left':'right']='0';vol.append(stay);
- const leaf=document.createElement('div');leaf.className='turning';leaf.setAttribute('aria-hidden','true');
- leaf.style.left=forward?'50%':'0';leaf.style.transformOrigin=forward?'left center':'right center';
- leaf.append(sheet(pages[old+(forward?1:0)],'obverse'),sheet(pages[pos+(forward?0:1)],'reverse'));vol.append(leaf);
- const anim=leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(-d*180)+'deg)'}],{duration,easing,fill:'forwards'});
- anim.onfinish=()=>{leaf.remove();stay.remove()};
+function loadPlay(src){
+  var id=++version;
+  player.src=src;
+  try{ player.load(); }catch(e){}
+  guardPlay(id);
 }
-function draw(n,dir=0,read=true){
- if(n<0||n>11)return;
- const old=pos,wasPair=paired;
- clearLeaves();stopSound();
- paired=!mode.matches&&n!==0&&n!==11;
- pos=paired&&n%2===0?n-1:n;scene=Math.ceil(pos/2);
- readingEnd=pos+(paired?1:0);
- left.src=pages[pos];left.alt=desc[pos];right.hidden=!paired;vol.classList.toggle('spread',paired);
- if(paired){right.src=pages[pos+1];right.alt=desc[pos+1]}
- prev.disabled=pos===0;
- $('navigation').classList.toggle('front',pos===0);
- vol.classList.toggle('cover',pos===0);next.classList.toggle('openBook',pos===0);
- next.setAttribute('aria-label',pos===0?'책 펼치기':pos===11?'표지로 돌아가기':'다음 쪽');
- const range=pos===0?'앞표지':pos===11?'뒤표지':(pos+1)+(paired?'–'+(pos+2):'')+'쪽';
- $('where').textContent=range+'  ·  '+(pos===0?'꼬마 생쥐의 금방울':pos===11?'이야기 끝':titles[scene]);
- if(dir)flip(old,wasPair,dir);
- $('voiceBar').classList.toggle('last',pos===11);
- speak.hidden=pos===11;$('restart').hidden=pos===11;
- if(pos===11)showState('음표를 누르면 캐럴 여섯 곡이 이어져요.');
- else if(automatic&&read)listen('voice',pos);else showState();
+function playNarrPage(){
+  narrPage=narrQueue[narrIdx];
+  loadPlay(NARR[narrPage]);
+  updateUI();
+}
+function startNarr(){
+  narrQueue=pagesOf(pos).slice(); narrIdx=0; narrDone=false; blocked=false; mode='narr'; musicPage=null;
+  setProgress(noteL,0); setProgress(noteR,0); setProgress(playall,0);
+  playNarrPage();
+}
+function startMusic(p){
+  mode='music'; musicPage=p; narrQueue=[]; narrPage=null; narrDone=false; blocked=false; paIdx=0;
+  setProgress(noteL,0); setProgress(noteR,0); setProgress(playall,0);
+  loadPlay(MUSIC[p]);
+  updateUI();
+}
+function playAllCurrent(){
+  blocked=false;
+  loadPlay(MUSIC[paIdx]);
+  updateUI();
+}
+function startPlayAll(){
+  mode='playall'; paIdx=0; narrQueue=[]; narrPage=null; narrDone=false; blocked=false; musicPage=null;
+  setProgress(noteL,0); setProgress(noteR,0); setProgress(playall,0);
+  loadPlay(MUSIC[0]);
+  updateUI();
+}
+
+player.addEventListener('ended', function(){
+  if (mode==='narr'){
+    narrIdx++;
+    if (narrIdx < narrQueue.length){ playNarrPage(); }
+    else { mode='idle'; narrDone=true; narrPage=null; updateUI(); }
+  } else if (mode==='music'){
+    mode='idle'; musicPage=null; setProgress(noteL,0); setProgress(noteR,0); updateUI();
+  } else if (mode==='playall'){
+    if (paIdx < MUSIC.length-1){ paIdx++; playAllCurrent(); }
+    else { mode='idle'; paIdx=0; setProgress(playall,0); updateUI(); }
+  }
+});
+player.addEventListener('timeupdate', function(){
+  var d=player.duration; if(!d || !isFinite(d)) return;
+  var pct=Math.min(100, (player.currentTime/d)*100);
+  var sp=slotPages(pos);
+  if (mode==='music'){
+    if (musicPage===sp[0]) setProgress(noteL,pct);
+    else if (sp[1]!=null && musicPage===sp[1]) setProgress(noteR,pct);
+  } else if (mode==='playall'){ setProgress(playall,pct); }
+});
+player.addEventListener('pause', function(){ updateUI(); });
+player.addEventListener('play', function(){ blocked=false; updateUI(); });
+
+function onNote(p){
+  if (p==null || flipping) return;
+  if (mode==='music' && musicPage===p){
+    if (player.paused){ blocked=false; guardPlay(version); }
+    else player.pause();
+    updateUI(); return;
+  }
+  resetAudio();
+  startMusic(p);
+}
+noteL.addEventListener('click', function(e){ e.stopPropagation(); onNote(slotPages(pos)[0]); });
+noteR.addEventListener('click', function(e){ e.stopPropagation(); onNote(slotPages(pos)[1]); });
+
+function onNarrToggle(){
+  if (mode==='narr' && !blocked){
+    if (player.paused){ blocked=false; guardPlay(version); }
+    else player.pause();
+    updateUI(); return;
+  }
+  resetAudio();
+  startNarr();
+}
+narrToggle.addEventListener('click', onNarrToggle);
+narrRestart.addEventListener('click', function(){ resetAudio(); startNarr(); });
+autoBtn.addEventListener('click', function(){
+  autoNarr=!autoNarr;
+  try{ localStorage.setItem('doyunCarolsAutoNarr', autoNarr?'1':'0'); }catch(e){}
+  if (!autoNarr){ if (mode==='narr') resetAudio(); }
+  else if (mode==='idle'){ resetAudio(); startNarr(); }
+  updateUI();
+});
+playall.addEventListener('click', function(e){
+  e.stopPropagation();
+  if (mode==='playall'){
+    if (player.paused){ blocked=false; guardPlay(version); }
+    else player.pause();
+    updateUI(); return;
+  }
+  resetAudio();
+  startPlayAll();
+});
+
+function fit(){
+  var s=slotPages(pos), rL, rR;
+  if (isSingle()){
+    rL=PAGES[s[0]].w/PAGES[s[0]].h; rR=0;
+  } else {
+    var pl=(s[0]==null)?s[1]:s[0];
+    var pr=(s[1]==null)?s[0]:s[1];
+    rL=PAGES[pl].w/PAGES[pl].h;
+    rR=PAGES[pr].w/PAGES[pr].h;
+  }
+  var sr=stage.getBoundingClientRect ? stage.getBoundingClientRect() : {width:window.innerWidth, height:window.innerHeight-160};
+  var availW=sr.width-8, availH=sr.height-6;
+  if (!(availW>60) || !(availH>60)) return;
+  var ph=Math.floor(Math.max(120, Math.min(availH, availW/(rL+rR))));
+  var wL=Math.round(ph*rL), wR=rR>0?Math.round(ph*rR):0;
+  LAY={wL:wL,wR:wR,ph:ph};
+  pageL.style.width=wL+'px'; pageL.style.height=ph+'px';
+  pageL.style.setProperty('--u', (ph/1080).toFixed(4));
+  if (!isSingle()){
+    pageR.style.width=wR+'px'; pageR.style.height=ph+'px';
+    pageR.style.setProperty('--u', (ph/1080).toFixed(4));
+  }
+  spread.style.setProperty('--spine', wL+'px');
+}
+
+function paintView(){
+  var s=slotPages(pos);
+  pageL.classList.remove('blank','solo'); pageR.classList.remove('blank','solo');
+  if (isSingle()){
+    imgL.src=PAGES[s[0]].src; imgL.alt=PAGES[s[0]].alt;
+    pageL.hidden=false; pageL.classList.add('solo');
+    pageR.hidden=true; imgR.removeAttribute('src'); imgR.alt='';
+    spread.classList.remove('spread');
+    return;
+  }
+  pageL.hidden=false; pageR.hidden=false;
+  if (s[0]==null){ pageL.classList.add('blank'); imgL.removeAttribute('src'); imgL.alt=''; }
+  else { imgL.src=PAGES[s[0]].src; imgL.alt=PAGES[s[0]].alt; }
+  if (s[1]==null){ pageR.classList.add('blank'); imgR.removeAttribute('src'); imgR.alt=''; }
+  else { imgR.src=PAGES[s[1]].src; imgR.alt=PAGES[s[1]].alt; }
+  if (s[0]!=null && s[1]!=null){ spread.classList.add('spread'); }
+  else { spread.classList.remove('spread'); if (s[0]!=null) pageL.classList.add('solo'); if (s[1]!=null) pageR.classList.add('solo'); }
+}
+
+/* ---------------- v2: 3D page-turn engine ---------------- */
+function snapGeom(){
+  var r=rectOf(spread);
+  return {left:r.left, top:r.top, width:r.width, height:r.height, spine:(isSingle()?0:LAY.wL), view:pos};
+}
+function runAnim(el, frames, opts){
+  if (!el || !el.animate) return null;
+  try{
+    var a=el.animate(frames, opts);
+    if (a) flipAnims.push(a);
+    return a;
+  }catch(e){ return null; }
+}
+function hideBox(box){ if (box) box.hidden=true; }
+function setBox(box, img, pageIdx, visX, visW, fullX, fullW, H){
+  img.src=PAGES[pageIdx].src;
+  img.alt='';
+  box.hidden=false;
+  box.style.left=visX+'px'; box.style.top='0px';
+  box.style.width=Math.max(0,visW)+'px'; box.style.height=H+'px';
+  img.style.left='0px'; img.style.top='0px';
+  img.style.width=fullW+'px'; img.style.height=H+'px';
+  img.style.transform='translateX('+(fullX-visX)+'px)';
+  img.style.filter='';
+}
+function setFaces(frontIdx, backIdx){
+  if (frontIdx==null){ fFrontImg.hidden=true; fFrontImg.removeAttribute('src'); }
+  else { fFrontImg.hidden=false; fFrontImg.src=PAGES[frontIdx].src; fFrontImg.alt=''; }
+  if (backIdx==null){ fBackImg.hidden=true; fBackImg.removeAttribute('src'); fBackFace.style.background='#f6eedb'; }
+  else { fBackImg.hidden=false; fBackImg.src=PAGES[backIdx].src; fBackImg.alt=''; fBackFace.style.background=''; }
+}
+
+function startFlip(dir, oldG){
+  var single=isSingle();
+  var nr=rectOf(spread);
+  var H=nr.height, nW=nr.width;
+  var nS=single?0:LAY.wL;
+  var oL=oldG.left-nr.left;
+  var oW=oldG.width;
+  var oS=single?oL:(oL+oldG.spine);
+
+  flipBook.style.left=nr.left+'px'; flipBook.style.top=nr.top+'px';
+  flipBook.style.width=nW+'px'; flipBook.style.height=H+'px';
+  flipBook.className='flipBook '+(single?'solo':'pair');
+  hideBox(fOldL); hideBox(fNewL); hideBox(fOldR); hideBox(fNewR);
+  flipBoard.style.opacity='0';
+  flipSpine.style.opacity='0';
+  fFrontShade.style.opacity='0'; fBackShade.style.opacity='0';
+  flipLeaf.style.left='0px'; flipLeaf.style.top='0px';
+  flipLeaf.style.height=H+'px';
+  flipLeaf.style.opacity='1';
+  flipLeaf.style.display='block';
+  flipAnims=[];
+  removeFlipLayerHidden();
+
+  var dur, leafKf, W0=nW;
+  var E1='cubic-bezier(.46,.04,.68,.6)';   // lift: mild ease-in (fastest at edge-on)
+  var E2='cubic-bezier(.3,.375,.32,1)';    // landing: starts at the lift's exit speed, then eases out
+
+  if (!single){
+    dur=DUR_PAIR;
+    var oldSlots=slotPages(oldG.view), newSlots=slotPages(pos);
+    var oldPair=(oldSlots[0]!=null && oldSlots[1]!=null);
+    var newPair=(newSlots[0]!=null && newSlots[1]!=null);
+    var frontIdx, backIdx, W1, A0, A1 = (dir>0?-180:0);
+    A0 = (dir>0?0:-180);
+    if (dir>0){
+      frontIdx=oldSlots[1]; backIdx=newSlots[0];
+      W0=oW-oS; W1=nS;
+      if (oldSlots[0]!=null) setBox(fOldL,fOldLImg,oldSlots[0], oL, oS-oL, oL, oS-oL, H);
+      if (newSlots[1]!=null){
+        setBox(fNewR,fNewRImg,newSlots[1], oS, nW-oS, nS, nW-nS, H);
+        runAnim(fNewR, [{offset:0,left:oS+'px',width:(nW-oS)+'px',easing:E1},{offset:.5,left:nS+'px',width:(nW-nS)+'px'},{offset:1,left:nS+'px',width:(nW-nS)+'px'}], {duration:dur,fill:'both'});
+        runAnim(fNewRImg, [{offset:0,transform:'translateX('+(nS-oS)+'px)',easing:E1},{offset:.5,transform:'translateX(0px)'},{offset:1,transform:'translateX(0px)'}], {duration:dur,fill:'both'});
+        runAnim(fNewRImg, [{offset:0,filter:'brightness(.55)',easing:E1},{offset:.5,filter:'brightness(1)'},{offset:1,filter:'brightness(1)'}], {duration:dur,fill:'both'});
+      }
+      runAnim(fFrontShade, [{offset:0,opacity:0,easing:E1},{offset:.5,opacity:.8,easing:E2},{offset:1,opacity:.8}], {duration:dur,fill:'both'});
+      runAnim(fBackShade, [{offset:0,opacity:.7,easing:E1},{offset:.5,opacity:.7,easing:E2},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+    } else {
+      frontIdx=newSlots[1]; backIdx=oldSlots[0];
+      W0=oldG.spine; W1=nW-nS;
+      if (newSlots[0]!=null){
+        setBox(fNewL,fNewLImg,newSlots[0], 0, nS, 0, nS, H);
+        runAnim(fNewLImg, [{offset:0,filter:'brightness(.55)',easing:E1},{offset:.5,filter:'brightness(1)'},{offset:1,filter:'brightness(1)'}], {duration:dur,fill:'both'});
+      }
+      if (oldSlots[1]!=null) setBox(fOldR,fOldRImg,oldSlots[1], oS, oW-oS, oS, oW-oS, H);
+      runAnim(fBackShade, [{offset:0,opacity:0,easing:E1},{offset:.5,opacity:.8,easing:E2},{offset:1,opacity:.8}], {duration:dur,fill:'both'});
+      runAnim(fFrontShade, [{offset:0,opacity:.7,easing:E1},{offset:.5,opacity:.7,easing:E2},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+    }
+    setFaces(frontIdx, backIdx);
+    leafKf=[
+      {offset:0, transform:'translateX('+oS+'px) rotateY('+A0+'deg)', width:W0+'px', easing:E1},
+      {offset:.5, transform:'translateX('+oS+'px) rotateY(-90deg)', width:W0+'px', easing:'linear'},
+      {offset:.5001, transform:'translateX('+nS+'px) rotateY(-90deg)', width:W1+'px', easing:E2},
+      {offset:1, transform:'translateX('+nS+'px) rotateY('+A1+'deg)', width:W1+'px'}
+    ];
+    flipLeaf.style.width=W0+'px';
+    flipLeaf.style.transform='translateX('+oS+'px) rotateY('+A0+'deg)';
+
+    if (nS>0 && nS<nW){
+      flipSpine.style.left=(nS-0.042*nW)+'px'; flipSpine.style.width=(0.084*nW)+'px';
+      flipSpine.style.top='0px'; flipSpine.style.height=H+'px';
+    }
+    if (oldPair && newPair){
+      flipBoard.style.opacity='1';
+      runAnim(flipSpine, [{offset:0,opacity:0},{offset:.78,opacity:0},{offset:1,opacity:1}], {duration:dur,fill:'both'});
+    } else if (!oldPair && newPair){
+      runAnim(flipSpine, [{offset:0,opacity:0},{offset:.86,opacity:0},{offset:1,opacity:1}], {duration:dur,fill:'both'});
+    }
+    /* single-slot views (cover / back cover): keep the board transparent so the lifted page
+       reveals the same page background as the final view (no dark rectangle flash). */
+  } else {
+    dur=DUR_SINGLE;
+    var oldIdx=oldG.view, newIdx=pos;
+    if (dir>0){
+      // NEXT: current page swings out to the LEFT; next page is revealed underneath
+      setFaces(oldIdx, null);
+      setBox(fNewL,fNewLImg,newIdx, oL, oW, 0, nW, H);
+      runAnim(fNewL, [{offset:0,left:oL+'px',width:oW+'px',easing:E1},{offset:.55,left:'0px',width:nW+'px'},{offset:1,left:'0px',width:nW+'px'}], {duration:dur,fill:'both'});
+      runAnim(fNewLImg, [{offset:0,transform:'translateX('+(-oL)+'px)',easing:E1},{offset:.55,transform:'translateX(0px)'},{offset:1,transform:'translateX(0px)'}], {duration:dur,fill:'both'});
+      runAnim(fNewLImg, [{offset:0,filter:'brightness(.72)',easing:E1},{offset:.55,filter:'brightness(1)'},{offset:1,filter:'brightness(1)'}], {duration:dur,fill:'both'});
+      W0=oW;
+      leafKf=[
+        {offset:0, transform:'translateX('+oL+'px) rotateY(0deg)', opacity:1, easing:'cubic-bezier(.45,.05,.7,.65)'},
+        {offset:.55, transform:'translateX('+oL+'px) rotateY(-74deg)', opacity:1, easing:'cubic-bezier(.25,.4,.4,1)'},
+        {offset:1, transform:'translateX('+oL+'px) rotateY(-116deg)', opacity:0}
+      ];
+      runAnim(fFrontShade, [{offset:0,opacity:0,easing:E1},{offset:.6,opacity:.75},{offset:1,opacity:.75}], {duration:dur,fill:'both'});
+      runAnim(fBackShade, [{offset:0,opacity:.7},{offset:.6,opacity:.7,easing:'ease-out'},{offset:1,opacity:.25}], {duration:dur,fill:'both'});
+    } else {
+      // PREV: previous page flips in from the LEFT edge
+      setFaces(newIdx, null);
+      setBox(fOldL,fOldLImg,oldIdx, oL, oW, oL, oW, H);
+      runAnim(fOldLImg, [{offset:0,filter:'brightness(1)'},{offset:.6,filter:'brightness(1)',easing:'ease-out'},{offset:1,filter:'brightness(.7)'}], {duration:dur,fill:'both'});
+      W0=nW;
+      leafKf=[
+        {offset:0, transform:'translateX(0px) rotateY(-116deg)', opacity:0, easing:'cubic-bezier(.25,.3,.5,.7)'},
+        {offset:.12, transform:'translateX(0px) rotateY(-98deg)', opacity:1, easing:'cubic-bezier(.33,.1,.6,.75)'},
+        {offset:.56, transform:'translateX(0px) rotateY(-50deg)', opacity:1, easing:'cubic-bezier(.28,.3,.3,1)'},
+        {offset:1, transform:'translateX(0px) rotateY(0deg)', opacity:1}
+      ];
+      runAnim(fBackShade, [{offset:0,opacity:.5},{offset:.56,opacity:.8,easing:E2},{offset:1,opacity:.8}], {duration:dur,fill:'both'});
+      runAnim(fFrontShade, [{offset:0,opacity:.7},{offset:.56,opacity:.7,easing:'ease-out'},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+    }
+    flipLeaf.style.width=W0+'px';
+    flipLeaf.style.transform=leafKf[0].transform;
+  }
+
+  flipLayer.hidden=false;
+  spread.classList.add('flipping');
+  flipping=true;
+
+  var main=runAnim(flipLeaf, leafKf, {duration:dur, fill:'both'});
+  var finished=false;
+  function done(){
+    if (finished) return;
+    finished=true;
+    if (!flipping) return;
+    endFlip();
+  }
+  if (main && main.finished && main.finished.then){ main.finished.then(done, function(){}); }
+  else if (main){ main.onfinish=done; }
+  flipTimer=setTimeout(done, dur+90);
+}
+function removeFlipLayerHidden(){ /* placeholder for symmetry */ }
+
+function endFlip(){
+  if (!flipping) return;
+  flipping=false;
+  if (flipTimer){ clearTimeout(flipTimer); flipTimer=null; }
+  var list=flipAnims; flipAnims=[];
+  for (var i=0;i<list.length;i++){ try{ if (list[i] && list[i].cancel) list[i].cancel(); }catch(e){} }
+  flipLayer.hidden=true;
+  spread.classList.remove('flipping');
+  updateUI();
+}
+
+function draw(n, dir){
+  var max=viewCount()-1;
+  if (n<0 || n>max) return;
+  if (flipping) return;
+  var oldG=null;
+  if (dir && canFlip(dir, pos, n) && !mqReduce.matches && flipLeaf && flipLeaf.animate){
+    oldG=snapGeom();
+  }
+  pos=n;
+  resetAudio();
+  var pp=pagesOf(pos);
+  lastLeftPage=pp[0];
+  paintView();
+  playall.style.display = (pp.indexOf(11)>=0) ? 'flex' : 'none';
+  prevBtn.disabled = (pos===0);
+  var atEnd = (pos===max && pos!==0);
+  nextBtn.classList.toggle('openBook', pos===0 || atEnd);
+  nextBtn.querySelector('span').textContent = pos===0 ? '책 펼치기' : (atEnd ? '표지로' : '');
+  nextBtn.setAttribute('aria-label', pos===0?'책 펼치기':(atEnd?'표지로 돌아가기':'다음 쪽'));
+  whereEl.textContent = whereText(pos);
+  zoomIdx = zoomOf(pos);
+  var cursorCover = (pos===0) ? 'pointer' : '';
+  imgL.style.cursor = cursorCover; imgR.style.cursor = cursorCover;
+  fit();
+  if (oldG) startFlip(dir, oldG);
+  if (autoNarr) startNarr();
+  updateUI();
 }
 function advance(d){
- if(pos===11&&d>0)return draw(0,-1);
- const step=mode.matches?1:(d>0&&pos===0||d<0&&pos===1?1:2);
- draw(pos+step*d,d)
+  if (flipping) return;
+  var max=viewCount()-1;
+  if (d>0){ draw(pos===max?0:pos+1, 1); }
+  else if (pos>0){ draw(pos-1, -1); }
 }
-prev.onclick=()=>advance(-1);next.onclick=()=>advance(1);
-$('large').onclick=()=>{const a=Math.min(5,scene);$('big').src=art[a];$('big').alt=labels[a];if(zoom.showModal)zoom.showModal();else zoom.setAttribute('open','')};
-zoom.onclick=()=>{if(zoom.close)zoom.close();else zoom.removeAttribute('open')};
-vol.addEventListener('pointerdown',e=>{
- if(e.target!==left&&e.target!==right){start=null;return}
- start=[e.clientX,e.clientY];if(vol.setPointerCapture)vol.setPointerCapture(e.pointerId)
+prevBtn.addEventListener('click', function(){ advance(-1); });
+nextBtn.addEventListener('click', function(){ advance(1); });
+homeBtn.addEventListener('click', function(){ if (pos!==0) draw(0, -1); });
+
+function onModeChange(){
+  if (flipping) endFlip();
+  var lp=lastLeftPage;
+  var np = isSingle() ? lp : (lp===0?0:(lp===11?6:Math.ceil(lp/2)));
+  draw(Math.max(0, Math.min(viewCount()-1, np)), 0);
+}
+if (mqPortrait.addEventListener) mqPortrait.addEventListener('change', onModeChange);
+else if (mqPortrait.addListener) mqPortrait.addListener(onModeChange);
+window.addEventListener('resize', function(){
+  if (flipping) endFlip();
+  fit();
 });
-vol.addEventListener('pointerup',e=>{
- if(!start)return;
- const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
- if(Math.abs(dx)>31&&Math.abs(dx)>Math.abs(dy)*1.35)advance(dx<0?1:-1);
- else if(pos===0&&Math.abs(dx)<10&&Math.abs(dy)<10)advance(1);
+
+var startPt=null;
+spread.addEventListener('pointerdown', function(e){ startPt=[e.clientX,e.clientY]; });
+spread.addEventListener('pointerup', function(e){
+  if (!startPt) return;
+  var dx=e.clientX-startPt[0], dy=e.clientY-startPt[1]; startPt=null;
+  if (flipping) return;
+  if (Math.abs(dx)>34 && Math.abs(dx)>Math.abs(dy)*1.3){ advance(dx<0?1:-1); }
+  else if (pos===0 && Math.abs(dx)<10 && Math.abs(dy)<10 && (e.target===imgL || e.target===imgR)){ advance(1); }
 });
-vol.addEventListener('pointercancel',()=>start=null);
-document.addEventListener('keydown',e=>{
- if(zoom.open||e.metaKey||e.altKey||e.ctrlKey)return;
- if(e.key==='ArrowRight')advance(1);
- if(e.key==='ArrowLeft')advance(-1);
- if(e.key==='Home')draw(0,-1);
- if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)choose(kind||'voice')}
+spread.addEventListener('pointercancel', function(){ startPt=null; });
+
+document.addEventListener('keydown', function(e){
+  if (zoomDlg.open) return;
+  if (e.metaKey||e.altKey||e.ctrlKey) return;
+  if (e.key==='ArrowRight') advance(1);
+  else if (e.key==='ArrowLeft') advance(-1);
+  else if (e.key==='Home'){ if(pos!==0) draw(0,-1); }
+  else if (e.code==='Space' && e.target && e.target.tagName!=='BUTTON'){ e.preventDefault(); if(!e.repeat && !flipping) onNarrToggle(); }
 });
-function resizeBook(){draw(pos,0,kind==='voice'&&playing)}
-if(mode.addEventListener)mode.addEventListener('change',resizeBook);else if(mode.addListener)mode.addListener(resizeBook);
-window.addEventListener('pagehide',()=>{stopSound();showState()});
-draw(0);
+
+largeBtn.addEventListener('click', function(){
+  bigImg.src=ZOOM[zoomIdx]; bigImg.alt=labelOf(pos)+' 그림 크게 보기';
+  if (zoomDlg.showModal) zoomDlg.showModal(); else zoomDlg.setAttribute('open','');
+});
+function closeZoom(){ if (zoomDlg.close) zoomDlg.close(); else zoomDlg.removeAttribute('open'); }
+zoomDlg.addEventListener('click', closeZoom);
+closeBtn.addEventListener('click', function(e){ e.stopPropagation(); closeZoom(); });
+
+function statusText(){
+  if (mode==='narr'){
+    if (blocked) return '‘구연 듣기’를 누르면 '+(narrPage+1)+'쪽부터 구연이 나와요.';
+    if (!player.paused) return (narrPage+1)+'쪽 구연을 읽는 중이에요.';
+    return '구연을 잠시 멈췄어요. ‘구연 이어 듣기’를 누르면 계속 읽어요.';
+  }
+  if (mode==='music'){
+    if (blocked) return '음표를 다시 눌러 주세요.';
+    if (player.paused) return (musicPage+1)+'쪽 캐럴을 잠시 멈췄어요. 음표를 다시 누르면 이어서 나와요.';
+    return (musicPage+1)+'쪽 캐럴 · '+MT[musicPage];
+  }
+  if (mode==='playall'){
+    if (blocked) return '‘전곡 이어 듣기’를 다시 눌러 주세요.';
+    if (player.paused) return '전곡 이어 듣기를 잠시 멈췄어요. 다시 누르면 이어서 나와요.';
+    return '전곡 이어 듣기 '+(paIdx+1)+'/12 · '+MT[paIdx];
+  }
+  if (narrDone) return '다 읽었어요. 오른쪽 작은 음표를 누르면 캐럴이 나와요.';
+  if (!autoNarr) return '자동 구연이 꺼져 있어요. ‘구연 듣기’를 누르면 이 쪽을 읽어요.';
+  return '오른쪽 작은 음표를 누르면 이 쪽 캐럴이 나와요.';
+}
+function updateUI(){
+  var sp=slotPages(pos);
+  autoBtn.setAttribute('aria-pressed', autoNarr?'true':'false');
+  autoBtn.querySelector('b').textContent = autoNarr?'켜짐':'꺼짐';
+  var nl='구연 듣기', st='idle';
+  if (mode==='narr'){
+    if (blocked){ nl='구연 듣기'; st='blocked'; }
+    else if (!player.paused){ nl='구연 멈춤'; st='playing'; }
+    else { nl='구연 이어 듣기'; st='paused'; }
+  }
+  narrToggleLabel.textContent=nl;
+  narrToggle.dataset.state=st;
+  var pairs=[[noteL, sp[0]], [noteR, sp[1]]];
+  for (var i=0;i<pairs.length;i++){
+    var el=pairs[i][0], p=pairs[i][1];
+    if (p==null){ el.hidden=true; continue; }
+    el.hidden=false;
+    var on=(mode==='music' && musicPage===p && !player.paused);
+    el.setAttribute('aria-pressed', on?'true':'false');
+    el.setAttribute('aria-label', (p+1)+'쪽 캐럴 듣기');
+    el.title=(p+1)+'쪽 캐럴 · '+MT[p];
+  }
+  var paOn=(mode==='playall' && !player.paused);
+  playall.setAttribute('aria-pressed', paOn?'true':'false');
+  paLabel.textContent = (mode==='playall') ? ('전곡 이어 듣기 · '+(paIdx+1)+'/12') : '전곡 이어 듣기';
+  statusEl.textContent = statusText();
+}
+
+window.addEventListener('pageshow', function(){ if (player.paused) updateUI(); });
+window.addEventListener('pagehide', function(){ try{ player.pause(); }catch(e){} });
+
+fit();
+draw(0, 0);
+})();
 
 </script></body></html>
