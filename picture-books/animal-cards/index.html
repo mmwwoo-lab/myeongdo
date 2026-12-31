@@ -138,7 +138,8 @@ dialog[open]{display:grid;place-items:center}
 .cover-title .sub{font-size:27px;font-weight:800;color:#8a6a44;margin-top:8px;letter-spacing:.01em}
 .cover-foot{position:absolute;left:46px;right:46px;bottom:30px;display:flex;align-items:flex-end;justify-content:space-between}
 .cover-foot .byline{font-size:31px;font-weight:800;color:#fffdf4;text-shadow:0 1px 3px rgba(40,30,10,.75),0 0 14px rgba(40,30,10,.55);padding-bottom:6px}
-.cover-foot .seal{width:94px;height:92px;display:block;filter:drop-shadow(0 2px 3px rgba(50,25,8,.45));border-radius:9px}
+.seal,.seal2{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:#b43b32;color:#fff9ed;border:2px solid #b43b32;box-shadow:inset 0 0 0 2px #fff9ed;line-height:.94;font-family:"Noto Serif KR","Nanum Myeongjo","Malgun Gothic",serif;font-weight:900;letter-spacing:0;border-radius:2px}
+.cover-foot .seal{width:48px;height:48px;font-size:19px;filter:drop-shadow(0 1px 2px rgba(50,25,8,.25))}
 
 /* ---- back cover ---- */
 .card.back{background:radial-gradient(120% 80% at 10% 0%,#fffdf6 0%,rgba(255,253,246,0) 60%),linear-gradient(180deg,#fdf8ec 0%,#f9eed7 100%)}
@@ -151,7 +152,7 @@ dialog[open]{display:grid;place-items:center}
 .back-greet .sign{margin-top:8px;font-size:22.5px;font-weight:700;color:#8d7b66}
 .back-greet .brow{margin-top:16px;display:flex;align-items:center;gap:12px}
 .back-greet .byline2{font-size:25px;font-weight:800;color:#4a3b2a}
-.back-greet .seal2{width:62px;height:60px;border-radius:6px;display:block}
+.back-greet .seal2{width:40px;height:40px;font-size:15px}
 
 .toc-head{position:absolute;left:46px;top:452px;font-size:29px;font-weight:900;letter-spacing:-.02em;color:#5a4427}
 .toc-head span{font-size:23px;font-weight:700;color:#8d7b66;margin-left:10px}
@@ -340,7 +341,7 @@ function coverHTML(){
    +   '<div class="sub">동물 친구 15명 · 이야기 · 한글 · 영어 · 소리</div>'
    + '</div>'
    + '<div class="cover-fade-b"></div>'
-   + '<div class="cover-foot"><div class="byline">글·그림 '+esc(D.author)+'</div><img class="seal" src="'+SEAL+'" alt="명도재 인장"></div>'
+   + '<div class="cover-foot"><div class="byline">글·그림 '+esc(D.author)+'</div><span class="seal" role="img" aria-label="명도 인장"><span>명</span><span>도</span></span></div>'
    + '</article>';
 }
 
@@ -358,7 +359,7 @@ function backHTML(){
    +   '<h2>'+esc(D.backTitle)+'</h2>'
    +   '<p>'+esc(D.backLine)+'</p>'
    +   '<div class="sign">'+esc(D.backSign)+'</div>'
-   +   '<div class="brow"><span class="byline2">글·그림 '+esc(D.author)+'</span><img class="seal2" src="'+SEAL+'" alt="명도재 인장"></div>'
+   +   '<div class="brow"><span class="byline2">글·그림 '+esc(D.author)+'</span><span class="seal2" role="img" aria-label="명도 인장"><span>명</span><span>도</span></span></div>'
    + '</div>'
    + '<div class="toc-head">동물 친구 다시 보기 <span>누르면 그 카드로 가요</span></div>'
    + '<div class="toc">'+toc+'</div>'
