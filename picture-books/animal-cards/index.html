@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#efe8d8">
+<meta name="application-name" content="명도재 도윤이의 동물카드오디오북">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>명도재 도윤이의 동물카드오디오북 | 도윤이의 꿈꾸는 그림동화</title>
+<style>
+/* 〈명도재 도윤이의 동물카드오디오북〉 — 정방형(1:1) 낱말카드 책자 */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:#3a2f22;
+  background:radial-gradient(ellipse at 50% 38%,#fcf9f1,#ece5d4 70%,#ded4be);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  min-height:100vh;min-height:100svh;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{width:100%;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:6px;padding:7px 0 9px}
+button{border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent;padding:0}
+button:focus-visible{outline:3px solid #c9881a;outline-offset:3px}
+svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;width:min(95vw,940px);gap:8px;min-height:32px}
+.hleft{display:flex;align-items:center;gap:8px;min-width:0}
+.ai-tag{flex:none;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#7c5a2e;background:#fff7e3;border:1px solid #dcc79c;border-radius:14px;padding:4px 9px;white-space:nowrap}
+.htitle{font-size:clamp(12px,1.5vw,16px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#465242}
+.tools{display:flex;gap:6px;align-items:center;flex:none}
+.pill{min-height:32px;padding:0 11px;border-radius:20px;border:1px solid #cabfa6;background:#fffdf7cc;font-size:12.5px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pill svg{width:16px;height:16px}
+#stopAll{display:none;background:#c9542c;border-color:#a8401c;color:#fff;font-weight:800}
+#stopAll.show{display:inline-flex}
+header.playing #helpBtn{display:none}
+
+/* ---------- stage & book frame ---------- */
+#stage{width:100%;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#spread{position:relative;display:flex;perspective:2400px;isolation:isolate;touch-action:pan-y pinch-zoom}
+.page{position:relative;flex:0 0 auto;overflow:hidden;background:#fbf4e4}
+.page[hidden]{display:none}
+#spread.spread{box-shadow:0 2px #fffdf6,0 4px #d6c39d,0 7px #fffdf6,0 10px #2f5b4a,0 18px 30px #3a2c1c4a}
+#spread.spread::after{content:"";position:absolute;left:calc(50% - 2.4%);width:4.8%;top:0;bottom:0;
+  background:linear-gradient(90deg,transparent,#4a351c12 28%,#31200f36 50%,#3f2a1738 56%,transparent);pointer-events:none;z-index:6}
+.page.solo{box-shadow:0 2px #fffdf6,0 4px #d6c39d,0 7px #fffdf6,0 10px #2f5b4a,0 18px 30px #3a2c1c4a}
+#spread.flipping{visibility:hidden}
+
+/* ---------- navigation ---------- */
+#navigation{display:flex;align-items:center;justify-content:space-between;width:min(95vw,940px);gap:8px}
+#navigation .navbtn{width:44px;height:44px;border-radius:100%;background:#2f5b4a;color:#fff;flex-shrink:0;box-shadow:0 2px 4px #0002;display:inline-flex;align-items:center;justify-content:center}
+#navigation .navbtn svg{width:22px;height:22px;stroke-width:2.4}
+#navigation .navbtn:disabled{visibility:hidden}
+#navigation #next.openBook{width:auto;border-radius:26px;padding:0 15px;font-size:14px;font-weight:800;gap:2px}
+#navigation #next span{display:none}
+#navigation #next.openBook span{display:inline}
+#info{text-align:center;min-width:0;flex:1}
+#where{font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{font-size:12.5px;color:#6a5c48;margin-top:2px;line-height:1.3;overflow:hidden}
+
+dialog{width:100%;max-width:100vw;height:100%;max-height:100dvh;padding:0;border:0;background:#241c12f2;color:white}
+dialog[open]{display:grid;place-items:center}
+#zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#zoomCap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:16px;font-weight:800;text-shadow:0 1px 3px #000}
+#zoomClose{position:absolute;top:10px;right:12px;min-width:56px;height:42px;font-size:15px;background:#153a34d9;border:1px solid #ffffffaa;border-radius:25px;padding:0 14px;color:#fff;font-weight:700}
+#helpBox{width:min(92vw,620px);max-height:82vh;overflow:auto;background:#fffaf0;color:#3a2f22;border-radius:20px;padding:20px 22px 18px;box-shadow:0 20px 50px #0008;text-align:left}
+#helpBox h2{margin:0 0 8px;font-size:20px}
+#helpBox p,#helpBox li{font-size:14px;line-height:1.55;margin:.35em 0}
+#helpBox ul{padding-left:1.15em;margin:.3em 0 .6em}
+#helpBox .closehelp{margin-top:10px;background:#2f5b4a;color:#fff;border-radius:22px;padding:8px 18px;font-weight:800}
+
+/* ================= CARD (1000 × 1000 design units) ================= */
+.card{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;transform:scale(var(--u,0.7));overflow:hidden;color:#3a2f22;
+  background:radial-gradient(120% 75% at 16% 0%,#fffdf6 0%,rgba(255,253,246,0) 58%),
+             radial-gradient(90% 60% at 88% 100%,rgba(240,224,190,.55) 0%,rgba(240,224,190,0) 60%),
+             linear-gradient(180deg,#fdf8ec 0%,#fbf2df 100%)}
+
+/* ---- animal card ---- */
+.artwrap{position:absolute;left:32px;top:32px;width:936px;height:548px;border-radius:28px;overflow:hidden;cursor:zoom-in;
+  border:7px solid #fffdf6;box-shadow:0 0 0 2px #d9c7a2,0 6px 16px rgba(90,60,20,.20);background:#f3ead6}
+.artwrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;user-select:none;-webkit-user-drag:none}
+.badge-no{position:absolute;left:14px;top:14px;min-width:64px;height:64px;padding:0 10px;border-radius:999px;background:var(--c);color:#fff;
+  font-size:37px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;
+  box-shadow:0 3px 6px rgba(60,40,10,.3),inset 0 2px 0 rgba(255,255,255,.35)}
+.zoom-ic{position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:rgba(255,252,240,.9);display:grid;place-items:center;color:#6b5432;box-shadow:0 2px 5px rgba(60,40,10,.25)}
+.zoom-ic svg{width:29px;height:29px;stroke-width:2.4}
+
+.card.animal .head{position:absolute;left:48px;right:48px;top:590px;height:78px;display:flex;align-items:center;gap:16px}
+.card.animal .kname{margin:0;font-size:74px;line-height:1;font-weight:900;letter-spacing:-.03em;color:var(--cd)}
+.enpill{margin-left:auto;font-size:36px;line-height:1;font-weight:900;letter-spacing:-.01em;color:#fff;background:var(--c);
+  border-radius:999px;padding:11px 26px 12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 6px rgba(60,40,10,.22);white-space:nowrap}
+
+.onom{position:absolute;left:50px;top:672px;height:50px;display:flex;align-items:baseline;gap:14px}
+.onom b{font-size:44px;line-height:1;font-weight:900;letter-spacing:-.02em;color:var(--cd)}
+.onom span{font-size:26px;line-height:1;font-weight:800;color:#94816b}
+
+.story{position:absolute;left:48px;right:48px;top:726px;height:94px;margin:0;padding:0 20px;
+  background:rgba(255,253,244,.85);border:2px solid rgba(214,190,146,.6);border-radius:18px;
+  font-size:28.5px;line-height:1.4;font-weight:700;color:#4a3b2a;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.story span{display:block}
+.story.small{font-size:26px;line-height:1.36}
+.story.tiny{font-size:24px;line-height:1.32}
+
+.abtn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;color:#fff;font-weight:900;letter-spacing:-.02em}
+.abtn .lbl{position:relative;z-index:1}
+.abtn svg{flex:none;position:relative;z-index:1}
+.abtn .prog{position:absolute;left:0;bottom:0;height:7px;width:calc(100% * var(--p,0) / 100);background:rgba(255,255,255,.85);border-radius:0 4px 4px 0;pointer-events:none}
+.abtn .eq{display:none;align-items:flex-end;gap:4px;height:28px;position:relative;z-index:1}
+.abtn[aria-pressed="true"] .eq{display:inline-flex}
+.eq i{display:block;width:7px;height:100%;background:currentColor;border-radius:4px;transform-origin:bottom;animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.16s}
+.eq i:nth-child(3){animation-delay:.32s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.abtn[aria-pressed="true"]{filter:brightness(.92) saturate(1.12);box-shadow:inset 0 4px 10px rgba(0,0,0,.30),0 1px 0 rgba(0,0,0,.18);transform:translateY(2px)}
+.abtn:active{transform:translateY(2px)}
+
+.story-btn{position:absolute;left:48px;top:830px;width:904px;height:60px;border-radius:999px;
+  background:linear-gradient(180deg,#ffd784,#f0ae38);color:#5b3403;font-size:29px;
+  border:2px solid #d3911f;box-shadow:0 4px 0 #c07f14,0 7px 12px rgba(120,70,10,.22)}
+.story-btn svg{width:32px;height:32px;stroke-width:2.2}
+.story-btn .prog{background:#a4530a}
+
+.row3{position:absolute;left:48px;top:898px;width:904px;height:66px;display:flex;gap:12px}
+.row3 .abtn{flex:1;height:66px;border-radius:20px;font-size:29px}
+.row3 .abtn .badge{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);border:2px solid rgba(255,255,255,.65);display:grid;place-items:center;font-size:22px;font-weight:900;line-height:1;position:relative;z-index:1}
+.row3 .abtn .badge svg{width:23px;height:23px;stroke-width:2.2}
+.abtn.b-ko{background:linear-gradient(180deg,#74b585,#42815b);box-shadow:0 3px 0 #2e6343,0 5px 10px rgba(30,60,40,.25)}
+.abtn.b-en{background:linear-gradient(180deg,#74b9dd,#3180b0);box-shadow:0 3px 0 #236489,0 5px 10px rgba(20,50,80,.25)}
+.abtn.b-sound{background:linear-gradient(180deg,#f79574,#d7593c);box-shadow:0 3px 0 #ab3e26,0 5px 10px rgba(90,30,10,.25)}
+
+/* ---- cover ---- */
+.card.cover{background:#f7eed9;cursor:pointer}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;user-select:none;-webkit-user-drag:none}
+.cover-fade{position:absolute;left:0;right:0;top:0;height:41%;
+  background:linear-gradient(180deg,rgba(253,247,233,.985) 0%,rgba(253,247,233,.97) 46%,rgba(253,247,233,.62) 76%,rgba(253,247,233,0) 100%)}
+.cover-fade-b{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(0deg,rgba(38,64,42,.42),rgba(38,64,42,0))}
+.cover-title{position:absolute;left:40px;right:40px;top:34px;text-align:center}
+.cover-title .kicker{font-size:27px;font-weight:800;letter-spacing:.24em;color:#a4703a}
+.cover-title h1{margin:0;display:block}
+.cover-title .l1{display:block;font-size:60px;line-height:1.12;font-weight:800;letter-spacing:.05em;color:#5c3a1a;margin-top:4px}
+.cover-title .l2{display:block;font-size:104px;line-height:1.1;font-weight:900;letter-spacing:-.015em;color:#2c5646;margin-top:2px;
+  text-shadow:0 2px 0 rgba(255,255,255,.7),0 0 20px rgba(253,247,233,.95)}
+.cover-title .sub{font-size:27px;font-weight:800;color:#8a6a44;margin-top:8px;letter-spacing:.01em}
+.cover-foot{position:absolute;left:46px;right:46px;bottom:30px;display:flex;align-items:flex-end;justify-content:space-between}
+.cover-foot .byline{font-size:31px;font-weight:800;color:#fffdf4;text-shadow:0 1px 3px rgba(40,30,10,.75),0 0 14px rgba(40,30,10,.55);padding-bottom:6px}
+.cover-foot .seal{width:94px;height:92px;display:block;filter:drop-shadow(0 2px 3px rgba(50,25,8,.45));border-radius:9px}
+
+/* ---- back cover ---- */
+.card.back{background:radial-gradient(120% 80% at 10% 0%,#fffdf6 0%,rgba(255,253,246,0) 60%),linear-gradient(180deg,#fdf8ec 0%,#f9eed7 100%)}
+.back-art{position:absolute;left:44px;top:40px;width:392px;height:392px;border-radius:26px;overflow:hidden;cursor:zoom-in;
+  border:7px solid #fffdf6;box-shadow:0 0 0 2px #d9c7a2,0 6px 16px rgba(90,60,20,.20)}
+.back-art img{display:block;width:100%;height:100%;object-fit:cover}
+.back-greet{position:absolute;left:466px;top:38px;width:490px}
+.back-greet h2{margin:0;font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.03em;color:#2c5646}
+.back-greet p{margin:12px 0 0;font-size:31px;font-weight:800;color:#9a5c22;letter-spacing:-.02em}
+.back-greet .sign{margin-top:8px;font-size:22.5px;font-weight:700;color:#8d7b66}
+.back-greet .brow{margin-top:16px;display:flex;align-items:center;gap:12px}
+.back-greet .byline2{font-size:25px;font-weight:800;color:#4a3b2a}
+.back-greet .seal2{width:62px;height:60px;border-radius:6px;display:block}
+
+.toc-head{position:absolute;left:46px;top:452px;font-size:29px;font-weight:900;letter-spacing:-.02em;color:#5a4427}
+.toc-head span{font-size:23px;font-weight:700;color:#8d7b66;margin-left:10px}
+.toc{position:absolute;left:44px;top:498px;width:912px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 10px}
+.tocitem{position:relative;height:146px;border-radius:20px;background:#fffdf7;border:2px solid #e6d6b2;box-shadow:0 3px 0 #dcc9a2;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9px;gap:5px}
+.tocitem:active{transform:translateY(2px);box-shadow:0 1px 0 #dcc9a2}
+.tocitem .thumb{width:96px;height:96px;border-radius:16px;overflow:hidden;display:block;box-shadow:0 0 0 2px #f0e3c6}
+.tocitem .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.tocitem .tk{font-size:27px;font-weight:900;color:#40311f;line-height:1.05;letter-spacing:-.03em}
+.tocitem .tn{position:absolute;left:8px;top:8px;font-size:19px;font-weight:900;color:#fff;background:var(--c);border-radius:10px;padding:1px 7px 2px;line-height:1.1}
+
+.playall{position:absolute;left:196px;top:830px;width:608px;height:76px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,#3f7a64,#2a5645);color:#fff;font-size:33px;font-weight:900;letter-spacing:-.02em;
+  border:2px solid #24493b;box-shadow:0 4px 0 #1f4033,0 8px 14px rgba(20,40,30,.3)}
+.playall .ring{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;padding:4px;background:conic-gradient(#f6c453 calc(var(--p,0) * 1%),rgba(255,255,255,.25) 0)}
+.playall .ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fffaf0;color:#2a5645}
+.playall .ring svg{width:24px;height:24px;fill:currentColor;stroke:none}
+.playall .ic-pause{display:none}
+.playall[aria-pressed="true"] .ic-play{display:none}
+.playall[aria-pressed="true"] .ic-pause{display:block}
+.back-note{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:22px;font-weight:700;color:#94826b}
+
+/* ================= 3D flip overlay ================= */
+#flipLayer{position:fixed;inset:0;z-index:40;pointer-events:none;perspective:2400px;perspective-origin:50% 50%;-webkit-perspective:2400px;contain:layout style}
+#flipLayer[hidden]{display:none}
+#flipBook{position:absolute;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+#flipBoard{position:absolute;left:0;top:0;border-radius:4px;background:#2f5b4a;opacity:0;
+  box-shadow:0 2px #fffdf6,0 4px #d6c39d,0 7px #fffdf6,0 10px #2f5b4a,0 18px 30px #3a2c1c4a}
+.flipBox{position:absolute;top:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf4e4}
+.flipBox[hidden]{display:none}
+#flipLeaf{position:absolute;left:0;top:0;transform-origin:left center;-webkit-transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.flipFace{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf4e4}
+.flipBack{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}
+.faceHolder{position:absolute;inset:0;overflow:hidden;background:#fbf4e4}
+.flipShade{position:absolute;inset:0;display:block;pointer-events:none;opacity:0}
+#flipFrontShade{background:linear-gradient(90deg,rgba(30,17,6,.62),rgba(30,17,6,.26) 30%,rgba(30,17,6,.06) 62%,rgba(255,255,255,.07))}
+#flipBackShade{background:linear-gradient(270deg,rgba(30,17,6,.58),rgba(30,17,6,.22) 34%,rgba(30,17,6,.05) 66%,rgba(255,255,255,.06))}
+#flipSpine{position:absolute;top:0;bottom:0;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,#4a351c12 28%,#31200f36 50%,#3f2a1738 56%,transparent)}
+
+/* ---------- phone tweaks ---------- */
+@media (max-width:560px){
+  .htitle{display:none}
+  header{min-height:30px}
+  .pill{min-height:29px;font-size:11.5px;padding:0 9px}
+  #navigation .navbtn{width:40px;height:40px}
+  #where{font-size:14px}
+  #status{font-size:11.5px}
+  main{gap:5px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  main{gap:4px;padding:4px 0 5px}
+  #navigation .navbtn{width:36px;height:36px}
+  #where{font-size:13px}
+  #status{font-size:11px}
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes bookReady{from{opacity:.72;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+  #spread{animation:bookReady .36s ease-out both}
+}
+@media (prefers-reduced-motion:reduce){
+  #flipLayer{display:none !important}
+  .eq i{animation:none}
+}
+
+.card.new-animal .artwrap img{object-fit:contain;background:#f3ead6;object-position:center!important}
+.card.new-animal .story{font-size:25px;line-height:1.24}
+.card.new-animal .repeat{font-weight:900;color:var(--cd)}
+.back-art{top:35px;width:318px;height:318px}
+.back-greet{left:388px;width:568px;top:35px}
+.toc-head{top:375px}
+.toc{top:420px;gap:9px}
+.tocitem{height:123px;padding-top:6px;gap:2px}
+.tocitem .thumb{width:80px;height:80px}
+.tocitem .tk{font-size:25px}
+.playall{top:820px}
+</style><meta name="description" content="도윤이와 동물 친구 15명을 만나는 그림책. 이야기·한글·영어·소리 60개 음성과 책장 넘김."><meta property="og:title" content="명도재 도윤이의 동물카드 오디오북"><meta property="og:description" content="동물 친구 15명, 표지 포함 17쪽, 60개 AI 음성"><meta property="og:image" content="https://mmwwoo-lab.github.io/myeongdo/picture-books/animal-cards/assets/page-00.jpg"><link rel="canonical" href="https://mmwwoo-lab.github.io/myeongdo/picture-books/animal-cards/"></head><body>
+<noscript><p style="padding:12px;text-align:center">책 펼치기를 눌러 동물 친구를 만나요.</p></noscript>
+<main>
+<header>
+<div class="hleft"><span class="ai-tag">AI 생성 그림·음성</span><span class="htitle">명도재 도윤이의 동물카드오디오북</span></div>
+<div class="tools">
+<button id="stopAll" class="pill" type="button">■ 전체 듣기 정지</button>
+<button id="helpBtn" class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 4.1 2.3c-.9.6-1.5 1.1-1.5 2.2"/><path d="M12 17.2h.01"/></svg>사용법</button>
+<button id="home" class="pill" type="button" aria-label="표지로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.8V19h11V9.8"/></svg>표지</button>
+</div>
+</header>
+<div id="stage">
+<section id="spread" aria-label="명도재 도윤이의 동물카드오디오북">
+<div class="page" id="pageL" hidden></div>
+<div class="page" id="pageR" hidden></div>
+</section>
+</div>
+<nav id="navigation" aria-label="쪽 이동">
+<button id="prev" class="navbtn" type="button" aria-label="이전 쪽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12l7 7"/></svg></button>
+<div id="info" aria-live="polite"><div id="where"></div><div id="status"></div></div>
+<button id="next" class="navbtn" type="button" aria-label="다음 쪽"><span>책 펼치기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<audio id="player" preload="auto"></audio>
+<dialog id="zoom" aria-label="그림 크게 보기"><img id="zoomImg" alt=""><div id="zoomCap"></div><button id="zoomClose" type="button">닫기</button></dialog>
+<dialog id="help" aria-label="사용법">
+<div id="helpBox">
+<h2>〈명도재 도윤이의 동물카드오디오북〉 사용법</h2>
+<p>동물 친구 15명의 낱말 카드가 든 정사각형(1:1) 소리 그림책이에요.</p>
+<ul>
+<li><b>쪽 넘기기</b>: 아래 ◀ ▶ 단추, 화면을 왼쪽·오른쪽으로 밀기, 키보드 ← → 또는 Space.</li>
+<li><b>카드의 단추 4개</b>: <b>이야기 듣기</b>(창작 동화 낭독) · <b>한글</b>(동물 이름) · <b>English</b>(영어 이름) · <b>소리</b>(동물 울음소리 흉내 + 효과음). 한 번 누르면 재생, 다시 누르면 잠시 멈춤. 다른 단추를 누르면 겹치지 않고 바로 바뀌어요.</li>
+<li><b>그림 크게 보기</b>: 카드의 그림을 누르면 크게 볼 수 있어요. 아무 곳이나 누르면 닫혀요.</li>
+<li><b>뒤표지</b>: 동물 이름을 누르면 그 카드로 가고, <b>전체 이어 듣기</b>를 누르면 카드 01부터 15까지 이야기 → 한글 → 영어 → 소리 순서로 차례로 들려줘요. 멈추려면 위쪽 <b>전체 듣기 정지</b>나 같은 단추를 다시 누르세요.</li>
+<li>쪽을 넘기면 이전 소리는 바로 멈춰요.</li>
+</ul>
+<p>그림과 목소리, 효과음은 모두 AI로 만든 것이에요. 토끼·기린·판다·펭귄은 움직임이나 먹는 소리를 흉내 내요. 새로 추가한 5장의 낭독은 한국어·영어 합성음성으로 제작했어요. 동물 울음소리는 실제 동물 녹음이 아니라 목소리 흉내와 컴퓨터로 합성한 소리예요. 인터넷 없이 이 파일 하나로 열려요.</p>
+<button id="helpClose" class="closehelp" type="button">알겠어요</button>
+</div>
+</dialog>
+<div id="flipLayer" aria-hidden="true" hidden>
+ <div id="flipBook">
+  <div id="flipBoard"></div>
+  <div class="flipBox" id="flipOldL" hidden></div>
+  <div class="flipBox" id="flipNewL" hidden></div>
+  <div class="flipBox" id="flipOldR" hidden></div>
+  <div class="flipBox" id="flipNewR" hidden></div>
+  <div id="flipLeaf">
+   <div class="flipFace flipFront" id="flipFrontFace"><div class="faceHolder" id="flipFrontC"></div><i class="flipShade" id="flipFrontShade"></i></div>
+   <div class="flipFace flipBack" id="flipBackFace"><div class="faceHolder" id="flipBackC"></div><i class="flipShade" id="flipBackShade"></i></div>
+  </div>
+  <div id="flipSpine"></div>
+ </div>
+</div>
+</main>
+<script>window.__BOOK__={"title":"명도재 도윤이의 동물카드오디오북","series":"도윤이의 꿈꾸는 그림동화","author":"명도재 이명우","backTitle":"오늘도 동물 친구들과 즐거웠지?","backLine":"도윤아, 언제든 다시 만나러 오렴!","backSign":"할아버지가 마음을 담아 그려 주었단다","pages":[{"alt":"클로버 들판에서 도윤이와 열 마리 동물 친구들이 함께 모여 손을 흔드는 수채화 표지 그림","py":50},{"alt":"햇살 좋은 클로버 풀밭에 앉아 기쁘게 짖는 황금빛 강아지 수채화","py":61},{"alt":"햇살 드는 나무 창틀, 화분 옆에 앉아 눈을 감고 웃는 삼색 고양이 수채화","py":56},{"alt":"작은 풀밭에 두 날개를 활짝 편 동그란 노란 병아리 수채화","py":66},{"alt":"데이지 핀 초록 목장에 서서 다정하게 웃는 갈색 반점 송아지 수채화","py":62},{"alt":"햇살 드는 농장 마당 짚 더미에 앉아 장난스럽게 웃는 분홍 아기 돼지 수채화","py":62},{"alt":"작은 연못의 연잎 위에 앉아 활짝 웃는 동그란 초록 개구리 수채화","py":61},{"alt":"물결 이는 작은 호수 위에 둥둥 떠서 웃는 노란 아기 오리 수채화","py":58},{"alt":"꽃이 핀 완만한 초록 언덕에 서서 부드럽게 웃는 구름 같은 흰 아기 양 수채화","py":62},{"alt":"노란 초원과 아카시아 나무를 배경으로 앉아 힘차게 웃는 아기 사자 수채화","py":58},{"alt":"작은 연못가에 서서 긴 코를 들어 물장구를 치는 아기 코끼리 수채화","py":68},{"alt":"꽃밭에서 귀를 쫑긋 세운 하얀 아기 토끼 수채화","py":50},{"alt":"아카시아 나무 곁의 다정한 아기 기린 수채화","py":50},{"alt":"바나나를 들고 나뭇가지에 앉은 아기 원숭이 수채화","py":50},{"alt":"대나무를 든 동그란 아기 판다 수채화","py":50},{"alt":"눈 덮인 바닷가에서 날개를 편 아기 펭귄 수채화","py":50},{"alt":"노을 빛 언덕에서 도윤이와 열 마리 동물 친구들이 손을 흔들며 작별 인사를 하는 수채화","py":50}],"animals":[{"id":"01","ko":"강아지","en":"Puppy","onom":"멍멍!","onomEn":"Woof-woof!","story":"도윤이가 공원에서 강아지를 만났어요. 강아지가 꼬리를 살랑살랑 흔들며 '멍멍!' 하고 반가워했어요.","c":"#c9801f","cd":"#8a5410","t":"#fff0d2","alt":"햇살 좋은 클로버 풀밭에 앉아 기쁘게 짖는 황금빛 강아지 수채화"},{"id":"02","ko":"고양이","en":"Cat","onom":"야옹~","onomEn":"Meow!","story":"도윤이가 창가에서 고양이를 만났어요. 고양이가 눈을 꾸웃 감으며 '야옹~' 하고 다정하게 인사했어요.","c":"#cf6e45","cd":"#8e4525","t":"#ffe8dc","alt":"햇살 드는 나무 창틀, 화분 옆에 앉아 눈을 감고 웃는 삼색 고양이 수채화"},{"id":"03","ko":"병아리","en":"Chick","onom":"삐약삐약!","onomEn":"Cheep-cheep!","story":"도윤이가 풀밭에서 노란 병아리를 만났어요. 병아리가 종종종 달려와 '삐약삐약!' 하고 불렀어요.","c":"#b98a12","cd":"#7d5c06","t":"#fff5cc","alt":"작은 풀밭에 두 날개를 활짝 편 동그란 노란 병아리 수채화"},{"id":"04","ko":"젖소","en":"Cow","onom":"음메~","onomEn":"Moo!","story":"도윤이가 초록 목장에서 젖소를 만났어요. 젖소가 꼬리를 천천히 흔들며 '음메~' 하고 웃었어요.","c":"#4d7b5f","cd":"#2f5a41","t":"#e5f0e2","alt":"데이지 핀 초록 목장에 서서 다정하게 웃는 갈색 반점 송아지 수채화"},{"id":"05","ko":"돼지","en":"Pig","onom":"꿀꿀!","onomEn":"Oink-oink!","story":"도윤이가 흙놀이터에서 분홍 돼지를 만났어요. 돼지가 '꿀꿀!' 하고 웃으며 도윤이에게 달려왔어요.","c":"#cc5f7b","cd":"#8e3750","t":"#ffe4ea","alt":"햇살 드는 농장 마당 짚 더미에 앉아 장난스럽게 웃는 분홍 아기 돼지 수채화"},{"id":"06","ko":"개구리","en":"Frog","onom":"개굴개굴!","onomEn":"Ribbit!","story":"도윤이가 연못가에서 초록 개구리를 만났어요. 개구리가 연잎 위에서 '개굴개굴!' 하고 노래했어요.","c":"#4a8a43","cd":"#2e5f2a","t":"#e3f1db","alt":"작은 연못의 연잎 위에 앉아 활짝 웃는 동그란 초록 개구리 수채화"},{"id":"07","ko":"오리","en":"Duck","onom":"꽥꽥!","onomEn":"Quack-quack!","story":"도윤이가 작은 호수에서 오리를 만났어요. 오리가 물결을 퐁당 밟으며 '꽥꽥!' 하고 인사했어요.","c":"#3a86a6","cd":"#1f5c78","t":"#ddf0f6","alt":"물결 이는 작은 호수 위에 둥둥 떠서 웃는 노란 아기 오리 수채화"},{"id":"08","ko":"양","en":"Sheep","onom":"메에~","onomEn":"Baa!","story":"도윤이가 언덕 위에서 양을 만났어요. 양이 구름처럼 뭉실뭉실 털을 흔들며 '메에~' 하고 불렀어요.","c":"#7d6f9e","cd":"#554a78","t":"#ece9f6","alt":"꽃이 핀 완만한 초록 언덕에 서서 부드럽게 웃는 구름 같은 흰 아기 양 수채화"},{"id":"09","ko":"사자","en":"Lion","onom":"어흥!","onomEn":"Roar!","story":"도윤이가 동화 속 초원에서 사자를 만났어요. 사자가 멋진 갈기를 흔들며 '어흥!' 하고 힘차게 웃었어요.","c":"#b06a1c","cd":"#7c4708","t":"#fdeacc","alt":"노란 초원과 아카시아 나무를 배경으로 앉아 힘차게 웃는 아기 사자 수채화"},{"id":"10","ko":"코끼리","en":"Elephant","onom":"뿌우~!","onomEn":"Trumpet!","story":"도윤이가 물가에서 코끼리를 만났어요. 코끼리가 긴 코를 높이 들고 '뿌우~!' 하고 인사했어요.","c":"#5872a0","cd":"#38507c","t":"#e4ebf6","alt":"작은 연못가에 서서 긴 코를 들어 물장구를 치는 아기 코끼리 수채화"},{"id":"11","ko":"토끼","en":"Rabbit","onom":"깡충깡충!","onomEn":"Hop-hop!","story":"도윤이가 꽃밭에서 하얀 토끼를 만났어요. 토끼가 깡충깡충 뛰어와 코를 씰룩였어요.","repeat":"토끼야, 같이 뛰자!","c":"#b77b70","cd":"#854b42","t":"#fbe8e4","alt":"꽃밭에서 귀를 쫑긋 세운 하얀 아기 토끼 수채화"},{"id":"12","ko":"기린","en":"Giraffe","onom":"우물우물!","onomEn":"Munch-munch!","story":"도윤이가 초원에서 목이 긴 기린을 만났어요. 기린이 나뭇잎을 우물우물 먹었어요.","repeat":"기린아, 안녕!","c":"#b18b31","cd":"#815e13","t":"#fff1cc","alt":"아카시아 나무 곁의 다정한 아기 기린 수채화"},{"id":"13","ko":"원숭이","en":"Monkey","onom":"끼익끼익!","onomEn":"Oo-oo!","story":"도윤이가 나무 위에서 원숭이를 만났어요. 원숭이가 바나나를 들고 끼익끼익 인사했어요.","repeat":"원숭이야, 안녕!","c":"#a2784c","cd":"#764c24","t":"#f5ead5","alt":"바나나를 들고 나뭇가지에 앉은 아기 원숭이 수채화"},{"id":"14","ko":"판다","en":"Panda","onom":"아삭아삭!","onomEn":"Crunch-crunch!","story":"도윤이가 대나무 숲에서 판다를 만났어요. 판다가 대나무 잎을 아삭아삭 먹었어요.","repeat":"판다야, 맛있니?","c":"#65906a","cd":"#36583f","t":"#e4efdf","alt":"대나무를 든 동그란 아기 판다 수채화"},{"id":"15","ko":"펭귄","en":"Penguin","onom":"뒤뚱뒤뚱!","onomEn":"Waddle-waddle!","story":"도윤이가 눈밭에서 아기 펭귄을 만났어요. 펭귄이 뒤뚱뒤뚱 걸으며 날개를 흔들었어요.","repeat":"펭귄아, 같이 걸어요!","c":"#5283a7","cd":"#315e80","t":"#e2eff8","alt":"눈 덮인 바닷가에서 날개를 편 아기 펭귄 수채화"}],"images":["assets/page-00.jpg","assets/page-01.jpg","assets/page-02.jpg","assets/page-03.jpg","assets/page-04.jpg","assets/page-05.jpg","assets/page-06.jpg","assets/page-07.jpg","assets/page-08.jpg","assets/page-09.jpg","assets/page-10.jpg","assets/page-11.jpg","assets/page-12.jpg","assets/page-13.jpg","assets/page-14.jpg","assets/page-15.jpg","assets/page-16.jpg"],"audio":["assets/01-puppy-story.mp3","assets/01-puppy-ko.mp3","assets/01-puppy-en.mp3","assets/01-puppy-sound.mp3","assets/02-cat-story.mp3","assets/02-cat-ko.mp3","assets/02-cat-en.mp3","assets/02-cat-sound.mp3","assets/03-chick-story.mp3","assets/03-chick-ko.mp3","assets/03-chick-en.mp3","assets/03-chick-sound.mp3","assets/04-cow-story.mp3","assets/04-cow-ko.mp3","assets/04-cow-en.mp3","assets/04-cow-sound.mp3","assets/05-pig-story.mp3","assets/05-pig-ko.mp3","assets/05-pig-en.mp3","assets/05-pig-sound.mp3","assets/06-frog-story.mp3","assets/06-frog-ko.mp3","assets/06-frog-en.mp3","assets/06-frog-sound.mp3","assets/07-duck-story.mp3","assets/07-duck-ko.mp3","assets/07-duck-en.mp3","assets/07-duck-sound.mp3","assets/08-sheep-story.mp3","assets/08-sheep-ko.mp3","assets/08-sheep-en.mp3","assets/08-sheep-sound.mp3","assets/09-lion-story.mp3","assets/09-lion-ko.mp3","assets/09-lion-en.mp3","assets/09-lion-sound.mp3","assets/10-elephant-story.mp3","assets/10-elephant-ko.mp3","assets/10-elephant-en.mp3","assets/10-elephant-sound.mp3","assets/11-rabbit-story.mp3","assets/11-rabbit-ko.mp3","assets/11-rabbit-en.mp3","assets/11-rabbit-sound.mp3","assets/12-giraffe-story.mp3","assets/12-giraffe-ko.mp3","assets/12-giraffe-en.mp3","assets/12-giraffe-sound.mp3","assets/13-monkey-story.mp3","assets/13-monkey-ko.mp3","assets/13-monkey-en.mp3","assets/13-monkey-sound.mp3","assets/14-panda-story.mp3","assets/14-panda-ko.mp3","assets/14-panda-en.mp3","assets/14-panda-sound.mp3","assets/15-penguin-story.mp3","assets/15-penguin-ko.mp3","assets/15-penguin-en.mp3","assets/15-penguin-sound.mp3"],"seal":"assets/seal.png"};</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var D=window.__BOOK__;
+var IMG=D.images, PAGES=D.pages, A=D.animals, AUD=D.audio, SEAL=D.seal;
+var ACTS=['story','ko','en','sound'];
+var ACTNAME={story:'이야기',ko:'한글',en:'영어',sound:'소리'};
+
+/* ---------- icons ---------- */
+var ICONS={
+  book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.8 7.4 4.4 4 4.7v13c3.4-.3 6 .1 8 1.5 2-1.4 4.6-1.8 8-1.5v-13c-3.4-.3-6 .1-8 1.5z"/><path d="M12 6.2v13"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.3V5.7L7.6 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8"/></svg>',
+  zoom:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M10.5 8v5M8 10.5h5"/></svg>',
+  play:'<svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12.5-7.5z"/></svg>',
+  pause:'<svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4.5v16H6.5zM13 4h4.5v16H13z"/></svg>'
+};
+var EQ='<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- card templates ---------- */
+function animalHTML(i){
+  var a=A[i], pg=i+1, py=PAGES[pg].py;
+  return '<article class="card animal '+(a.repeat?'new-animal':'')+'" data-page="'+pg+'" style="--c:'+a.c+';--cd:'+a.cd+';--t:'+a.t+'">'
+   + '<div class="artwrap" data-act="zoom" role="button" aria-label="'+esc(a.ko)+' 그림 크게 보기">'
+   +   '<img class="artimg" src="'+IMG[pg]+'" alt="'+esc(PAGES[pg].alt)+'" draggable="false" style="object-position:50% '+py+'%">'
+   +   '<span class="badge-no">'+a.id+'</span>'
+   +   '<span class="zoom-ic" aria-hidden="true">'+ICONS.zoom+'</span>'
+   + '</div>'
+   + '<div class="head"><h2 class="kname">'+esc(a.ko)+'</h2><span class="enpill">'+esc(a.en)+'</span></div>'
+   + '<div class="onom"><b>'+esc(a.onom)+'</b><span>'+esc(a.onomEn)+'</span></div>'
+   + '<div class="story"><span>'+esc(a.story)+(a.repeat?'<br><b class="repeat">'+esc(a.repeat)+'</b>':'')+'</span></div>'
+   + '<button class="abtn story-btn" type="button" data-act="story" data-page="'+pg+'" aria-pressed="false" aria-label="'+esc(a.ko)+' 이야기 듣기">'
+   +   ICONS.book+'<span class="lbl">이야기 듣기</span>'+EQ+'<i class="prog"></i></button>'
+   + '<div class="row3">'
+   +   '<button class="abtn b-ko" type="button" data-act="ko" data-page="'+pg+'" aria-pressed="false" aria-label="'+esc(a.ko)+' 한글 이름 듣기">'
+   +     '<span class="badge">가</span><span class="lbl">한글</span>'+EQ+'<i class="prog"></i></button>'
+   +   '<button class="abtn b-en" type="button" data-act="en" data-page="'+pg+'" aria-pressed="false" aria-label="'+esc(a.ko)+' 영어 이름 듣기">'
+   +     '<span class="badge">A</span><span class="lbl">English</span>'+EQ+'<i class="prog"></i></button>'
+   +   '<button class="abtn b-sound" type="button" data-act="sound" data-page="'+pg+'" aria-pressed="false" aria-label="'+esc(a.ko)+' 소리 듣기">'
+   +     '<span class="badge">'+ICONS.spk+'</span><span class="lbl">소리</span>'+EQ+'<i class="prog"></i></button>'
+   + '</div>'
+   + '</article>';
+}
+
+function coverHTML(){
+  return '<article class="card cover" data-page="0">'
+   + '<img class="cover-art" src="'+IMG[0]+'" alt="'+esc(PAGES[0].alt)+'" draggable="false">'
+   + '<div class="cover-fade"></div>'
+   + '<div class="cover-title">'
+   +   '<div class="kicker">'+esc(D.series)+'</div>'
+   +   '<h1><span class="l1">명도재 도윤이의</span><span class="l2">동물카드오디오북</span></h1>'
+   +   '<div class="sub">동물 친구 15명 · 이야기 · 한글 · 영어 · 소리</div>'
+   + '</div>'
+   + '<div class="cover-fade-b"></div>'
+   + '<div class="cover-foot"><div class="byline">글·그림 '+esc(D.author)+'</div><img class="seal" src="'+SEAL+'" alt="명도재 인장"></div>'
+   + '</article>';
+}
+
+function backHTML(){
+  var toc='';
+  for(var i=0;i<A.length;i++){
+    var a=A[i];
+    toc+='<button class="tocitem" type="button" data-act="jump" data-jump="'+(i+1)+'" aria-label="'+esc(a.ko)+' 카드로 가기" style="--c:'+a.c+'">'
+      + '<span class="thumb"><img src="'+IMG[i+1]+'" alt="" draggable="false" style="object-position:50% '+PAGES[i+1].py+'%"></span>'
+      + '<span class="tk">'+esc(a.ko)+'</span><span class="tn">'+a.id+'</span></button>';
+  }
+  return '<article class="card back" data-page="16">'
+   + '<div class="back-art" data-act="zoom" data-z="16" role="button" aria-label="뒤표지 그림 크게 보기"><img src="'+IMG[16]+'" alt="'+esc(PAGES[16].alt)+'" draggable="false"></div>'
+   + '<div class="back-greet">'
+   +   '<h2>'+esc(D.backTitle)+'</h2>'
+   +   '<p>'+esc(D.backLine)+'</p>'
+   +   '<div class="sign">'+esc(D.backSign)+'</div>'
+   +   '<div class="brow"><span class="byline2">글·그림 '+esc(D.author)+'</span><img class="seal2" src="'+SEAL+'" alt="명도재 인장"></div>'
+   + '</div>'
+   + '<div class="toc-head">동물 친구 다시 보기 <span>누르면 그 카드로 가요</span></div>'
+   + '<div class="toc">'+toc+'</div>'
+   + '<button class="playall" type="button" data-act="playall" aria-pressed="false" aria-label="전체 이어 듣기">'
+   +   '<span class="ring"><i>'+ICONS.play+ICONS.pause+'</i></span><span class="palabel">전체 이어 듣기</span>'
+   + '</button>'
+   + '<div class="back-note">AI 생성 그림·음성 · 실제 동물 녹음이 아닌 합성 소리예요</div>'
+   + '</article>';
+}
+
+function cardHTML(i){ if(i===0) return coverHTML(); if(i===A.length+1) return backHTML(); return animalHTML(i-1); }
+
+var CARDS=[];
+function fitStory(cardEl){
+  var st=cardEl.querySelector && cardEl.querySelector('.story');
+  if(!st) return;
+  var sp=st.firstElementChild;
+  var cls=['','small','tiny'];
+  for(var k=0;k<cls.length;k++){
+    st.classList.remove('small','tiny');
+    if(cls[k]) st.classList.add(cls[k]);
+    if(sp.offsetHeight <= 86) break;
+  }
+}
+function buildCards(){
+  for(var i=0;i<PAGES.length;i++){
+    var tpl=document.createElement('template');
+    tpl.innerHTML=cardHTML(i).trim();
+    var el=tpl.content.firstElementChild;
+    fitStory(el);
+    CARDS.push(el);
+  }
+}
+
+/* ---------- DOM refs ---------- */
+var pageL=$('pageL'), pageR=$('pageR'), spread=$('spread'), stage=$('stage');
+var prevBtn=$('prev'), nextBtn=$('next'), whereEl=$('where'), statusEl=$('status');
+var player=$('player');
+var zoomDlg=$('zoom'), zoomImg=$('zoomImg'), zoomCap=$('zoomCap'), zoomClose=$('zoomClose');
+var helpDlg=$('help'), helpBtn=$('helpBtn'), helpClose=$('helpClose');
+var homeBtn=$('home'), stopAllBtn=$('stopAll');
+var flipLayer=$('flipLayer'), flipBook=$('flipBook'), flipBoard=$('flipBoard'), flipSpine=$('flipSpine'), flipLeaf=$('flipLeaf');
+var fOldL=$('flipOldL'), fNewL=$('flipNewL'), fOldR=$('flipOldR'), fNewR=$('flipNewR');
+var fFront=$('flipFrontFace'), fBack=$('flipBackFace'), fFrontC=$('flipFrontC'), fBackC=$('flipBackC');
+var fFrontShade=$('flipFrontShade'), fBackShade=$('flipBackShade');
+
+var mqPortrait = window.matchMedia ? window.matchMedia('(max-aspect-ratio: 1/1)') : {matches:false};
+var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+
+var LAY={w:400};
+var DUR_PAIR=680, DUR_SINGLE=560;
+var pos=0, lastPage=0;
+var version=0, now=null, blocked=false;
+var flipping=false, flipAnims=[], flipTimer=null;
+
+function isSingle(){ return !!mqPortrait.matches; }
+function viewCount(){ return isSingle()?PAGES.length:1+Math.ceil((PAGES.length-1)/2); }
+function slotPages(v){
+  if(isSingle()) return [v,null];
+  if(v===0) return [null,0];
+  return [2*v-1,2*v];
+}
+function pagesOfView(v){ var s=slotPages(v), o=[]; if(s[0]!=null)o.push(s[0]); if(s[1]!=null)o.push(s[1]); return o; }
+function viewOfPage(pg){ if(isSingle()) return pg; if(pg===0) return 0; return Math.ceil(pg/2); }
+function canFlip(dir, from, to){ if(isSingle()) return true; return dir>0 ? to===from+1 : to===from-1; }
+function rectOf(el){ var r=el.getBoundingClientRect(); return {left:r.left, top:r.top, width:r.width, height:r.height}; }
+
+/* ---------- audio ---------- */
+function clearProgs(){
+  var els=document.querySelectorAll('#spread .abtn');
+  for(var i=0;i<els.length;i++) els[i].style.setProperty('--p','0');
+  var pa=document.querySelector('#spread .playall'); if(pa) pa.style.setProperty('--p','0');
+}
+function resetAudio(){
+  version++;
+  try{ player.pause(); }catch(e){}
+  player.removeAttribute('src');
+  try{ player.load(); }catch(e){}
+  now=null; blocked=false;
+  clearProgs();
+}
+function playIdx(idx){
+  var v=version;
+  player.src=AUD[idx];
+  try{ player.load(); }catch(e){}
+  var pr=null;
+  try{ pr=player.play(); }catch(e){ blocked=true; updateUI(); return; }
+  if(pr && pr.then) pr.then(function(){ if(v===version){ blocked=false; updateUI(); } }, function(){ if(v===version){ blocked=true; updateUI(); } });
+}
+function onClip(idx){
+  if(now && !now.all && now.idx===idx){
+    if(blocked || player.paused){
+      var v=version; blocked=false;
+      var pr=null;
+      try{ pr=player.play(); }catch(e){ blocked=true; }
+      if(pr && pr.then) pr.then(function(){ if(v===version){ blocked=false; updateUI(); } }, function(){ if(v===version){ blocked=true; updateUI(); } });
+    } else { player.pause(); }
+    updateUI(); return;
+  }
+  resetAudio();
+  now={all:false, idx:idx};
+  playIdx(idx);
+  updateUI();
+}
+function onPlayall(){
+  if(now && now.all){ resetAudio(); updateUI(); return; }
+  resetAudio();
+  now={all:true, idx:0};
+  followCard(0, true);
+  playIdx(0);
+  updateUI();
+}
+function followCard(idx, first){
+  var card=Math.floor(idx/4)+1;
+  var v=viewOfPage(card);
+  if(v!==pos){
+    var dir = first ? 0 : (v>pos ? 1 : -1);
+    if(flipping) endFlip();
+    draw(v, dir, {keepAudio:true, force:true});
+  }
+}
+player.addEventListener('ended', function(){
+  if(!now) return;
+  if(now.all){
+    if(now.idx<AUD.length-1){
+      now.idx++;
+      followCard(now.idx, false);
+      playIdx(now.idx);
+      updateUI();
+    } else {
+      resetAudio();
+      var fin = viewCount()-1;
+      draw(fin, pos===fin?0:1);
+    }
+  } else {
+    now=null; blocked=false;
+    clearProgs();
+    updateUI();
+  }
+});
+player.addEventListener('timeupdate', function(){
+  if(!now) return;
+  var d=player.duration; if(!d || !isFinite(d)) return;
+  var pct=Math.min(100, player.currentTime/d*100);
+  if(now.all){
+    var pa=document.querySelector('#spread .playall'); if(pa) pa.style.setProperty('--p', pct.toFixed(1));
+  }
+  var pg=Math.floor(now.idx/4)+1, act=ACTS[now.idx%4];
+  var el=document.querySelector('#spread .abtn[data-page="'+pg+'"][data-act="'+act+'"]');
+  if(el) el.style.setProperty('--p', pct.toFixed(1));
+});
+player.addEventListener('play', function(){ blocked=false; updateUI(); });
+player.addEventListener('pause', function(){ updateUI(); });
+
+/* ---------- layout & painting ---------- */
+function layoutFit(){
+  var sr=stage.getBoundingClientRect();
+  var single=isSingle();
+  var availW=sr.width-(single?10:26), availH=sr.height-10;
+  if(!(availW>40) || !(availH>40)) return;
+  var w = single ? Math.floor(Math.min(availW,availH)) : Math.floor(Math.min(availH, availW/2));
+  w=Math.max(160,w);
+  LAY.w=w;
+  var u=(w/1000).toFixed(6);
+  pageL.style.width=w+'px'; pageL.style.height=w+'px'; pageL.style.setProperty('--u',u);
+  pageR.style.width=w+'px'; pageR.style.height=w+'px'; pageR.style.setProperty('--u',u);
+}
+function setPage(el, pg){
+  if(pg==null){ el.hidden=true; if(el.firstElementChild) el.replaceChildren(); el.removeAttribute('data-cur'); return; }
+  el.hidden=false;
+  if(el.getAttribute('data-cur')!==String(pg)){
+    el.replaceChildren(CARDS[pg].cloneNode(true));
+    el.setAttribute('data-cur', String(pg));
+  }
+}
+function paintView(){
+  var s=slotPages(pos), single=isSingle();
+  setPage(pageL, s[0]);
+  setPage(pageR, single?null:s[1]);
+  var two = (!single && s[0]!=null && s[1]!=null);
+  spread.classList.toggle('spread', two);
+  pageL.classList.toggle('solo', !two && s[0]!=null);
+  pageR.classList.toggle('solo', !two && s[1]!=null);
+}
+
+/* ---------- 3D page turn ---------- */
+function runAnim(el, frames, opts){
+  if(!el || !el.animate) return null;
+  try{ var a=el.animate(frames, opts); if(a) flipAnims.push(a); return a; }catch(e){ return null; }
+}
+function setBox(box, pg, x, w, h){
+  if(pg==null){ box.hidden=true; box.replaceChildren(); return; }
+  box.hidden=false;
+  box.style.left=x+'px'; box.style.top='0px'; box.style.width=w+'px'; box.style.height=h+'px';
+  box.replaceChildren(CARDS[pg].cloneNode(true));
+}
+function setFace(holder, pg){
+  if(pg==null){ holder.replaceChildren(); return; }
+  holder.replaceChildren(CARDS[pg].cloneNode(true));
+}
+
+function startFlip(dir, oldG){
+  var single=isSingle();
+  var nr=rectOf(spread);
+  var w=LAY.w, h=w;
+  var C=nr.left+nr.width/2;
+  var frameLeft=C-w;
+  flipBook.style.left=frameLeft+'px'; flipBook.style.top=nr.top+'px';
+  flipBook.style.width=(2*w)+'px'; flipBook.style.height=h+'px';
+  flipBook.style.setProperty('--u',(w/1000).toFixed(6));
+  fOldL.hidden=true; fNewL.hidden=true; fOldR.hidden=true; fNewR.hidden=true;
+  fOldL.replaceChildren(); fNewL.replaceChildren(); fOldR.replaceChildren(); fNewR.replaceChildren();
+  flipBoard.style.opacity='0'; flipBoard.style.width=(2*w)+'px'; flipBoard.style.height=h+'px';
+  flipSpine.style.opacity='0';
+  fFrontShade.style.opacity='0'; fBackShade.style.opacity='0';
+  flipLeaf.style.display='block'; flipLeaf.style.opacity='1';
+  flipLeaf.style.height=h+'px';
+  flipLeaf.style.width=w+'px';
+  flipAnims=[];
+  flipLayer.hidden=false;
+  spread.classList.add('flipping');
+  flipping=true;
+
+  var dur, leafKf, main;
+  var E1='cubic-bezier(.46,.04,.68,.6)';
+  var E2='cubic-bezier(.3,.375,.32,1)';
+
+  if(single){
+    dur=DUR_SINGLE;
+    if(dir>0){
+      // NEXT: current page swings out to the LEFT; next page is revealed underneath
+      setBox(fNewL, pos, 0, w, h);
+      setFace(fFrontC, oldG.view);
+      fBackC.replaceChildren();
+      if(!oldG.view && !CARDS[oldG.view]) fFrontC.replaceChildren();
+      runAnim(fNewL, [{offset:0, filter:'brightness(.72)', easing:E1},{offset:.55, filter:'brightness(1)'},{offset:1, filter:'brightness(1)'}], {duration:dur, fill:'both'});
+      leafKf=[
+        {offset:0, transform:'translateX(0px) rotateY(0deg)', opacity:1, easing:'cubic-bezier(.45,.05,.7,.65)'},
+        {offset:.55, transform:'translateX(0px) rotateY(-74deg)', opacity:1, easing:'cubic-bezier(.25,.4,.4,1)'},
+        {offset:1, transform:'translateX(0px) rotateY(-116deg)', opacity:0}
+      ];
+      runAnim(fFrontShade, [{offset:0,opacity:0,easing:E1},{offset:.6,opacity:.75},{offset:1,opacity:.75}], {duration:dur,fill:'both'});
+      fBackShade.style.opacity='0';
+    } else {
+      // PREV: previous page flips in from the LEFT
+      setBox(fOldL, oldG.view, 0, w, h);
+      setFace(fFrontC, pos);
+      fBackC.replaceChildren();
+      runAnim(fOldL, [{offset:0, filter:'brightness(1)'},{offset:.6, filter:'brightness(1)', easing:'ease-out'},{offset:1, filter:'brightness(.76)'}], {duration:dur, fill:'both'});
+      leafKf=[
+        {offset:0, transform:'translateX(0px) rotateY(-116deg)', opacity:0, easing:'cubic-bezier(.25,.3,.5,.7)'},
+        {offset:.12, transform:'translateX(0px) rotateY(-98deg)', opacity:1, easing:'cubic-bezier(.33,.1,.6,.75)'},
+        {offset:.56, transform:'translateX(0px) rotateY(-50deg)', opacity:1, easing:'cubic-bezier(.28,.3,.3,1)'},
+        {offset:1, transform:'translateX(0px) rotateY(0deg)', opacity:1}
+      ];
+      runAnim(fFrontShade, [{offset:0,opacity:.7},{offset:.56,opacity:.7,easing:'ease-out'},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+      fBackShade.style.opacity='0';
+    }
+    flipLeaf.style.transform=leafKf[0].transform;
+  } else {
+    dur=DUR_PAIR;
+    var os=slotPages(oldG.view), ns=slotPages(pos);
+    function slotLeft(v, slot){
+      if(slotPages(v)[slot]==null) return null;
+      if(v===0) return C-w/2;
+      return slot===0 ? C-w : C;
+    }
+    var oL=slotLeft(oldG.view,0), oR=slotLeft(oldG.view,1);
+    var nL=slotLeft(pos,0), nR=slotLeft(pos,1);
+    var h0,h1,hm,leafFront,leafBack;
+    if(dir>0){
+      leafFront=os[1]; leafBack=ns[0];
+      h0=oR-frameLeft; h1=(nL-frameLeft)+w;
+      if(oL!=null) setBox(fOldL, os[0], oL-frameLeft, w, h);
+      if(nR!=null){ setBox(fNewR, ns[1], nR-frameLeft, w, h); runAnim(fNewR, [{offset:0,filter:'brightness(.62)',easing:E1},{offset:.5,filter:'brightness(1)'},{offset:1,filter:'brightness(1)'}], {duration:dur,fill:'both'}); }
+      runAnim(fFrontShade, [{offset:0,opacity:0,easing:E1},{offset:.5,opacity:.8,easing:E2},{offset:1,opacity:.8}], {duration:dur,fill:'both'});
+      runAnim(fBackShade, [{offset:0,opacity:.7,easing:E1},{offset:.5,opacity:.7,easing:E2},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+    } else {
+      leafFront=ns[1]; leafBack=os[0];
+      h0=(oL-frameLeft)+w; h1=nR-frameLeft;
+      if(nL!=null){ setBox(fNewL, ns[0], nL-frameLeft, w, h); runAnim(fNewL, [{offset:0,filter:'brightness(.62)',easing:E1},{offset:.5,filter:'brightness(1)'},{offset:1,filter:'brightness(1)'}], {duration:dur,fill:'both'}); }
+      if(oR!=null) setBox(fOldR, os[1], oR-frameLeft, w, h);
+      runAnim(fBackShade, [{offset:0,opacity:0,easing:E1},{offset:.5,opacity:.8,easing:E2},{offset:1,opacity:.8}], {duration:dur,fill:'both'});
+      runAnim(fFrontShade, [{offset:0,opacity:.7,easing:E1},{offset:.5,opacity:.7,easing:E2},{offset:.8,opacity:.22},{offset:1,opacity:0}], {duration:dur,fill:'both'});
+    }
+    setFace(fFrontC, leafFront);
+    if(leafBack==null){ fBackC.replaceChildren(); fBack.style.background='#fbf4e4'; } else { fBack.style.background=''; setFace(fBackC, leafBack); }
+    hm=(h0+h1)/2;
+    var A0=(dir>0?0:-180), A1=(dir>0?-180:0);
+    leafKf=[
+      {offset:0, transform:'translateX('+h0+'px) rotateY('+A0+'deg)', easing:E1},
+      {offset:.5, transform:'translateX('+hm+'px) rotateY('+A1/2+'deg)', easing:'linear'},
+      {offset:.5001, transform:'translateX('+hm+'px) rotateY('+A1/2+'deg)', easing:E2},
+      {offset:1, transform:'translateX('+h1+'px) rotateY('+A1+'deg)'}
+    ];
+    flipLeaf.style.transform=leafKf[0].transform;
+
+    var oldPair=oldG.view>=1, newPair=pos>=1;
+    if(oldPair && newPair){
+      flipBoard.style.opacity='1';
+      flipSpine.style.left=(w-0.048*w)+'px'; flipSpine.style.width=(0.096*w)+'px';
+      flipSpine.style.top='0px'; flipSpine.style.height=h+'px';
+      runAnim(flipSpine, [{offset:0,opacity:0},{offset:.78,opacity:0},{offset:1,opacity:1}], {duration:dur,fill:'both'});
+    }
+  }
+
+  main=runAnim(flipLeaf, leafKf, {duration:dur, fill:'both'});
+  var finished=false;
+  function done(){
+    if(finished) return; finished=true;
+    if(!flipping) return;
+    endFlip();
+  }
+  if(main && main.finished && main.finished.then) main.finished.then(done, function(){});
+  else if(main) main.onfinish=done;
+  flipTimer=setTimeout(done, dur+140);
+}
+
+function endFlip(){
+  if(!flipping) return;
+  flipping=false;
+  if(flipTimer){ clearTimeout(flipTimer); flipTimer=null; }
+  var list=flipAnims; flipAnims=[];
+  for(var i=0;i<list.length;i++){ try{ if(list[i] && list[i].cancel) list[i].cancel(); }catch(e){} }
+  flipLayer.hidden=true;
+  fOldL.replaceChildren(); fNewL.replaceChildren(); fOldR.replaceChildren(); fNewR.replaceChildren();
+  fFrontC.replaceChildren(); fBackC.replaceChildren();
+  spread.classList.remove('flipping');
+  updateUI();
+}
+
+/* ---------- drawing ---------- */
+function draw(n, dir, opts){
+  opts=opts||{};
+  var max=viewCount()-1;
+  if(n<0 || n>max) return;
+  if(flipping){ if(!opts.force) return; endFlip(); }
+  var oldG=null;
+  if(dir && !mqReduce.matches && canFlip(dir, pos, n)){
+    oldG={view:pos, rect:rectOf(spread)};
+  }
+  pos=n;
+  if(!opts.keepAudio) resetAudio();
+  var pv=pagesOfView(pos); lastPage=pv[0];
+  paintView();
+  layoutFit();
+  if(oldG) startFlip(dir, oldG);
+  updateUI();
+}
+function advance(d){
+  if(flipping) return;
+  var max=viewCount()-1;
+  if(d>0){ if(pos===max) draw(0, 0); else draw(pos+1, 1); }
+  else if(pos>0){ draw(pos-1, -1); }
+}
+function jumpTo(pg){
+  if(flipping) return;
+  draw(viewOfPage(pg), 0);
+}
+
+/* ---------- text ---------- */
+function whereText(){
+  if(isSingle()){
+    if(pos===0) return '앞표지 · 동물카드오디오북';
+    if(pos===A.length+1) return '뒤표지';
+    var a=A[pos-1]; return a.id+' · '+a.ko+' · '+a.en;
+  }
+  if(pos===0) return '앞표지 · '+D.title;
+  if(pos===viewCount()-1) return A[A.length-1].id+' · '+A[A.length-1].ko+' · 뒤표지';
+  var l=A[2*pos-2], r=A[2*pos-1];
+  return l.id+'–'+r.id+' · '+l.ko+' · '+r.ko;
+}
+function statusText(){
+  if(now){
+    if(now.all){
+      var card=Math.floor(now.idx/4), act=now.idx%4, a=A[card];
+      if(blocked) return '‘계속’을 눌러 주세요.';
+      if(player.paused) return '전체 듣기를 잠시 멈췄어요. 이어서 들으려면 ‘계속’을 눌러 주세요.';
+      var tail='';
+      if(act===1) tail=' — '+a.onom;
+      else if(act===2) tail=' — '+a.en+'!';
+      else if(act===3) tail=' — '+a.onom;
+      return '전체 이어 듣기 '+(now.idx+1)+'/'+AUD.length+' · '+a.id+' '+a.ko+' · '+ACTNAME[ACTS[act]]+tail;
+    }
+    var pg=Math.floor(now.idx/4)+1, act2=ACTS[now.idx%4], an=A[pg-1];
+    if(blocked) return '버튼을 한 번 더 눌러 주세요.';
+    if(player.paused) return '잠시 멈췄어요. 같은 버튼을 다시 누르면 이어서 나와요.';
+    if(act2==='story') return '‘'+an.ko+'’ 이야기를 들려주는 중이에요.';
+    if(act2==='ko') return '한글 — '+an.ko+'!';
+    if(act2==='en') return 'English — '+an.en+'!';
+    return '소리 — '+an.onom+' ('+an.onomEn+')';
+  }
+  if(isSingle()){ if(pos===0) return '‘책 펼치기’를 누르면 동물 친구들을 만나요.'; }
+  else { if(pos===0) return '‘책 펼치기’를 누르면 동물 친구들을 만나요.'; }
+  if((isSingle()&&pos===A.length+1) || (!isSingle()&&pos===viewCount()-1)) return '동물 친구를 누르면 그 카드로 가요. ‘전체 이어 듣기’도 여기 있어요.';
+  return '듣고 싶은 버튼을 눌러 보세요.';
+}
+
+function updateUI(){
+  var btns=document.querySelectorAll('#spread .abtn');
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i], pg=+b.getAttribute('data-page'), act=b.getAttribute('data-act');
+    var idx=(pg-1)*4+ACTS.indexOf(act);
+    var on = !!now && now.idx===idx && !player.paused && !blocked;
+    b.setAttribute('aria-pressed', on?'true':'false');
+  }
+  var pa=document.querySelector('#spread .playall');
+  if(pa){
+    var paOn = !!now && now.all && !player.paused && !blocked;
+    pa.setAttribute('aria-pressed', paOn?'true':'false');
+    var lab=pa.querySelector('.palabel');
+    if(lab) lab.textContent = (now&&now.all) ? ('전체 듣기 멈추기 · '+(now.idx+1)+'/'+AUD.length) : '전체 이어 듣기';
+  }
+  stopAllBtn.classList.toggle('show', !!(now&&now.all));
+  var hdr=document.querySelector('header'); if(hdr) hdr.classList.toggle('playing', !!(now&&now.all));
+  var max=viewCount()-1;
+  prevBtn.disabled=(pos===0);
+  var atEnd=(pos===max && pos!==0);
+  nextBtn.classList.toggle('openBook', pos===0 || atEnd);
+  nextBtn.querySelector('span').textContent = pos===0 ? '책 펼치기' : (atEnd ? '표지로' : '');
+  nextBtn.setAttribute('aria-label', pos===0?'책 펼치기':(atEnd?'표지로 돌아가기':'다음 쪽'));
+  whereEl.textContent=whereText();
+  statusEl.textContent=statusText();
+}
+
+/* ---------- zoom / help dialogs ---------- */
+function openZoom(pg){
+  zoomImg.src=IMG[pg]; zoomImg.alt=PAGES[pg].alt;
+  var cap;
+  if(pg>=1 && pg<=A.length){ var a=A[pg-1]; cap=a.id+' '+a.ko+' · '+a.en+' · '+a.onom+' ('+a.onomEn+')'; }
+  else if(pg===A.length+1) cap='뒤표지 그림';
+  else cap='앞표지 그림';
+  zoomCap.textContent=cap;
+  if(zoomDlg.showModal) zoomDlg.showModal(); else zoomDlg.setAttribute('open','');
+}
+function closeZoom(){ if(zoomDlg.close) zoomDlg.close(); else zoomDlg.removeAttribute('open'); }
+zoomDlg.addEventListener('click', closeZoom);
+zoomClose.addEventListener('click', function(e){ e.stopPropagation(); closeZoom(); });
+helpBtn.addEventListener('click', function(){ if(helpDlg.showModal) helpDlg.showModal(); else helpDlg.setAttribute('open',''); });
+helpClose.addEventListener('click', function(){ if(helpDlg.close) helpDlg.close(); else helpDlg.removeAttribute('open'); });
+helpDlg.addEventListener('click', function(e){ if(e.target===helpDlg) helpDlg.close(); });
+
+/* ---------- events ---------- */
+spread.addEventListener('click', function(e){
+  var t=e.target;
+  var el=t.closest ? t.closest('[data-act]') : null;
+  if(!el){
+    if(dragMoved){ dragMoved=false; return; }
+    var card=t.closest ? t.closest('.card') : null;
+    if(card && card.classList.contains('cover')) advance(1);
+    return;
+  }
+  if(dragMoved){ dragMoved=false; return; }
+  var act=el.getAttribute('data-act');
+  if(act==='zoom'){
+    var z=el.getAttribute('data-z');
+    var pg= z!=null ? +z : +(el.closest('.card').getAttribute('data-page'));
+    openZoom(pg); return;
+  }
+  if(act==='story'||act==='ko'||act==='en'||act==='sound'){
+    var page=+el.getAttribute('data-page');
+    onClip((page-1)*4+ACTS.indexOf(act)); return;
+  }
+  if(act==='playall'){ onPlayall(); return; }
+  if(act==='jump'){ jumpTo(+el.getAttribute('data-jump')); return; }
+});
+
+prevBtn.addEventListener('click', function(){ advance(-1); });
+nextBtn.addEventListener('click', function(){ advance(1); });
+homeBtn.addEventListener('click', function(){ if(pos!==0) draw(0, 0); });
+stopAllBtn.addEventListener('click', function(){ if(now && now.all){ resetAudio(); updateUI(); } });
+
+var startPt=null, dragMoved=false;
+spread.addEventListener('pointerdown', function(e){ startPt=[e.clientX,e.clientY]; dragMoved=false; });
+spread.addEventListener('pointermove', function(e){ if(startPt && (Math.abs(e.clientX-startPt[0])>12 || Math.abs(e.clientY-startPt[1])>12)) dragMoved=true; });
+spread.addEventListener('pointerup', function(e){
+  if(!startPt) return;
+  var dx=e.clientX-startPt[0], dy=e.clientY-startPt[1]; startPt=null;
+  if(flipping) return;
+  if(Math.abs(dx)>34 && Math.abs(dx)>Math.abs(dy)*1.3){ dragMoved=true; advance(dx<0?1:-1); }
+});
+spread.addEventListener('pointercancel', function(){ startPt=null; });
+
+document.addEventListener('keydown', function(e){
+  if(zoomDlg.open || helpDlg.open) return;
+  if(e.metaKey||e.altKey||e.ctrlKey) return;
+  var tag=(e.target && e.target.tagName)||'';
+  if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); advance(1); }
+  else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); advance(-1); }
+  else if(e.key==='Home'){ e.preventDefault(); if(pos!==0) draw(0,0); }
+  else if(e.code==='Space'){ if(tag==='BUTTON') return; e.preventDefault(); if(!e.repeat) advance(1); }
+});
+
+function onModeChange(){
+  if(flipping) endFlip();
+  var pg = (lastPage==null?0:lastPage);
+  draw(viewOfPage(pg), 0);
+}
+if(mqPortrait.addEventListener) mqPortrait.addEventListener('change', onModeChange);
+else if(mqPortrait.addListener) mqPortrait.addListener(onModeChange);
+window.addEventListener('resize', function(){ if(flipping) endFlip(); layoutFit(); });
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ if(flipping) endFlip(); layoutFit(); }, 120); });
+window.addEventListener('pageshow', function(){ updateUI(); });
+window.addEventListener('pagehide', function(){ try{ player.pause(); }catch(e){} });
+
+buildCards();
+layoutFit();
+draw(0, 0);
+
+/* expose a small hook for automated checks (read-only) */
+window.__WC__={ get pos(){return pos;}, get now(){return now;}, get flipping(){return flipping;}, get w(){return LAY.w;}, draw:draw, advance:advance, isSingle:isSingle };
+})();
+
+</script></body></html>
