@@ -227,5 +227,86 @@
     "aspect": "16/9",
     "size": 10020789,
     "sha256": "6863270ac54c7d7f2334164904df93c8bac101e50ffa02db17c71996d9ef189a"
+  },
+  {
+    "title": "송아지의 첫 아침",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2027-01-01",
+    "duration": "1분 41초",
+    "description": "찬 새벽 외양간에서 태어난 송아지와 부모님의 따스한 손길을 담은 수채화 시화 영상입니다.",
+    "video": "works/calf-first-morning.mp4",
+    "poster": "works/calf-first-morning.jpg",
+    "parts": [
+      "works/calf-first-morning.mp4.part00",
+      "works/calf-first-morning.mp4.part01",
+      "works/calf-first-morning.mp4.part02",
+      "works/calf-first-morning.mp4.part03",
+      "works/calf-first-morning.mp4.part04",
+      "works/calf-first-morning.mp4.part05"
+    ],
+    "aspect": "16/9",
+    "size": 12504299,
+    "sha256": "efbbdf332e0fea137319b3f222a239fe8c0c5d5116b8246808e78585cc1d8ccb"
+  },
+  {
+    "title": "여름숙제",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2027-01-01",
+    "duration": "1분 22초",
+    "description": "소나기 내리는 여름날, 처마 밑에서 어머니와 함께했던 어린 시절의 기억을 담은 수채화 시화 영상입니다.",
+    "video": "works/summer-homework.mp4",
+    "poster": "works/summer-homework.jpg",
+    "parts": [
+      "works/summer-homework.mp4.part00",
+      "works/summer-homework.mp4.part01",
+      "works/summer-homework.mp4.part02",
+      "works/summer-homework.mp4.part03",
+      "works/summer-homework.mp4.part04"
+    ],
+    "aspect": "16/9",
+    "size": 10052876,
+    "sha256": "daad714d5ff26cde2ce072da3e71befbd5c390f494e2c66beb60b5d9398dec97"
+  },
+  {
+    "title": "국수 세 그릇",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2027-01-01",
+    "duration": "1분 45초",
+    "description": "나무 그늘 아래 가족과 함께 나눈 국수 세 그릇의 따뜻한 기억을 담은 수채화 시화 영상입니다.",
+    "video": "works/three-bowls-noodles.mp4",
+    "poster": "works/three-bowls-noodles.jpg",
+    "parts": [
+      "works/three-bowls-noodles.mp4.part00",
+      "works/three-bowls-noodles.mp4.part01",
+      "works/three-bowls-noodles.mp4.part02",
+      "works/three-bowls-noodles.mp4.part03",
+      "works/three-bowls-noodles.mp4.part04",
+      "works/three-bowls-noodles.mp4.part05"
+    ],
+    "aspect": "16/9",
+    "size": 13266094,
+    "sha256": "383e903824c3443599da705a8c65ee2d848717c33a193692ac5792d8bcb0b468"
+  },
+  {
+    "title": "오늘은 공일",
+    "kind": "시화 영상",
+    "author": "명도재 이명우",
+    "date": "2027-01-01",
+    "duration": "1분 19초",
+    "description": "소와 함께 들판에서 보낸 어린 시절의 휴일을 담은 수채화 시화 영상입니다.",
+    "video": "works/today-is-holiday.mp4",
+    "poster": "works/today-is-holiday.jpg",
+    "parts": [
+      "works/today-is-holiday.mp4.part00",
+      "works/today-is-holiday.mp4.part01",
+      "works/today-is-holiday.mp4.part02",
+      "works/today-is-holiday.mp4.part03"
+    ],
+    "aspect": "16/9",
+    "size": 9526112,
+    "sha256": "fd81e4442242749070dce0582c81e62fd7b20f15857a88f1a73b051681efc43e"
   }
 ]
